@@ -115,6 +115,14 @@ Some services give you an **API key**. A key is a password: it never goes in cod
 Put keys in a file called `.env`, and keep `.env` in `.gitignore` (it already is). If a key ever gets committed,
 tell Mr. Sharp; deleting the file afterwards doesn't remove it from history.
 
+- **Start from `.env.example`.** It lists the key names with no values. Run `cp .env.example .env`, then fill in
+  `.env`. When a new key comes along, add its name (never its value) to `.env.example` too.
+- **This repo is public**, so a key in any committed file is a key anyone can use.
+- **Never paste a key into a chat**, including with Gideon. When Gideon needs a key, he opens a secure form, and
+  even he never sees the value. A key that was pasted somewhere gets deleted and remade.
+- **Keys for GitHub Actions** (like the nightly price check) go in the repo's Settings → Secrets and variables →
+  Actions, never in a file.
+
 ## Learning, when you want it
 
 - **MDN Web Docs** (developer.mozilla.org): the reference for HTML, CSS and JavaScript.

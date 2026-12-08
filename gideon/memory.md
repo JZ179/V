@@ -22,3 +22,6 @@ so the next session starts where this one ended. `GIDEON.md` holds the big pictu
 - 2026-12-08: repo pushed to GitHub (`JZ179/V`), kept public; Mr. Sharp's OK for public was reported in chat, not
   yet in writing here. The live site goes behind a Cloudflare Access login like velocity.debelloai.com; the steps
   are in TOOLKIT.md ("Putting the site online"), done by whoever runs that Cloudflare account.
+- 2026-12-08: keys live in `.env` on his own computer (git ignores it); `.env.example` lists the names only. A
+  full-permission Cloudflare token was pasted in chat and not used; it needs deleting. Mr. Sharp is walking him
+  through the Cloudflare setup (reported in chat).
