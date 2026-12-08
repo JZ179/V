@@ -25,3 +25,7 @@ so the next session starts where this one ended. `GIDEON.md` holds the big pictu
 - 2026-12-08: keys live in `.env` on his own computer (git ignores it); `.env.example` lists the names only. A
   full-permission Cloudflare token was pasted in chat and not used; it needs deleting. Mr. Sharp is walking him
   through the Cloudflare setup (reported in chat).
+- 2026-12-08: a Cloudflare token got committed to `.env.example` on the work branch and was taken back out; it
+  stays in that branch's history, so it must be deleted in Cloudflare and replaced. Codespaces set up
+  (`.devcontainer/`) to ask for keys in secure boxes. Everything moved onto `main`, the default branch, as one
+  clean commit whose history never had the key.
