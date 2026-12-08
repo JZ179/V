@@ -19,3 +19,6 @@ so the next session starts where this one ended. `GIDEON.md` holds the big pictu
   asking, "Unknown" for no data, nightly 12 AM check. Open: how much asking prices count.
 - 2026-12-07: Velocity moved into Jax's own repo. Pages run locally from `site/`; his saved work is in
   `site/my-data/`; the full conversation history is in `gideon/history.md`.
+- 2026-12-08: repo pushed to GitHub (`JZ179/V`), kept public; Mr. Sharp's OK for public was reported in chat, not
+  yet in writing here. The live site goes behind a Cloudflare Access login like velocity.debelloai.com; the steps
+  are in TOOLKIT.md ("Putting the site online"), done by whoever runs that Cloudflare account.

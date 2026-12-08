@@ -9,7 +9,7 @@ The tools for everything on your list, what each is for, and what it costs. Ever
 |---|---|---|
 | **VS Code** (code.visualstudio.com) | Your editor. Open this folder in it. Add the *Live Server* extension for a one-click preview. | Free |
 | **Git** (git-scm.com) | Saves every version of your work. Commit when something works; you can always go back. | Free |
-| **GitHub** (github.com) | Your repo online: backup, history, and later hosting. Keep the repo **private**. 13+ to sign up. | Free |
+| **GitHub** (github.com) | Your repo online: backup, history, and hosting. Velocity's repo is **public** (8 Dec), so anyone can read it: nothing personal, no keys. 13+ to sign up. | Free |
 | **Python 3** (python.org) | Runs `tools/serve.py`, and later your data scripts (the nightly price check). On Windows, tick "Add to PATH". | Free |
 | **Node.js LTS** (nodejs.org) | Runs JavaScript outside the browser: build tools, scripts, a real server when you need one. | Free |
 | **Chrome or Edge DevTools** | Right-click → Inspect. The Console shows your errors; the phone icon shows your page at phone width. | Free |
@@ -85,9 +85,29 @@ git log --oneline          your history
 - **Footage:** your own clips. Re-uploading other people's videos gets channels struck.
 - **Log every post** (date, car, platform, link, views after a week). That's your streak.
 
-### Putting the site online
-- **Cloudflare Pages** or **Netlify** host a site from a private GitHub repo for free. Anything public is public to
-  everyone: no personal details, and talk to Mr. Sharp before your name or face goes on it.
+### Putting the site online (behind a login)
+The repo is public, but the live site goes behind a **Cloudflare Access** login, the same way velocity.debelloai.com
+works. **This part is done in the Cloudflare account that runs velocity.debelloai.com, by whoever owns it.** It's
+the account that already has Access, so there's no new signup. Cloudflare moves its menus around sometimes; if a name
+below doesn't match, Cloudflare's own docs for Pages and Access have the current steps.
+
+1. **Host it on Cloudflare Pages.** Workers & Pages → Create → Pages → Connect to Git → `JZ179/V`.
+   Production branch `main` · Framework preset *None* · Build command *(leave empty)* · Build output directory
+   `site`. The pages link from the root (`/market/`, `/assets/…`), so the site must sit at the root of its own
+   hostname, which Pages does. `site/404.html` becomes the not-found page by itself.
+2. **Give it a hostname.** In the Pages project: Custom domains → add one under debelloai.com. Jax and Mr. Sharp
+   pick the name.
+3. **Put the gate in front of every address.** Zero Trust → Access → Applications → Add an application →
+   Self-hosted. Add the custom hostname **and** the project's `<project>.pages.dev` address. Pages also makes a
+   preview address for every deploy: turn on the Pages project's access policy setting so those are gated too.
+   An address with no Access app in front of it is public.
+4. **Decide who gets in.** Policy: Allow → Emails → the people Mr. Sharp approves. That list lives in Cloudflare
+   only, **never in this repo**, because the repo is public.
+5. **Check it.** Open each address in a private browser window. You should hit the Cloudflare login, not the site.
+
+**The gate covers the website, not the repo.** Everything in this repo can still be read on GitHub by anyone,
+including `gideon/history.md` and `site/my-data/`. So nothing private goes in a commit: no address, no school, no
+contact details, no keys.
 
 ## Keys and passwords
 
