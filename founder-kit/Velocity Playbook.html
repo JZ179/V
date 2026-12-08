@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity Media Co — Founder's Playbook</title>
+<style>
+  /* VELOCITY MEDIA CO · Founder's Playbook — carbon ground · EMBER=action · GOLD=worth
+     Rajdhani (display, condensed fallback) + Space Grotesk (body). Self-contained. */
+  :root{
+    --carbon:#0B080D; --panel:#14121A; --hair:#24272C;
+    --titanium:#C9CCD1; --gunmetal:#3B3F45; --muted:#9AA0A8;
+    --ember:#FF6A00; --gold:#D4AF37; --ivory:#F2F2ED;
+    --disp:'Rajdhani','Bahnschrift','Oswald','Arial Narrow',system-ui,sans-serif;
+    --body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(120% 50% at 90% 0%,rgba(255,255,255,.025),transparent 60%),
+      linear-gradient(180deg,#0d0a10,var(--carbon));
+    color:var(--ivory);font-family:var(--body);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:52rem;margin:0 auto;padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,1.8rem) 5rem;}
+
+  .lockup{display:flex;align-items:center;gap:.6rem;margin-bottom:1.6rem;}
+  .lockup svg{width:34px;height:34px}
+  .lockup .wm{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:1rem;color:var(--titanium)}
+  .lockup .wm b{color:var(--ember)}
+
+  .eyebrow{font-family:var(--disp);font-weight:600;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ember);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+  .eyebrow::before{content:"";width:1.7rem;height:2px;background:var(--ember)}
+  h1{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(2.1rem,6.5vw,3.4rem);line-height:.98;letter-spacing:.005em;color:#fff;margin:.1rem 0 .7rem;text-wrap:balance}
+  h1 .e{color:var(--ember)}
+  .standfirst{font-style:italic;font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.5;color:var(--titanium);margin:0 0 1.6rem;padding-bottom:1.4rem;border-bottom:1px solid var(--hair)}
+
+  .plate{display:flex;flex-wrap:wrap;gap:.7rem;margin:0 0 2.4rem;font-family:var(--disp)}
+  .plate .s{flex:1 1 11rem;background:var(--panel);border:1px solid var(--hair);border-left:3px solid var(--ember);padding:.6rem .85rem}
+  .plate .k{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .plate .v{font-size:1rem;color:#fff;margin-top:.15rem;border-bottom:1px dashed var(--gunmetal);min-height:1.4em}
+
+  section{margin:3rem 0}
+  .kick{font-family:var(--disp);font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.55rem;margin:0 0 .4rem}
+  .kick::before{content:"";width:.6em;height:.6em;background:var(--gold);flex:none}
+  .kick.act{color:var(--ember)} .kick.act::before{background:var(--ember)}
+  h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(1.4rem,4vw,2rem);color:#fff;margin:.1rem 0 .7rem;letter-spacing:.01em;text-wrap:balance}
+  h2 .g{color:var(--gold)} h2 .e{color:var(--ember)}
+  p{color:var(--titanium);font-size:1.04rem;margin:0 0 1rem}
+  strong{color:#fff;font-weight:500}
+  .lead{color:var(--ivory);font-size:1.12rem}
+
+  .plain{background:rgba(255,106,0,.05);border:1px solid rgba(255,106,0,.18);border-left:3px solid var(--ember);padding:.7rem 1.05rem;margin:1.2rem 0;font-size:1rem;color:var(--ivory)}
+  .plain b{font-family:var(--disp);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);display:block;margin-bottom:.2rem;font-weight:600}
+
+  .nums{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:560px){.nums{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--hair);padding:1.2rem 1.25rem;border-top:2px solid var(--gunmetal)}
+  .card.gold{border-top-color:var(--gold)}
+  .card .lab{font-family:var(--disp);font-weight:600;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .card .big{font-family:var(--disp);font-weight:700;font-size:2.5rem;line-height:1;margin:.35rem 0 .1rem;color:var(--gold)}
+  .card .sub{font-size:.95rem;color:var(--titanium);margin-top:.4rem}
+
+  figure{margin:1.5rem 0 0;background:var(--panel);border:1px solid var(--hair);padding:1rem 1.1rem 1.1rem}
+  figcaption{font-family:var(--disp);font-weight:600;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;display:flex;justify-content:space-between;gap:1rem}
+  figcaption .pill{color:var(--ember);border:1px solid var(--ember);padding:.05rem .5rem;letter-spacing:.16em}
+  .chart{position:relative}.chart svg{display:block;width:100%;height:auto}
+  .bar{cursor:pointer;transition:filter .15s}.bar:hover,.bar:focus{filter:brightness(1.2);outline:none}
+  .tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-8px);background:var(--carbon);border:1px solid var(--hair);border-left:2px solid var(--gold);padding:.5rem .65rem;font-family:var(--disp);font-weight:600;font-size:.74rem;color:var(--ivory);white-space:nowrap;z-index:5;transition:opacity .12s;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  .tip .ty{color:var(--gold);font-weight:700}.tip .tf{color:var(--muted)}
+
+  .steps{display:grid;gap:.8rem;margin-top:1.2rem}
+  .step{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;background:var(--panel);border:1px solid var(--hair);padding:1rem 1.1rem}
+  .step .n{font-family:var(--disp);font-weight:700;font-size:1.4rem;line-height:1;color:var(--carbon);background:var(--gold);width:2.1rem;height:2.1rem;display:grid;place-items:center;flex:none}
+  .step h3{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:1.02rem;color:#fff;margin:.15rem 0 .25rem}
+  .step p{font-size:.96rem;margin:0;color:var(--muted)}
+  .step .tag{font-family:var(--disp);font-weight:600;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);margin-top:.4rem;display:inline-block}
+  .step.p0 .n{background:var(--gunmetal);color:#fff} .step.p1 .n{background:var(--ember)} .step.p2 .n{background:var(--gold)} .step.p3 .n{background:var(--gold)}
+  .age{font-family:var(--disp);font-weight:500;font-size:.6rem;letter-spacing:.06em;color:var(--muted)}
+
+  .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1.2rem}
+  @media(max-width:640px){.loop{grid-template-columns:1fr 1fr}}
+  .node{background:var(--panel);border:1px solid var(--hair);border-top:2px solid var(--ember);padding:.9rem .8rem;text-align:center}
+  .node .ic{font-family:var(--disp);font-weight:600;font-size:.6rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .node svg{margin:.55rem auto .5rem}
+  .node .w{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:1.05rem;color:#fff;margin-bottom:.2rem}
+  .node p{font-size:.82rem;margin:0;color:var(--muted)}
+
+  .tbl-wrap{overflow-x:auto;margin-top:1.1rem}
+  table{border-collapse:collapse;width:100%;min-width:28rem}
+  th{font-family:var(--disp);font-weight:700;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);text-align:left;padding:.5rem .8rem;border-bottom:2px solid var(--ember)}
+  td{font-size:.95rem;color:var(--titanium);padding:.55rem .8rem;border-bottom:1px solid var(--hair)}
+  td strong{color:#fff}
+
+  .truth{background:var(--panel);border:1px solid var(--hair);border-left:3px solid var(--ember);padding:1rem 1.2rem;margin-top:1.4rem}
+  .truth .lab{font-family:var(--disp);font-weight:700;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);margin-bottom:.3rem}
+  .truth p{color:var(--ivory);margin:.2rem 0 0}
+
+  .cta{background:linear-gradient(160deg,rgba(255,106,0,.09),rgba(212,175,55,.05));border:1px solid rgba(255,106,0,.3);padding:1.4rem 1.3rem;margin-top:1.3rem}
+  .cta ol{margin:.6rem 0 0;padding-left:0;list-style:none;counter-reset:c}
+  .cta li{counter-increment:c;position:relative;padding:.55rem 0 .55rem 2.4rem;border-bottom:1px solid var(--hair);color:var(--ivory)}
+  .cta li:last-child{border-bottom:0}
+  .cta li::before{content:counter(c);position:absolute;left:0;top:.5rem;font-family:var(--disp);font-weight:700;font-size:.8rem;color:var(--carbon);background:var(--ember);width:1.6rem;height:1.6rem;display:grid;place-items:center}
+
+  hr{border:0;height:2px;margin:2.8rem 0;background:linear-gradient(90deg,var(--ember),transparent 60%);opacity:.6}
+  footer{font-family:var(--disp);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:2}
+  footer .m{color:var(--titanium);font-style:normal}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="lockup"><svg class="v-mk" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="nvm1">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M52.0,36.0 L74.0,60.0 L52.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.0,36.0 L60.0,60.0 L38.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <g mask="url(#nvm1)">
+    <path d="M76.90,61.39 L73.10,67.93 L74.62,97.23 A38.00,38.00 0 0 0 98.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M72.09,68.61 L64.60,69.71 L42.65,89.17 A38.00,38.00 0 0 0 70.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M63.44,69.34 L57.92,64.18 L29.01,59.15 A38.00,38.00 0 0 0 39.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M57.47,63.04 L58.07,55.50 L43.98,29.77 A38.00,38.00 0 0 0 29.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M58.68,54.45 L64.95,50.21 L76.28,23.15 A38.00,38.00 0 0 0 47.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M66.15,50.04 L73.37,52.29 L101.60,44.28 A38.00,38.00 0 0 0 80.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M74.26,53.13 L77.00,60.17 L100.86,77.25 A38.00,38.00 0 0 0 103.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M58.0,42.0 L74.0,60.0 L58.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0,42.0 L60.0,60.0 L44.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg><span class="wm">Velocity <b>Media Co.</b></span></div>
+
+  <div class="eyebrow">Founder's Playbook · Build #001</div>
+  <h1>The car is the finish line.<br>The business is the <span class="e">machine.</span></h1>
+  <p class="standfirst">You don't save up for a supercar. You build something that makes buying one feel small — and your love of cars is the fuel that runs it.</p>
+
+  <div class="plate">
+    <div class="s"><div class="k">Founder</div><div class="v">&nbsp;</div></div>
+    <div class="s"><div class="k">Channel name</div><div class="v">&nbsp;</div></div>
+    <div class="s"><div class="k">Start date</div><div class="v">&nbsp;</div></div>
+  </div>
+
+  <section>
+    <div class="kick">Step 1 · Know the real number</div>
+    <h2>Point at the target and price it <span class="g">honestly</span></h2>
+    <p class="lead">A <strong>current-generation Lamborghini</strong> is real and reachable. But the price tag is the small part of the truth.</p>
+    <div class="nums">
+      <div class="card gold"><div class="lab">Cash to drive it home</div><div class="big">$270k</div><div class="sub">~$250k for a used current-gen Huracán or Urus, plus ~$20k tax &amp; fees. And owning it costs another <strong>~$20k every year</strong> in insurance + service.</div></div>
+      <div class="card gold"><div class="lab">What the business must earn</div><div class="big">$500k<span style="font-size:1.1rem">/yr</span></div><div class="sub">Buy a toy in cash only when it costs less than <strong>half a year</strong> of what you make. Hit this and the car is ~6 months of profit — paid cash, no stress.</div></div>
+    </div>
+    <div class="plain"><b>In plain English</b> Don't chase $270,000. Build a business that makes $500,000 a year — then the car is easy, and you never go broke buying it.</div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="kick">Step 2 · Understand the shape</div>
+    <h2>Nothing, nothing, a little — <span class="g">then a lot</span></h2>
+    <p>Here's what a car channel really earns as it grows. Watch the shape, not year one. <strong>Year 1 earns almost nothing on purpose</strong> — you're stacking videos that pay you later. Quit in the flat part and you get zero.</p>
+    <figure>
+      <figcaption><span>Projected revenue by year · base case · hover a bar</span><span class="pill">Projection — not a promise</span></figcaption>
+      <div class="chart">
+        <svg viewBox="0 0 720 340" role="img" aria-label="Projected base-case revenue climbs from about $1,000 in year one to $500,000–$700,000 by year five, crossing the roughly $300,000 car-in-cash line in year four.">
+          <line x1="64" y1="286" x2="700" y2="286" stroke="#3B3F45"/>
+          <line x1="64" y1="188" x2="700" y2="188" stroke="#D4AF37" stroke-opacity=".45" stroke-dasharray="5 5"/>
+          <text x="70" y="182" fill="#D4AF37" font-family="Bahnschrift,'Rajdhani',sans-serif" font-weight="600" font-size="11" letter-spacing="1" opacity=".9">CAR-IN-CASH LINE · ~$300K</text>
+          <g>
+            <rect class="bar" data-y="Year 1" data-f="0 → 2k followers" data-r="≈ $1,000" x="92"  y="283" width="80" height="3"   fill="#D4AF37" fill-opacity=".55"/>
+            <rect class="bar" data-y="Year 2" data-f="2k → 25k followers" data-r="≈ $24,000" x="216" y="278" width="80" height="8"   fill="#D4AF37" fill-opacity=".7"/>
+            <rect class="bar" data-y="Year 3" data-f="25k → 120k followers" data-r="≈ $140,000" x="340" y="240" width="80" height="46"  fill="#D4AF37" fill-opacity=".85"/>
+            <rect class="bar" data-y="Year 4" data-f="120k → 300k followers" data-r="≈ $320,000" x="464" y="182" width="80" height="104" fill="#D4AF37"/>
+            <rect class="bar" data-y="Year 5" data-f="400k+ &amp; own products" data-r="$500k – $700k" x="588" y="91"  width="80" height="195" fill="#D4AF37"/>
+          </g>
+          <g font-family="Bahnschrift,'Rajdhani',sans-serif" font-weight="600" font-size="13" text-anchor="middle" fill="#C9CCD1">
+            <text x="132" y="274">$1k</text><text x="256" y="270">$24k</text><text x="380" y="230">$140k</text><text x="504" y="172">$320k</text><text x="628" y="81" fill="#F2F2ED" font-weight="700">$500–700k</text>
+          </g>
+          <g font-family="Bahnschrift,'Rajdhani',sans-serif" font-weight="600" font-size="12" text-anchor="middle" fill="#9AA0A8" letter-spacing="1">
+            <text x="132" y="306">YR 1</text><text x="256" y="306">YR 2</text><text x="380" y="306">YR 3</text><text x="504" y="306">YR 4</text><text x="628" y="306">YR 5</text>
+          </g>
+        </svg>
+        <div class="tip" id="tip"></div>
+      </div>
+    </figure>
+    <div class="plain"><b>In plain English</b> The first year feels like you're doing it for free. You kind of are — you're buying practice cheap while nobody's watching. That's the secret most people quit right before it works.</div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="kick">Step 3 · How a channel makes money</div>
+    <h2>One audience. <span class="g">Five ways</span> it pays you.</h2>
+    <p>You don't pick one — you stack them as you grow. Attention turns into money through five pipes:</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Ad money from the platform</h3><p>YouTube &amp; TikTok pay you a slice of the ads on your videos — roughly <strong>$8–$15 per 1,000 views</strong> in cars. Small at first, but every video keeps earning.</p><span class="tag">The floor</span></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Brand deals — the real money</h3><p>Car &amp; gear companies pay you to feature them: <strong>$2,000–$20,000</strong> per sponsored segment once you're mid-size. This is what buys the car.</p><span class="tag">The engine</span></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Affiliate links</h3><p>Link the products you already use and earn a cut of every sale. Works while you sleep.</p><span class="tag">Passive</span></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Your own products</h3><p>Once people trust you, sell <em>your</em> thing: merch, a detailing line, a course. Highest profit — you own it.</p><span class="tag">Own it</span></div></div>
+      <div class="step"><div class="n">5</div><div><h3>Services the audience sends you</h3><p>Detailing jobs, filming for dealerships, event coverage. The brand hands you customers.</p><span class="tag">Cash now</span></div></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="kick act">Step 4 · The weekly machine</div>
+    <h2>A loop you can run even when you <span class="e">don't feel like it</span></h2>
+    <p>A business is a loop you repeat. Here's yours — the same four moves every week, forever. This is the whole job.</p>
+    <div class="loop">
+      <div class="node"><div class="ic">Move 1</div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4a2 2 0 0 1 2-2h2.2l1.3-2.2h6.6l1.3 2.2h2.2a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.4" r="3.7"/></svg><div class="w">Capture</div><p>Film everything car — on your phone.</p></div>
+      <div class="node"><div class="ic">Move 2</div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.4" cy="17.6" r="2.6"/><circle cx="6.4" cy="6.4" r="2.6"/><path d="M8.6 8.4L20 18.4M8.6 15.6L20 5.6"/></svg><div class="w">Cut</div><p>One long video. Slice 5–7 shorts from it.</p></div>
+      <div class="node"><div class="ic">Move 3</div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.4V3.6"/><path d="M7.6 8L12 3.6 16.4 8"/><path d="M4 15v3.6a1.8 1.8 0 0 0 1.8 1.8h12.4A1.8 1.8 0 0 0 20 18.6V15"/></svg><div class="w">Post</div><p>One short a day. One long video weekly.</p></div>
+      <div class="node"><div class="ic">Move 4</div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20.4h16.8"/><path d="M3.6 20.4V3.6"/><path d="M7.4 16.6l3.6-4.6 3.2 2.6 4.6-6.4"/></svg><div class="w">Log</div><p>Write down what you posted &amp; learned.</p></div>
+    </div>
+    <div class="plain"><b>In plain English</b> You do NOT need a $2,000 camera. Every big car creator started on a phone. Buy better gear later, out of profit — never before.</div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="kick">Step 5 · The four phases</div>
+    <h2>Where this goes, mapped to how <span class="g">old you are</span></h2>
+    <div class="steps">
+      <div class="step p0"><div class="n">0</div><div><h3>Reps <span class="age">· now, age 11–14</span></h3><p>Zero dollars, zero pressure to earn. Run the loop 100 times and get good. Open accounts <strong>with a parent</strong> (YouTube needs 13+). Start your streak and don't break it.</p></div></div>
+      <div class="step p1"><div class="n">1</div><div><h3>First money <span class="age">· age 14–16</span></h3><p>Turn on monetization. Land your first brand deal. Put the first dollars into slightly better gear — and <strong>track every dollar</strong>.</p></div></div>
+      <div class="step p2"><div class="n">2</div><div><h3>Scale <span class="age">· age 16–18</span></h3><p>Income is steady. Start an LLC (with a parent). Hire an editor so you make <em>more</em> videos, not fewer. Add products.</p></div></div>
+      <div class="step p3"><div class="n">3</div><div><h3>The business <span class="age">· age 18+</span></h3><p>Products, services, a small team, ~$500k/yr. Now you walk in and pay cash — and the car costs less than one good quarter.</p></div></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="kick">Step 6 · The scoreboard</div>
+    <h2>Check these <span class="e">every week</span></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>What you track</th><th>What it tells you</th><th>Early target</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Consistency streak</strong></td><td>The only one that matters at first</td><td>Never miss a week</td></tr>
+          <tr><td>Posts / week</td><td>More shots = more luck</td><td>7 shorts + 1 long</td></tr>
+          <tr><td>Watch time %</td><td>Is it actually good?</td><td>Going up each month</td></tr>
+          <tr><td>Followers</td><td>Your reach</td><td>New ones weekly</td></tr>
+          <tr><td>Brand deals / mo</td><td>The real income</td><td>First one by Year 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="truth"><div class="lab">The honest part</div><p>Most people who start this quit in year one, when nobody's watching yet — not because they lacked talent, but because they lacked <strong>patience and reps</strong>. The algorithm owes you nothing. Never buy the car on credit. This only works if you treat the quiet years as the price of the ticket.</p></div>
+  </section>
+
+  <section>
+    <div class="kick act">Your move · this week</div>
+    <h2>Start the machine in <span class="e">5 steps</span></h2>
+    <div class="cta">
+      <ol>
+        <li>Pick a channel name and make the account <strong>with a parent</strong>.</li>
+        <li>Film <strong>three</strong> car videos this weekend — any car, your phone.</li>
+        <li>Post <strong>one</strong>. Post it even if it's bad. <em>Especially</em> if it's bad.</li>
+        <li>Write down entry #1 in your build log. Start the streak.</li>
+        <li>Come back next week and do it again. That's the whole business.</li>
+      </ol>
+    </div>
+    <div class="plain"><b>Print the checklist</b> There's a one-page "First Weekend" checklist made to print and tape to your wall — it's in this same Founder Kit folder.</div>
+  </section>
+
+  <hr>
+  <footer>
+    Velocity Media Co.<br>
+    <span class="m">Capture. Create. Compound.</span><br>
+    Discipline on camera. Compounding off camera.
+  </footer>
+
+</div>
+<script>
+  (function(){
+    var chart=document.querySelector('.chart'),tip=document.getElementById('tip');
+    if(!chart||!tip)return;
+    [].slice.call(chart.querySelectorAll('.bar')).forEach(function(b){
+      b.setAttribute('role','img');
+      b.setAttribute('aria-label',b.dataset.y+': '+b.dataset.r+' per year, '+b.dataset.f);
+      function show(){
+        tip.innerHTML='<span class="ty">'+b.dataset.y+'</span><br><span class="tf">'+b.dataset.f+'</span><br>'+b.dataset.r+' / yr';
+        var cr=chart.getBoundingClientRect(),br=b.getBoundingClientRect();
+        tip.style.left=(br.left-cr.left+br.width/2)+'px';tip.style.top=(br.top-cr.top)+'px';tip.style.opacity='1';
+      }
+      function hide(){tip.style.opacity='0'}
+      b.addEventListener('mouseenter',show);b.addEventListener('mousemove',show);b.addEventListener('mouseleave',hide);
+      b.setAttribute('tabindex','0');b.addEventListener('focus',show);b.addEventListener('blur',hide);
+    });
+  })();
+</script>
+</body>
+</html>

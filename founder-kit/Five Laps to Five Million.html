@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Velocity — Five Laps to Five Million</title>
+<style>
+/* ── Dark-first. This board is a pit wall, so dark IS the design.
+   Light is defined properly underneath so it survives either host. ── */
+:root{
+  --bg:#0E1116; --surface:#161B23; --surface-2:#1C232D;
+  --text:#EEF2F7; --muted:#8A94A6; --dim:#5C6678;
+  --accent:#FF8A1F;      /* rev amber */
+  --accent-2:#35D0E8;    /* telemetry cyan */
+  --redline:#FF4438;
+  --go:#4ADE80;
+  --line:#242C38;
+  --glow:rgba(255,138,31,.14);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#EDF1F6;
+    --text:#101520; --muted:#5A6577; --dim:#8B95A6;
+    --accent:#D9660A; --accent-2:#0E7C8F; --redline:#C62A20; --go:#177A45;
+    --line:#DDE3EB; --glow:rgba(217,102,10,.10);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#EDF1F6;
+  --text:#101520; --muted:#5A6577; --dim:#8B95A6;
+  --accent:#D9660A; --accent-2:#0E7C8F; --redline:#C62A20; --go:#177A45;
+  --line:#DDE3EB; --glow:rgba(217,102,10,.10);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+  font-variant-numeric:tabular-nums}
+
+.wrap{max-width:940px;margin:0 auto;padding:0 22px}
+section{padding:58px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+
+/* ── the timing-board label: a lit square + condensed caps ── */
+.tag{display:flex;align-items:center;gap:9px;margin:0 0 14px}
+.tag i{width:9px;height:9px;background:var(--accent);border-radius:2px;
+  box-shadow:0 0 12px var(--accent);flex:none}
+.tag span{font-family:ui-monospace,"SF Mono",Consolas,monospace;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+h1{font-size:clamp(40px,8.5vw,82px);line-height:.95;letter-spacing:-.035em;
+  font-weight:850;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(25px,4.2vw,36px);line-height:1.1;letter-spacing:-.02em;
+  font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;font-weight:750;margin:0 0 5px;letter-spacing:-.01em}
+p{margin:0 0 15px;max-width:66ch}
+.lede{font-size:19.5px;color:var(--muted);max-width:60ch}
+strong{font-weight:750}
+em{color:var(--accent);font-style:normal;font-weight:700}
+
+/* ── HERO ── */
+.hero{padding:64px 0 54px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% 30% 40% -30%;
+  background:radial-gradient(circle at 30% 40%,var(--glow),transparent 62%);
+  pointer-events:none}
+.hero>*{position:relative}
+.target{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:26px 0 8px}
+.target .big{font-family:ui-monospace,"SF Mono",Consolas,monospace;
+  font-size:clamp(56px,13vw,124px);font-weight:700;line-height:.85;
+  letter-spacing:-.045em;color:var(--accent)}
+.target .unit{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ── the reframe: two states of the same number ── */
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;
+  margin:26px 0 0}
+.swap .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px}
+.swap .box.dead{opacity:.55}
+.swap .box.dead .k{color:var(--redline)}
+.swap .box.live{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 34px -18px var(--accent)}
+.swap .k{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+.swap .v{font-size:19px;font-weight:750;line-height:1.25;margin:0 0 6px}
+.swap .n{font-size:14.5px;color:var(--muted);margin:0}
+.swap .arrow{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:700}
+
+/* ── generic cards ── */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{font-size:15px;color:var(--muted);margin:0}
+.card .num{font-family:ui-monospace,Consolas,monospace;font-size:31px;font-weight:700;
+  letter-spacing:-.03em;color:var(--accent);line-height:1;margin:0 0 9px}
+.card.cy .num{color:var(--accent-2)}
+.card.rd .num{color:var(--redline)}
+
+/* ── THE NUMBER ── */
+.hit{background:var(--surface);border:1px solid var(--accent);border-radius:20px;
+  padding:38px 30px;text-align:center;position:relative;overflow:hidden;margin-top:8px}
+.hit::after{content:"";position:absolute;inset:auto -20% -70% -20%;height:150%;
+  background:radial-gradient(ellipse at 50% 0%,var(--glow),transparent 60%)}
+.hit>*{position:relative}
+.hit .two{font-family:ui-monospace,Consolas,monospace;
+  font-size:clamp(76px,20vw,180px);font-weight:700;line-height:.8;
+  letter-spacing:-.05em;color:var(--accent);margin:0}
+.hit .cap{font-size:clamp(17px,3vw,23px);font-weight:750;letter-spacing:-.01em;margin:14px 0 0}
+.hit .sub{color:var(--muted);font-size:15.5px;margin:9px auto 0;max-width:46ch}
+
+/* ── tables ── */
+.scroll{overflow-x:auto;margin-top:20px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:15.5px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-family:ui-monospace,Consolas,monospace;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);font-weight:400;background:var(--surface-2)}
+td.n{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.win{color:var(--accent);font-weight:700}
+.lose{color:var(--dim)}
+
+/* ── the five laps ── */
+.laps{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.lap{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.lap .no{font-family:ui-monospace,Consolas,monospace;font-size:30px;font-weight:700;
+  color:var(--dim);line-height:1;letter-spacing:-.04em}
+.lap .body h3{margin:0 0 3px}
+.lap .body p{font-size:14.5px;color:var(--muted);margin:0;max-width:60ch}
+.lap .rev{font-family:ui-monospace,Consolas,monospace;font-size:15px;color:var(--accent-2);
+  font-weight:700;display:block;margin:0 0 3px}
+.lap.out{border-color:var(--accent-2)}
+.lap.out .no{color:var(--accent-2)}
+.lap.red{border-color:var(--redline)}
+.lap.red .no,.lap.red .rev{color:var(--redline)}
+
+/* ── chart ── */
+.chartbox{margin-top:24px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:22px 20px 14px}
+.chartbox svg{width:100%;height:auto;display:block}
+.axis{font-family:ui-monospace,Consolas,monospace;font-size:9px;fill:var(--muted);
+  letter-spacing:.08em}
+
+/* ── callout ── */
+.note{border-left:3px solid var(--accent);background:var(--surface);
+  border-radius:0 14px 14px 0;padding:20px 24px;margin-top:22px}
+.note p:last-child{margin-bottom:0}
+.note.cy{border-left-color:var(--accent-2)}
+
+/* ── checklist ── */
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;
+  display:flex;flex-direction:column;gap:11px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:14px;
+  align-items:start;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:15px 17px}
+ol.steps li::before{content:counter(s,decimal-leading-zero);
+  font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--accent);
+  font-weight:700;padding-top:3px;letter-spacing:.05em}
+ol.steps li p{margin:0;font-size:15px;color:var(--muted)}
+ol.steps li h3{font-size:15.5px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--dim);font-size:13.5px}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:44px 0}
+  .swap{grid-template-columns:1fr}
+  .swap .arrow{justify-content:center;transform:rotate(90deg);font-size:20px}
+  .lap{grid-template-columns:44px 1fr;gap:12px;padding:14px}
+  .lap .no{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<section class="hero">
+  <div class="tag"><i></i><span>Velocity Media Co. · Founder Board</span></div>
+  <h1>Five laps to five million.</h1>
+  <p class="lede">Jax has five years before he graduates. This is what the number
+  actually is, what it breaks into, and the one year that decides all of it.</p>
+
+  <div class="target">
+    <span class="big mono">$5M</span>
+    <span class="unit">by graduation · 5 years</span>
+  </div>
+</section>
+
+<section>
+  <div class="tag"><i></i><span>01 · The reframe</span></div>
+  <h2>Change what the number means, or it never happens.</h2>
+  <p>Everyone hears "five million dollars" and pictures cash in a bank account. That version
+  requires earning about <strong class="mono">$7M</strong> gross after tax. On a media path,
+  in five years, starting at fourteen — that isn't a plan, it's a wish.</p>
+  <p>But <em>value</em> is a different number entirely, and it's the one that's actually reachable.</p>
+
+  <div class="swap">
+    <div class="box dead">
+      <p class="k">The wish</p>
+      <p class="v">$5M in cash</p>
+      <p class="n">Needs ~$7M earned gross. No realistic path in five years.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box live">
+      <p class="k">The plan</p>
+      <p class="v">$1M profit × 5× multiple</p>
+      <p class="n">A business clearing $1M a year is <em>worth</em> about $5M. Same target, real route.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>So the goal is not "make five million dollars."</strong> It is:
+    <em>build something that clears $1M profit in year five.</em> Everything below is
+    that one sentence, broken down.</p>
+  </div>
+</section>
+
+<section>
+  <div class="tag"><i></i><span>02 · The margin decision</span></div>
+  <h2>This choice is worth more than any amount of hustle.</h2>
+  <p><strong class="mono">$1M</strong> profit a year is <strong class="mono">$83k</strong> a month.
+  How much you have to sell to get there depends entirely on margin — and this is where most
+  people lose the race before the lights go out.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>What you sell</th><th>Margin</th><th>Revenue needed</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Physical product</td><td class="n">~30%</td><td class="n lose">$3.3M / yr</td>
+            <td class="lose">Inventory, shipping, cash stuck in stuff</td></tr>
+        <tr><td><strong>Digital / IP</strong></td><td class="n">~70–90%</td>
+            <td class="n win">$1.4M / yr</td><td class="win">Same profit, less than half the work</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:18px">Identical profit at the end. <strong>Less than half the revenue to get
+  there.</strong> Digital wins and it isn't close — nothing sitting in a garage, nothing to ship,
+  nothing to buy before you get paid.</p>
+</section>
+
+<section>
+  <div class="tag"><i></i><span>03 · The number</span></div>
+  <h2>What $1.4M actually looks like day to day.</h2>
+  <p>Same revenue target, three different price points. Watch what happens to the daily number:</p>
+
+  <div class="cards">
+    <div class="card rd">
+      <p class="num">77</p><h3>a day</h3>
+      <p>28,000 sales a year at <span class="mono">$50</span></p>
+    </div>
+    <div class="card cy">
+      <p class="num">8</p><h3>a day</h3>
+      <p>2,800 sales a year at <span class="mono">$500</span></p>
+    </div>
+    <div class="card">
+      <p class="num">2</p><h3>a day</h3>
+      <p>700 sales a year at <span class="mono">$2,000</span></p>
+    </div>
+  </div>
+
+  <div class="hit">
+    <p class="two mono">2</p>
+    <p class="cap">Two sales a day. Not two thousand. Two.</p>
+    <p class="sub">That is the entire distance between a $5M business and a hobby — and it is
+    not about working harder. It is about selling something worth more.</p>
+  </div>
+</section>
+
+<section>
+  <div class="tag"><i></i><span>04 · The five laps</span></div>
+  <h2>Almost all the money arrives in the last eighteen months.</h2>
+  <p>This curve is the honest shape of it. Not a straight line, and not supposed to be.</p>
+
+  <div class="chartbox">
+    <svg viewBox="0 0 700 260" role="img" aria-label="Revenue curve: near zero in year one, rising steeply to 1.4 million in year five">
+      <defs>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g stroke="var(--line)" stroke-width="1">
+        <line x1="46" y1="20"  x2="680" y2="20"/>
+        <line x1="46" y1="76"  x2="680" y2="76"/>
+        <line x1="46" y1="132" x2="680" y2="132"/>
+        <line x1="46" y1="188" x2="680" y2="188"/>
+        <line x1="46" y1="220" x2="680" y2="220"/>
+      </g>
+      <text class="axis" x="0" y="24">$1.4M</text>
+      <text class="axis" x="0" y="80">$1.0M</text>
+      <text class="axis" x="0" y="136">$600K</text>
+      <text class="axis" x="0" y="192">$200K</text>
+      <text class="axis" x="6" y="224">$0</text>
+      <path d="M78,219 L228,217 L378,196 L528,136 L678,26 L678,220 L78,220 Z" fill="url(#fill)"/>
+      <path d="M78,219 L228,217 L378,196 L528,136 L678,26"
+            fill="none" stroke="var(--accent)" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="78"  cy="219" r="4.5" fill="var(--bg)" stroke="var(--accent-2)" stroke-width="3"/>
+      <circle cx="228" cy="217" r="4"   fill="var(--accent)"/>
+      <circle cx="378" cy="196" r="4"   fill="var(--accent)"/>
+      <circle cx="528" cy="136" r="4"   fill="var(--accent)"/>
+      <circle cx="678" cy="26"  r="6"   fill="var(--redline)"/>
+      <g class="axis" text-anchor="middle">
+        <text x="78"  y="248">LAP 1</text><text x="228" y="248">LAP 2</text>
+        <text x="378" y="248">LAP 3</text><text x="528" y="248">LAP 4</text>
+        <text x="678" y="248">LAP 5</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="laps">
+    <div class="lap out">
+      <div class="no mono">01</div>
+      <div class="body"><span class="rev mono">~$0</span>
+        <h3>The out lap</h3>
+        <p>Audience, habit, reps. In racing the out lap is slow on purpose — you are warming
+        tyres, and rushing it wrecks the whole run. This year pays nothing and it is meant to.</p></div>
+    </div>
+    <div class="lap">
+      <div class="no mono">02</div>
+      <div class="body"><span class="rev mono">$10K – $50K</span>
+        <h3>First real offer</h3>
+        <p>Something to actually sell to the people who showed up. Small, imperfect, priced.</p></div>
+    </div>
+    <div class="lap">
+      <div class="no mono">03</div>
+      <div class="body"><span class="rev mono">$100K – $250K</span>
+        <h3>It works — and you know why</h3>
+        <p>The difference between luck and a business is being able to explain the sale.</p></div>
+    </div>
+    <div class="lap">
+      <div class="no mono">04</div>
+      <div class="body"><span class="rev mono">$400K – $800K</span>
+        <h3>Scale what worked</h3>
+        <p>No new ideas. Pour everything into the one thing already proven.</p></div>
+    </div>
+    <div class="lap red">
+      <div class="no mono">05</div>
+      <div class="body"><span class="rev mono">$1M+ profit → $5M valuation</span>
+        <h3>Redline</h3>
+        <p>Two sales a day, every day, at a price that respects the work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="tag"><i></i><span>05 · The one that decides it</span></div>
+  <h2>Year one pays nothing. That is the design, not the failure.</h2>
+  <p>This is the most important thing on this board, so it gets its own page.</p>
+  <p>Almost everyone quits in <strong>month seven of year one</strong>. Not because the plan was
+  wrong — because they were measuring effort against money, and the money isn't there yet.
+  It isn't supposed to be there yet.</p>
+
+  <div class="note cy">
+    <p><strong>The ones who make it measure effort against reps.</strong> Did I post? Did I log
+    the week? That is a question you can win every single week, in a year where the revenue
+    question has no good answer.</p>
+  </div>
+
+  <p style="margin-top:18px">Which is exactly why the <strong>Weekly Ritual</strong> in the Founder
+  Kit matters more than it looks. It is not paperwork. It is the machine that carries you through
+  the year that doesn't pay — and in this vault, it pays in florins while the market pays nothing.</p>
+  <p><em>Work that isn't written down didn't happen.</em></p>
+</section>
+
+<section>
+  <div class="tag"><i></i><span>06 · What actually kills it</span></div>
+  <h2>Three risks, in order of how likely they are to end this.</h2>
+  <div class="cards">
+    <div class="card rd">
+      <p class="num">01</p><h3>Quitting in year one</h3>
+      <p>By an enormous margin the biggest one. Every other problem here is solvable.</p>
+    </div>
+    <div class="card">
+      <p class="num">02</p><h3>An audience with nothing to sell</h3>
+      <p>Views are not revenue. If there is no offer, a million followers pay nothing.</p>
+    </div>
+    <div class="card">
+      <p class="num">03</p><h3>Pricing too low</h3>
+      <p>A $50 product needs <span class="mono">40×</span> the customers of a $2,000 one.
+      Same year, forty times the work.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="tag"><i></i><span>07 · This week</span></div>
+  <h2>Lap one starts with something small enough to actually do.</h2>
+  <ol class="steps">
+    <li><div><h3>Run the Weekly Ritual once, alone</h3>
+      <p>New Build Log note, date plus week number, paste the block, one honest sentence. Two minutes.</p></div></li>
+    <li><div><h3>Name the thing you would sell at $2,000</h3>
+      <p>You do not have to build it. Just write down what it would be and who it is for. That sentence is the whole business.</p></div></li>
+    <li><div><h3>Pick the posting cadence you will not break</h3>
+      <p>Choose the one you can hit on your worst week, not your best. A cadence you miss is worse than a slower one you keep.</p></div></li>
+    <li><div><h3>Set up the entity side</h3>
+      <p>For Colton: bank, Stripe and tax sit with you while Jax is a minor. Put in writing now what is his — far cleaner than unwinding it at $200K.</p></div></li>
+  </ol>
+</section>
+
+<footer>
+  <p><strong>Velocity Media Co.</strong> · Founder Board v1 · built with Jax, September 2026<br>
+  Figures are planning targets, not forecasts or guarantees. Revisit at the end of every lap.</p>
+</footer>
+
+</div>
+
+</body>
+</html>

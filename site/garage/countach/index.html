@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090e">
+<title>Countach LP5000 QV · Velocity Garage</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  :root{--bg:#07090e;--ink:#f3f5f9;--mist:#aeb8cc;--faint:#6b7796;--line:#20263a;
+    --acc:#e0b34a;--jax:#f2760c;
+    --sans:"Inter",system-ui,sans-serif;--disp:"Syne",sans-serif;--mono:"DM Mono",monospace;--serif:"Fraunces",Georgia,serif;
+    --ease:cubic-bezier(.22,1,.36,1);}
+  *{box-sizing:border-box} html{scroll-behavior:smooth} html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none} img{display:block}
+  ::selection{background:var(--acc);color:#07090e}
+  .ph{background:
+    radial-gradient(120% 90% at 30% 10%, color-mix(in srgb,var(--acc) 40%,transparent), transparent 60%),
+    radial-gradient(120% 90% at 80% 90%, rgba(242,118,12,.22), transparent 55%),
+    linear-gradient(160deg,#0d1120,#05070c)}
+  .prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:60;box-shadow:0 0 14px var(--acc)}
+  .bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:15px 20px;background:linear-gradient(180deg,rgba(7,9,14,.9),transparent);transition:background .4s}
+  .bar a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+  .bar a:hover{color:var(--ink)}
+  .bar .nm{font-family:var(--disp);font-weight:800;letter-spacing:.02em;color:var(--ink)}
+</style></head>
+<body>
+<style>
+  .cover{position:relative;height:100svh;min-height:600px;display:flex;align-items:flex-end;overflow:hidden}
+  .cover .coverimg{position:absolute;inset:-6% 0;background-size:cover;background-position:center;z-index:0;will-change:transform}
+  .cover::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,9,14,.28),rgba(7,9,14,.05) 42%,rgba(7,9,14,.97))}
+  .cover .cwrap{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;padding:0 24px 7vh}
+  .cover .k{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+  .cover h1{font-family:var(--disp);font-weight:800;font-size:clamp(46px,12vw,116px);line-height:.84;margin:14px 0 0;letter-spacing:-.01em}
+  .cover .sub{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.3vw,23px);color:var(--mist);margin:18px 0 0;max-width:42ch}
+  .ribbon{display:flex;gap:34px;flex-wrap:wrap;margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+  .ribbon .st .v{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3.6vw,40px);line-height:1;color:var(--ink)}
+  .ribbon .st .v span{color:var(--acc)}
+  .ribbon .st .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-top:7px}
+  .loc{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:18px 0 0}
+
+  .beat{position:relative;height:100svh;min-height:560px;display:flex;background-size:cover;background-position:center;align-items:center}
+  .beat::after{content:"";position:absolute;inset:0}
+  .beat.left::after{background:linear-gradient(90deg,rgba(7,9,14,.92) 0%,rgba(7,9,14,.5) 46%,transparent 82%)}
+  .beat.right::after{background:linear-gradient(270deg,rgba(7,9,14,.92) 0%,rgba(7,9,14,.5) 46%,transparent 82%)}
+  .beat .cap{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;padding:0 28px}
+  .beat.right .cap{text-align:right}
+  /* 32ch was measured in the BODY font (~322px), but the title inside is 54px Syne: one word like
+     "somewhere." ran 531px. Sized for the headline now, never wider than the screen. */
+  .beat .cap .inner{max-width:min(34rem,100%);opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .beat.right .cap .inner{margin-left:auto}
+  .beat.in .cap .inner{opacity:1;transform:none}
+  .beat .num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--acc);opacity:.9}
+  .beat .bk{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);margin-top:6px}
+  .beat .bt{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.8vw,54px);line-height:1.0;margin:12px 0 0;overflow-wrap:break-word}
+  .beat .bb{font-size:clamp(15px,1.9vw,18px);line-height:1.66;color:var(--mist);margin:18px 0 0}
+
+  .quote{position:relative;min-height:78svh;display:grid;place-items:center;text-align:center;padding:16vh 24px;overflow:hidden}
+  .quote .coverimg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;opacity:.24}
+  .quote::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 50% 50%,transparent,rgba(7,9,14,.85))}
+  .quote blockquote{position:relative;z-index:2;margin:0;max-width:20ch;font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(28px,5.2vw,60px);line-height:1.08;opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .quote.in blockquote{opacity:1;transform:none}
+  .quote blockquote .mk{color:var(--acc)}
+
+  .specs{padding:min(15vh,140px) 24px;max-width:1080px;margin:0 auto}
+  .specs .k{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);text-align:center}
+  .specs h3{font-family:var(--disp);font-weight:800;font-size:clamp(28px,4.4vw,46px);text-align:center;margin:10px 0 40px}
+  .srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+  .sc{min-width:0;padding:24px 6px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .sc.in{opacity:1;transform:none}
+  .sc:nth-child(odd){border-right:1px solid var(--line);padding-right:24px}
+  .sc:nth-child(even){padding-left:24px}
+  .sc .sk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .sc .sv{font-family:var(--disp);font-weight:800;font-size:clamp(18px,2.4vw,25px);margin:7px 0 0;overflow-wrap:anywhere}
+
+  .gal{padding:0 24px min(15vh,140px);max-width:1280px;margin:0 auto}
+  .gal .k{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);text-align:center}
+  .gal h3{font-family:var(--disp);font-weight:800;font-size:clamp(28px,4.4vw,46px);text-align:center;margin:10px 0 34px}
+  .ggrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .gitem{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer;
+    background-size:cover;background-position:center;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .gitem.in{opacity:1;transform:none}
+  .gitem::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,9,14,.85));transition:opacity .3s}
+  .gitem:hover{border-color:var(--acc)} .gitem:hover::after{opacity:.7}
+  .gitem .gl{position:absolute;left:0;bottom:0;z-index:2;padding:12px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  #lb{position:fixed;inset:0;z-index:80;background:rgba(4,5,9,.94);display:none;place-items:center;padding:4vw;cursor:zoom-out}
+  #lb.on{display:grid} #lb img{max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+
+  .end{text-align:center;padding:2vh 24px 16vh}
+  .end .more{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--mist);border:1px solid var(--line);border-radius:999px;padding:14px 24px;transition:border-color .3s,color .3s}
+  .end .more:hover{color:var(--ink);border-color:var(--acc)}
+  .credit{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:24px}
+</style>
+  <div class="prog"></div>
+  <div class="bar"><a class="nm" href="/registry/#lamborghini-countach-lp5000-quattrovalvole">◂ The Garage</a><a href="/">Velocity</a></div>
+  <header class="cover">
+    <div class="coverimg" style="background-image:url(/garage/cars/countach/front.jpg)"></div>
+    <div class="cwrap">
+      <div class="k">1985 · Lamborghini · The Poster, In Person</div>
+      <h1>Countach LP5000 QV</h1>
+      <p class="sub">The car that hung on ten million bedroom walls — and still stops traffic.</p>
+      
+      <div class="loc">Bianco White · Coastal overlook · golden hour</div>
+    </div>
+  </header>
+  
+  <section class="beat left" data-reveal style="background-image:url(/garage/cars/countach/front.jpg)">
+    <div class="cap"><div class="inner">
+      <div class="num">01 / 04</div>
+      <div class="bk">The wedge</div>
+      <div class="bt">Nothing before it looked like this.</div>
+      <p class="bb">Flat, low, impossibly wide — the Countach was drawn with a ruler and an attitude. Head-on at golden hour, the white paint goes warm and the whole '80s comes flooding back.</p>
+    </div></div>
+  </section>
+  <section class="beat right" data-reveal style="background-image:url(/garage/cars/countach/side.jpg)">
+    <div class="cap"><div class="inner">
+      <div class="num">02 / 04</div>
+      <div class="bk">The profile</div>
+      <div class="bt">One long slice toward the ground.</div>
+      <p class="bb">This is the angle every kid drew in the margins. From the side the Countach is all wedge and air intakes, sitting like it is already doing 100 standing still.</p>
+    </div></div>
+  </section>
+  <section class="beat left" data-reveal style="background-image:url(/garage/cars/countach/rear.jpg)">
+    <div class="cap"><div class="inner">
+      <div class="num">03 / 04</div>
+      <div class="bk">The tail</div>
+      <div class="bt">Wide hips and that wing.</div>
+      <p class="bb">Massive rear, quad tail lights, the optional wing that everyone specced anyway. We let the sunset burn behind it and kept the shape black-and-gold.</p>
+    </div></div>
+  </section>
+  <section class="beat right" data-reveal style="background-image:url(/garage/cars/countach/wheel.jpg)">
+    <div class="cap"><div class="inner">
+      <div class="num">04 / 04</div>
+      <div class="bk">In the details</div>
+      <div class="bt">Telephone-dial wheels. Icon status.</div>
+      <p class="bb">The five-hole 'telephone dial' wheel is as famous as the car. Close and low, gold light raking across the paint — this is the frame that proves it is real, not a poster.</p>
+    </div></div>
+  </section>
+  <section class="specs">
+    <div class="k">Under it all</div>
+    <h3>The numbers</h3>
+    <div class="srow"><div class="sc" data-reveal><div class="sk">Engine</div><div class="sv">5.2L V12</div></div><div class="sc" data-reveal><div class="sk">Power</div><div class="sv">≈ 455 hp</div></div><div class="sc" data-reveal><div class="sk">Doors</div><div class="sv">Scissor — up, not out</div></div><div class="sc" data-reveal><div class="sk">Legacy</div><div class="sv">The shape of a decade</div></div></div>
+  </section>
+  <section class="gal">
+    <div class="k">The full set</div>
+    <h3>Every angle · 4</h3>
+    <div class="ggrid"><div class="gitem" data-reveal data-full="/garage/cars/countach/front.jpg" style="background-image:url(/garage/cars/countach/front.jpg)"><div class="gl">Front 3/4</div></div><div class="gitem" data-reveal data-full="/garage/cars/countach/side.jpg" style="background-image:url(/garage/cars/countach/side.jpg)"><div class="gl">Profile</div></div><div class="gitem" data-reveal data-full="/garage/cars/countach/rear.jpg" style="background-image:url(/garage/cars/countach/rear.jpg)"><div class="gl">Rear 3/4</div></div><div class="gitem" data-reveal data-full="/garage/cars/countach/wheel.jpg" style="background-image:url(/garage/cars/countach/wheel.jpg)"><div class="gl">Wheel</div></div></div>
+  </section>
+  <div id="lb"><img alt=""></div>
+  <div class="end">
+    <a class="more" href="/garage/aventador/">Next in the garage · Aventador SVJ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="credit">Shot for Velocity</div>
+  </div>
+
+<script>
+(function(){
+  var prog=document.querySelector('.prog');
+  function onScroll(){var h=document.documentElement,max=(h.scrollHeight-h.clientHeight)||1;
+    if(prog)prog.style.width=(h.scrollTop/max*100)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.2});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+  // cover parallax — the image drifts and settles as you scroll off the top
+  var ci=document.querySelector('.coverimg');
+  if(ci){var tick=function(){var y=window.scrollY||0;ci.style.transform='translateY('+(y*0.28)+'px) scale('+(1+Math.min(y/2600,.12))+')';requestAnimationFrame(function(){});};
+    document.addEventListener('scroll',function(){window.requestAnimationFrame(tick);},{passive:true});tick();}
+  // lightbox
+  var lb=document.getElementById('lb');
+  if(lb){var lbimg=lb.querySelector('img');
+    document.querySelectorAll('.gitem').forEach(function(g){g.addEventListener('click',function(){
+      lbimg.src=g.getAttribute('data-full');lb.classList.add('on');});});
+    lb.addEventListener('click',function(){lb.classList.remove('on');});}
+})();
+</script>
+</body></html>

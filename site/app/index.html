@@ -1,0 +1,877 @@
+<!doctype html><html lang="en"><head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Velocity.X — the app</title>
+<link rel="icon" href="/assets/favicon.svg">
+<style>
+:root{--o:#FF6A00;--bg:#07080b;--pnl:#101218;--ln:#1e2129;--tx:#eceef2;--mu:#8e94a3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:26px 20px 90px}
+a.back{color:var(--mu);text-decoration:none;font-size:13.5px}
+a.back:hover{color:var(--o)}
+.hero{padding:34px 0 8px;border-bottom:1px solid var(--ln);margin-bottom:34px}
+.kick{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--o);font-weight:700}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);margin:.15em 0 .1em;letter-spacing:-.035em;line-height:1.02}
+h1 .x{color:var(--o)}
+.lede{color:var(--mu);font-size:1.05rem;max-width:56ch;margin:.5em 0 1.4em}
+.yours{background:linear-gradient(100deg,rgba(255,106,0,.12),transparent);
+ border-left:3px solid var(--o);padding:.85rem 1.1rem;margin:0 0 1.6rem;max-width:74ch;font-size:.95rem}
+h2{font-size:1.5rem;margin:3.2rem 0 .4rem;letter-spacing:-.02em}
+h2 .n{color:var(--o);font-size:.75em;margin-right:.5em}
+.sub{color:var(--mu);font-size:.95rem;margin:0 0 1.5rem;max-width:64ch}
+
+/* screen + phone */
+/* The copy is ~200px tall and the phone is ~700px, so aligning to the start left a screen's
+   worth of dead space beside every frame. Centred, the text reads against the middle of the
+   phone it describes. */
+.sc{display:grid;grid-template-columns:1fr 330px;gap:3rem;align-items:center;
+ padding:2.4rem 0;border-top:1px solid var(--ln)}
+/* Alternating sides, set from Python rather than :nth-child — the screens are interleaved with
+   headings, so nth-child counts the wrong things. */
+.sc.flip{grid-template-columns:330px 1fr}
+.sc.flip .scn{order:2}
+.scnum{font-size:12px;letter-spacing:.2em;color:var(--o);font-weight:700;margin-bottom:.3rem}
+.sc h3{font-size:1.35rem;margin:0 0 .3rem;letter-spacing:-.02em;display:flex;
+ flex-wrap:wrap;gap:.6rem;align-items:center}
+.scsub{color:var(--tx);margin:0 0 .9rem;font-size:1rem}
+.scwhy{color:var(--mu);font-size:.92rem;margin:0;max-width:52ch}
+.bl{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--o);font-weight:700;margin-bottom:.25rem}
+.tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+ padding:.2rem .5rem;border-radius:4px;white-space:nowrap}
+.tag.ok{background:rgba(63,185,132,.16);color:#5fd3a4;border:1px solid rgba(63,185,132,.4)}
+.tag.later{background:rgba(142,148,163,.13);color:var(--mu);border:1px solid var(--ln)}
+.tag.dec{background:rgba(255,106,0,.14);color:var(--o);border:1px solid rgba(255,106,0,.45)}
+
+.ph{background:#000;border:9px solid #1a1c22;border-radius:38px;padding:0;overflow:hidden;
+ box-shadow:0 22px 60px rgba(0,0,0,.65);position:sticky;top:18px}
+.phin{background:#0a0b0f;min-height:600px;display:flex;flex-direction:column;
+ font-size:12.5px;line-height:1.45}
+.st{display:flex;justify-content:space-between;padding:.5rem .95rem .2rem;font-size:10.5px;
+ color:var(--mu);font-weight:600}
+.rr{letter-spacing:-1px}
+.hd{display:flex;align-items:center;gap:.45rem;padding:.55rem .95rem .7rem;font-weight:700;
+ font-size:14px;border-bottom:1px solid var(--ln)}
+.mk,.bk{color:var(--o);font-weight:800}
+.dotx{color:var(--o)} .dotai{color:var(--mu)}
+.pill{margin-left:auto;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+ border:1px solid var(--ln);border-radius:20px;padding:.1rem .5rem;color:var(--mu)}
+.tdy{margin:.8rem .95rem;padding:.85rem .9rem;border-radius:13px;
+ background:linear-gradient(135deg,rgba(255,106,0,.2),rgba(255,106,0,.05));
+ border:1px solid rgba(255,106,0,.35)}
+.tk{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);font-weight:700}
+.tq{font-size:14px;font-weight:600;margin:.25rem 0 .6rem;line-height:1.3}
+.cta{width:100%;background:var(--o);color:#140a02;border:0;border-radius:9px;
+ padding:.55rem;font:700 12.5px/1 inherit;cursor:default}
+.cta.gh{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:0 .95rem .55rem}
+.big{background:var(--pnl);border:1px solid var(--ln);border-radius:13px;padding:.75rem .7rem}
+.big.alt{background:rgba(255,106,0,.07);border-color:rgba(255,106,0,.3)}
+.bi{color:var(--o);font-size:17px;line-height:1}
+.bl2{}
+.big .bl{margin:0}
+.big > .bl{display:none}
+.bl,.big .bs{}
+.big .bl{}
+.bs{font-size:10px;color:var(--mu);margin-top:.1rem}
+.big .bl{font-size:13px}
+div.bl{font-size:13px;font-weight:700;color:var(--tx);letter-spacing:0;text-transform:none;margin:.3rem 0 0}
+.rowlbl{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);
+ margin:.85rem .95rem .35rem;font-weight:700}
+.ev,.evbig{display:flex;gap:.65rem;align-items:center;margin:0 .95rem .45rem;padding:.6rem .7rem;
+ background:var(--pnl);border:1px solid var(--ln);border-radius:11px}
+.evbig{background:linear-gradient(120deg,rgba(255,106,0,.13),var(--pnl));
+ border-color:rgba(255,106,0,.3);align-items:flex-start;padding:.8rem}
+.evd{text-align:center;min-width:34px;color:var(--o);font-weight:800;font-size:15px;line-height:1}
+.evd b{display:block;font-size:8.5px;letter-spacing:.1em;color:var(--mu);margin-bottom:.1rem}
+.evd.big{font-size:22px;min-width:42px}
+.evn{font-weight:700;font-size:12.5px}
+.evm{font-size:10.5px;color:var(--mu)}
+.ev.sm{padding:.5rem .7rem}
+.strip{display:flex;gap:.4rem;margin:0 .95rem;overflow:hidden}
+.strip span{flex:1;background:var(--pnl);border:1px solid var(--ln);border-radius:9px;
+ padding:.5rem .35rem;font-size:9.5px;text-align:center;color:var(--mu);white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.tabs{margin-top:auto;display:flex;border-top:1px solid var(--ln);padding:.55rem .3rem .75rem}
+.tabs span{flex:1;text-align:center;font-size:9.5px;color:var(--mu);letter-spacing:.02em}
+.tabs .on{color:var(--o);font-weight:700}
+/* camera */
+.cam{flex:1;display:flex;flex-direction:column;background:
+ radial-gradient(120% 80% at 50% 30%,#15171d,#080910)}
+.camtop{text-align:center;font-size:10.5px;color:var(--mu);padding:.7rem}
+.brackets{position:relative;margin:.3rem 1.1rem;aspect-ratio:1.25;border-radius:12px}
+.brackets i{position:absolute;width:24px;height:24px;border:2px solid var(--o)}
+.brackets i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.brackets i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.brackets i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.brackets i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.carghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ color:#2a2d36;font-size:30px;letter-spacing:-4px}
+.idcard{margin:.5rem .95rem;padding:.7rem .8rem;background:rgba(10,11,15,.92);
+ border:1px solid rgba(255,106,0,.4);border-radius:12px}
+.idk{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:700}
+.idn{font-size:14px;font-weight:800;margin:.15rem 0}
+.idm{font-size:10.5px;color:var(--mu)}
+.idc{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;font-size:10px;color:var(--o);font-weight:700}
+.bar{flex:1;height:4px;background:var(--ln);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--o)}
+.shutter{display:flex;justify-content:center;padding:.5rem 0 .2rem}
+.sh{width:46px;height:46px;border-radius:50%;border:3px solid var(--o);background:rgba(255,106,0,.18)}
+.camhint{text-align:center;font-size:9.5px;color:var(--mu);padding:0 1rem .6rem}
+/* car page */
+.shot{margin:.7rem .95rem;height:112px;border-radius:12px;background:
+ repeating-linear-gradient(45deg,#14161c,#14161c 9px,#101218 9px,#101218 18px);
+ border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;
+ color:#3a3e49;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.specs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--ln);
+ border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin:.3rem 0}
+.sp{background:#0a0b0f;padding:.55rem .5rem;text-align:center}
+.sp span{display:block;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.sp b{font-size:12.5px}
+.did{margin:.6rem .95rem;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--o);font-weight:700}
+.did span{display:block;letter-spacing:0;text-transform:none;color:var(--tx);
+ font-size:12px;font-weight:400;margin-top:.25rem;line-height:1.45}
+.acts{display:flex;flex-direction:column;gap:.4rem;margin:.7rem .95rem}
+/* post */
+.fld{margin:0 .95rem .45rem;padding:.55rem .7rem;background:var(--pnl);border:1px solid var(--ln);
+ border-radius:10px}
+.fld span{display:block;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.fld b{font-size:12.5px}
+.fld.ta{min-height:56px}
+.fld .ph{color:#42465180;font-weight:400;border:0;box-shadow:none;background:none;padding:0}
+b.ph{color:#464a55;font-weight:400}
+.warnrow{margin:0 .95rem .5rem;font-size:10px;color:#5fd3a4}
+.lock{margin:.7rem .95rem;padding:.6rem .75rem;border-radius:10px;font-size:10.5px;
+ color:var(--mu);background:rgba(142,148,163,.07);border:1px solid var(--ln);line-height:1.5}
+.lock b{color:var(--tx)}
+.lock.warnbox{background:rgba(255,106,0,.09);border-color:rgba(255,106,0,.35)}
+/* chat */
+.chat{flex:1;padding:.8rem .95rem;display:flex;flex-direction:column;gap:.55rem;overflow:hidden}
+.me{align-self:flex-end;max-width:82%;background:var(--o);color:#140a02;font-weight:600;
+ padding:.45rem .65rem;border-radius:13px 13px 3px 13px;font-size:12px}
+.ai{align-self:flex-start;max-width:92%;background:var(--pnl);border:1px solid var(--ln);
+ padding:.55rem .7rem;border-radius:13px 13px 13px 3px;font-size:12px}
+.ain{font-size:9.5px;letter-spacing:.1em;color:var(--o);font-weight:700;margin-bottom:.25rem}
+.src{margin-top:.4rem;font-size:9.5px;color:#5fd3a4}
+.src.warn{color:var(--o)}
+.inp{display:flex;align-items:center;gap:.5rem;margin:0 .95rem .6rem;padding:.5rem .7rem;
+ background:var(--pnl);border:1px solid var(--ln);border-radius:20px;font-size:11px;color:#4a4e59}
+.snd{margin-left:auto;color:var(--o);font-style:normal;font-weight:800}
+/* events */
+.getin{margin:.55rem .95rem;padding:.7rem .8rem;background:var(--pnl);border:1px solid var(--ln);
+ border-radius:11px}
+.gk{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--o);
+ font-weight:700;margin-bottom:.35rem}
+.gi{font-size:11.5px;margin:.2rem 0;color:var(--tx)}
+/* garage */
+.gstats{display:flex;margin:.7rem .95rem;gap:.45rem}
+.gstats div{flex:1;background:var(--pnl);border:1px solid var(--ln);border-radius:10px;
+ padding:.5rem;text-align:center}
+.gstats b{display:block;font-size:17px;color:var(--o)}
+.gstats span{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 .95rem}
+.gc{background:var(--pnl);border:1px solid var(--ln);border-radius:11px;padding:.5rem;overflow:hidden}
+.gim{height:52px;border-radius:7px;background:
+ repeating-linear-gradient(45deg,#14161c,#14161c 7px,#101218 7px,#101218 14px);
+ display:flex;align-items:center;justify-content:center;color:#32363f;margin-bottom:.35rem}
+.gn{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm{font-size:9.5px;color:var(--mu)}
+/* news + tiers */
+.maybe{margin:.7rem .95rem;padding:.6rem .75rem;border-radius:10px;font-size:10.5px;
+ background:rgba(255,106,0,.09);border:1px solid rgba(255,106,0,.3);color:var(--tx);line-height:1.5}
+.nw{margin:0 .95rem .45rem;padding:.55rem .7rem;background:var(--pnl);border:1px solid var(--ln);
+ border-radius:10px}
+.nw.dim{opacity:.45}
+.nwt{font-size:12px;font-weight:700}
+.nwm{font-size:9.5px;color:var(--mu)}
+.tier{margin:.7rem .95rem;padding:.75rem .85rem;background:var(--pnl);border:1px solid var(--ln);
+ border-radius:13px}
+.tier.x{background:linear-gradient(140deg,rgba(255,106,0,.17),rgba(255,106,0,.04));
+ border-color:rgba(255,106,0,.45)}
+.tn{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.tp{font-size:19px;font-weight:800;color:var(--o);margin:.1rem 0 .4rem}
+.tf{font-size:11px;color:var(--mu);margin:.15rem 0}
+.tier.x .tf{color:var(--tx)}
+.tier.x .cta{margin-top:.6rem}
+
+.shot img,.gbim img,.gim img,.cardim{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.shot{overflow:hidden;padding:0}
+.gbim{overflow:hidden;padding:0}
+.gim{overflow:hidden}
+.cardim{height:46px;border-radius:5px;margin-bottom:.35rem}
+/* the pack rip — a still frame of the reveal, mid-tear */
+.rip{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(90% 60% at 50% 40%,rgba(255,106,0,.22),#07080b 70%);padding:1rem}
+.ripk{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--o);
+ font-weight:700;margin-bottom:.7rem}
+.pack{position:relative;width:132px;height:172px;border-radius:9px;
+ background:linear-gradient(160deg,#1c1f27,#0d0f14);border:1px solid #2b2f39;overflow:hidden}
+.packtop{position:absolute;inset:0 0 auto 0;height:34%;
+ background:linear-gradient(180deg,rgba(255,106,0,.55),rgba(255,106,0,.05));
+ transform:rotate(-3deg) translateY(-14px)}
+.packmk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ color:rgba(255,106,0,.55);font-size:44px;font-weight:800}
+.tear{position:absolute;top:34%;left:-6px;right:-6px;display:flex;justify-content:space-between}
+.tear i{width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;
+ border-top:13px solid #07080b}
+.glow{position:absolute;top:30%;left:0;right:0;height:22px;
+ background:linear-gradient(180deg,rgba(255,200,120,.95),transparent);filter:blur(5px)}
+.cardout{margin-top:-26px;width:120px;padding:.55rem .6rem;border-radius:8px;text-align:center;
+ background:linear-gradient(150deg,#22262f,#12141a);border:1px solid rgba(255,106,0,.55);
+ box-shadow:0 0 26px rgba(255,106,0,.35);position:relative;z-index:2}
+.cardk{font-size:7.5px;letter-spacing:.14em;color:var(--o);font-weight:800}
+.cardn{font-size:13px;font-weight:800;margin:.1rem 0}
+.cardm{font-size:9px;color:var(--mu)}
+.riphint{margin-top:1rem;font-size:9.5px;color:var(--mu)}
+/* gallery + the locked door + the deep dive + contributions */
+.gbig{margin:.7rem .95rem;padding:.7rem;background:var(--pnl);border:1px solid var(--ln);
+ border-radius:13px}
+.gbim{height:96px;border-radius:9px;background:
+ repeating-linear-gradient(45deg,#14161c,#14161c 8px,#101218 8px,#101218 16px);
+ display:flex;align-items:center;justify-content:center;color:#3a3e49;font-size:10.5px;
+ letter-spacing:.08em;margin-bottom:.5rem}
+.gbn{font-size:13.5px;font-weight:800}
+.gbm{font-size:10px;color:var(--mu);margin-bottom:.45rem}
+.minirow{display:flex;gap:.35rem;margin-bottom:.5rem}
+.minirow span{flex:1;background:#0a0b0f;border:1px solid var(--ln);border-radius:7px;
+ padding:.3rem .2rem;text-align:center;font-size:8px;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--mu)}
+.minirow b{display:block;font-size:12px;color:var(--o);letter-spacing:0;text-transform:none}
+.locked{display:flex;gap:.4rem;align-items:center;font-size:10px;color:var(--o);
+ background:rgba(255,106,0,.1);border:1px solid rgba(255,106,0,.32);border-radius:8px;
+ padding:.4rem .55rem}
+.lk{font-weight:800}
+.gate{margin:.6rem .95rem;padding:.8rem .85rem;border-radius:13px;
+ background:linear-gradient(150deg,rgba(255,106,0,.19),rgba(255,106,0,.04));
+ border:1px solid rgba(255,106,0,.45)}
+.gatek{font-size:11px;font-weight:800;letter-spacing:.02em}
+.gatet{font-size:14px;font-weight:800;margin:.15rem 0 .5rem;line-height:1.25}
+.gatel{font-size:10.5px;color:var(--tx);margin:.22rem 0}
+.gate .cta{margin-top:.65rem}
+.gatef{text-align:center;font-size:9.5px;color:var(--mu);margin-top:.35rem}
+.pill.x{border-color:rgba(255,106,0,.5);color:var(--o);font-weight:700}
+.ddnav{display:flex;gap:.3rem;padding:.55rem .95rem;border-bottom:1px solid var(--ln);
+ overflow:hidden}
+.ddnav span{font-size:9.5px;color:var(--mu);padding:.2rem .4rem;border-radius:6px;white-space:nowrap}
+.ddnav .on{background:rgba(255,106,0,.16);color:var(--o);font-weight:700}
+.ddsec{margin:.65rem .95rem;padding:.7rem .8rem;background:var(--pnl);border:1px solid var(--ln);
+ border-radius:12px}
+.ddsec.dim{opacity:.4}
+.ddk{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--o);font-weight:700}
+.ddt{font-size:13px;font-weight:800;margin:.1rem 0 .45rem}
+.ddrow{display:flex;justify-content:space-between;font-size:11px;padding:.24rem 0;
+ border-top:1px solid var(--ln);color:var(--mu)}
+.ddrow b{color:var(--tx)}
+.ddnote{margin-top:.5rem;font-size:10px;color:var(--mu);line-height:1.5;
+ border-left:2px solid rgba(255,106,0,.5);padding-left:.5rem}
+.who{margin:.7rem .95rem .5rem;font-size:11px;color:var(--mu)}
+.who b{color:var(--tx)}
+.segs{display:flex;gap:.25rem;margin:0 .95rem .5rem}
+.segs span{flex:1;text-align:center;font-size:8.5px;padding:.28rem .1rem;border-radius:6px;
+ background:var(--pnl);border:1px solid var(--ln);color:var(--mu)}
+.segs .on{background:rgba(255,106,0,.16);border-color:rgba(255,106,0,.4);color:var(--o);font-weight:700}
+.credit{margin:.55rem .95rem;font-size:10px;color:var(--mu);line-height:1.5;
+ background:var(--pnl);border:1px solid var(--ln);border-radius:9px;padding:.5rem .6rem}
+.credit b{color:var(--tx)}
+.vfy{color:#5fd3a4;font-size:9px}
+.per{font-size:11px;color:var(--mu);font-weight:600}
+/* the loop */
+.loop{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:.7rem;
+ align-items:stretch;margin-top:1.2rem}
+.lp{background:var(--pnl);border:1px solid var(--ln);border-top:2px solid var(--o);
+ border-radius:0 0 12px 12px;padding:.9rem 1rem}
+.lpn{display:inline-flex;align-items:center;justify-content:center;width:1.45rem;height:1.45rem;
+ border-radius:50%;background:var(--o);color:#140a02;font-size:.75rem;font-weight:800;
+ margin-bottom:.45rem}
+.lpt{font-size:1rem;font-weight:700;margin-bottom:.3rem;letter-spacing:-.01em}
+.lpb{font-size:.86rem;color:var(--mu);line-height:1.55}
+.lparr{align-self:center;color:var(--o);font-size:1.3rem;opacity:.6}
+@media(max-width:980px){
+  .loop{grid-template-columns:1fr}
+  .lparr{display:none}
+}
+/* provenance on a deepened entry */
+.newsec{margin:.7rem .95rem;padding:.6rem .75rem;border-radius:10px;
+ background:linear-gradient(120deg,rgba(255,106,0,.18),rgba(255,106,0,.04));
+ border:1px solid rgba(255,106,0,.4)}
+.nk{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--o);font-weight:800}
+.nb{font-size:12px;font-weight:700;margin-top:.15rem}
+.prov{margin-top:.5rem;font-size:9.5px;color:var(--mu);border-top:1px solid var(--ln);
+ padding-top:.4rem}
+.pj{color:var(--o);font-weight:700}
+.pd{color:#5fd3a4;font-weight:700}
+/* the dossier spec */
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1rem;margin-top:1rem}
+.dsec{background:var(--pnl);border:1px solid var(--ln);border-top:2px solid var(--o);
+ border-radius:0 0 12px 12px;padding:1rem 1.1rem}
+.dsec h4{margin:0 0 .5rem;font-size:1.02rem;letter-spacing:-.01em}
+.dsec ul{margin:0;padding-left:1.05rem}
+.dsec li{color:var(--mu);font-size:.89rem;margin:.32rem 0;line-height:1.5}
+.dsec li b{color:var(--tx)}
+/* build + open */
+.bt{width:100%;border-collapse:collapse;margin:.6rem 0 0;font-size:.93rem}
+.bt td{border-top:1px solid var(--ln);padding:.8rem .2rem;vertical-align:top;color:var(--mu)}
+.bt td:first-child{width:15rem;color:var(--tx);font-weight:700;padding-right:1.4rem}
+.bt code{background:var(--pnl);border:1px solid var(--ln);border-radius:4px;padding:.05rem .3rem;
+ font-size:.86em;color:var(--o)}
+.op{background:var(--pnl);border:1px solid var(--ln);border-left:3px solid var(--o);
+ border-radius:0 11px 11px 0;padding:.85rem 1.1rem;margin:0 0 .7rem}
+.op b.q{display:block;font-size:1.02rem;margin-bottom:.25rem}
+.op p{margin:0;color:var(--mu);font-size:.93rem}
+.tryme{display:block;margin:3rem 0 0;padding:1.6rem 1.8rem;border-radius:18px;text-decoration:none;
+ color:var(--tx);background:linear-gradient(135deg,rgba(255,106,0,.28),rgba(255,106,0,.06));
+ border:1px solid rgba(255,106,0,.55);transition:transform .25s,border-color .25s}
+.tryme:hover{transform:translateY(-2px);border-color:var(--o)}
+.tk2{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);
+ font-weight:800}
+.tt{display:block;font-size:clamp(1.35rem,3.4vw,1.85rem);font-weight:800;letter-spacing:-.025em;
+ margin:.15em 0 .3em}
+.ts{display:block;color:var(--mu);font-size:.95rem;max-width:52ch}
+.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--ln);
+ color:var(--mu);font-size:.85rem}
+@media(max-width:900px){
+  /* .sc.flip outranks .sc, so the flipped rows kept 330px + 1fr on phones and pushed their text
+     112-182px off the screen (found by Velocity's verifier, fixed 2026-10-18). Both need saying. */
+  .sc,.sc.flip{grid-template-columns:1fr;gap:1.4rem}
+  .sc.flip .scn{order:0}
+  .ph{position:static;width:100%;max-width:330px;box-sizing:border-box;margin:0 auto}
+  .bt td:first-child{width:auto;display:block;padding-bottom:.2rem;border:0}
+  .bt td{display:block;padding-top:.3rem}
+  .bt tr td:first-child{border-top:1px solid var(--ln);padding-top:.8rem}
+}
+</style></head><body><div class="w">
+<a class="back" href="/">&larr; Dashboard</a>
+
+<div class="hero">
+  <div class="kick">Velocity Industries &middot; the product</div>
+  <h1>Velocity<span class="x">.X</span></h1>
+  <p class="lede">Your app, drawn out end to end. Every screen, what it does, and what it would
+  take to actually build it.</p>
+  <div class="yours"><b>This is your design, not ours.</b> Every feature here comes off your own
+  handwritten page &mdash; the two tiers, car events near you with what it takes to get in, the
+  news section you marked <i>maybe</i>, and spotting a car and posting it with where you found it.
+  We drew it. You designed it.</div>
+</div>
+
+<h2><span class="n">01</span>The shape of it</h2>
+<p class="sub">You wrote two products, one paid tier above the other. That still holds, and it is
+the right shape &mdash; people try the free one and pay for the fast one.</p>
+<table class="bt">
+<tr><td>One company</td><td>Curating the gallery and the car information <b>is</b> Velocity Media
+Co. The app is a piece of that business, not a second venture &mdash; so the deal room does not
+need splitting.</td></tr>
+<tr><td>Velocity.AI</td><td>Free. Browse the gallery, spot cars, ask questions, see the headline
+numbers. This is the shop window and it stays open.</td></tr>
+<tr><td>Velocity.X</td><td><b>$26.99 a month</b> &mdash; the price of Netflix. Not a separate app:
+a button <i>inside the gallery</i>, on the car you are already looking at. It unlocks that car all
+the way down, and it lets you add what you know. <b>Later</b> &mdash; nothing is charged yet.</td></tr>
+<tr><td>The one that matters</td><td><b>Letting people add their own expertise.</b> That is the
+part a competitor cannot copy in a weekend. Fifty owners writing down what they actually learned
+is an asset; a wiki of specs is not.</td></tr>
+<tr><td>Right now, though</td><td><b>Just Jack and Colton.</b> No login, no visitors, no payment.
+Jack is the only contributor, which is correct &mdash; it is his business and his knowledge. So
+the first build is the two things that are useful on day one: <b>the deep dive</b>, and <b>the
+tool he writes it with</b>. Everything priced or public is drawn and waiting.</td></tr>
+</table>
+
+<h2><span class="n">02</span>The loop</h2>
+<p class="sub">This is the part that makes it worth anything. Jack never sits down to write forty
+hours of research &mdash; the pull does that. What he gives it is the one thing a research pass
+cannot get on its own: what he noticed. And every note he leaves makes the next pass better,
+because it says where to go looking.</p>
+<div class="loop">
+  <div class="lp">
+    <div class="lpn">1</div>
+    <div class="lpt">We pull the car</div>
+    <div class="lpb">A deep research pass produces the first dossier &mdash; specs, engine, aero,
+    parts, ownership. Thorough, and inevitably missing the things only somebody standing next to
+    the car would know.</div>
+  </div>
+  <div class="lparr">&rarr;</div>
+  <div class="lp">
+    <div class="lpn">2</div>
+    <div class="lpt">Jack tells Gideon</div>
+    <div class="lpb">He reads it and says what he knows. A correction, a detail, something he was
+    told at a meet, something that looks wrong. No form, no fields &mdash; he just talks to the
+    thing he already talks to.</div>
+  </div>
+  <div class="lparr">&rarr;</div>
+  <div class="lp">
+    <div class="lpn">3</div>
+    <div class="lpt">His notes become the brief</div>
+    <div class="lpb">The next pass is not a repeat. It goes hunting specifically where he pointed
+    &mdash; and finds things nobody thought to ask about, because his note opened the question.</div>
+  </div>
+  <div class="lparr">&rarr;</div>
+  <div class="lp">
+    <div class="lpn">4</div>
+    <div class="lpt">The car gets deeper</div>
+    <div class="lpb">v2, v3, v4. He sees exactly what his note turned into. Then it goes round
+    again, and the car is worth more every time.</div>
+  </div>
+</div>
+<div class="yours" style="margin-top:1.4rem"><b>Why this is defensible.</b> Anyone can generate a
+car page. Nobody else has a founder feeding it what he actually saw, with a research pass chasing
+every lead he leaves. After a year the Senna GTR page is not a page &mdash; it is a record of
+everything two people bothered to find out, and it cannot be copied in a weekend because it was
+not made in one.</div>
+<div class="op" style="margin-top:1.1rem"><b class="q">Nightly, and midday when he is active.</b>
+<p>Weekly goes stale: a note left on Monday that shows nothing until Sunday teaches him not to
+leave notes. So <b>a nightly pass that always runs</b>, and <b>a midday pass that only fires if he
+has said something since the last one</b> &mdash; same-day payback when he is active, quiet when
+he is not.</p>
+<p style="margin-top:.6rem">That cadence means the pass is a <b>scheduled job</b>, not two people
+sitting down together. This box already runs that shape &mdash; <code>drain-line</code> every two
+minutes, <code>draft-build-log</code> nightly &mdash; and a run costs nothing extra. What it is <i>not</i> is a change to Gideon's cage: the mentor Jack talks to stays
+caged and tool-less, and the research pass runs on the host as its own job, the way the nightly
+reads already do.</p>
+<p style="margin-top:.6rem"><b>The rule that keeps it honest:</b> a pass that finds nothing new
+changes nothing and says so. No version bump for rewording. Inflate the v-number and he stops
+believing it.</p></div>
+
+<h2><span class="n">03</span>Every screen</h2>
+<p class="sub">16 screens, start to finish. <b>10</b> are worth building right
+now, for the two of you. <b>6</b> are drawn and waiting for the day this opens up to
+anybody else &mdash; they are real designs, just not this month's work.</p>
+
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">01</div>
+    <h3>Open it<span class="tag ok">Build now</span></h3>
+    <p class="scsub">The first screen. One thing to do, and the two buttons he actually uses.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>He told us the problem in his own words: figuring out how to use what he has. So the app opens on an answer, not a menu. Everything else is one tap down.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="mk">✕</span> VELOCITY<span class="dotx">.X</span></div>
+<div class="tdy">
+  <div class="tk">Today</div>
+  <div class="tq">You have 3 cars from Saturday you haven't posted.</div>
+  <button class="cta">Post one now</button>
+</div>
+<div class="pair">
+  <div class="big"><div class="bi">◎</div><div class="bl">Spot a car</div><div class="bs">Point, shoot, know</div></div>
+  <div class="big alt"><div class="bi">✦</div><div class="bl">Ask</div><div class="bs">Anything about cars</div></div>
+</div>
+<div class="rowlbl">Near you this weekend</div>
+<div class="ev"><div class="evd"><b>SAT</b>4</div><div><div class="evn">Scottsdale Cars &amp; Coffee</div><div class="evm">7:00 AM · free · any car</div></div></div>
+<div class="rowlbl">Your garage · 14 cars</div>
+<div class="strip"><span>Huracán STO</span><span>Senna GTR</span><span>Countach</span></div>
+<div class="tabs"><span class="on">Home</span><span>Spot</span><span>Ask</span><span>Events</span><span>Garage</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">02</div>
+    <h3>Spot a car<span class="tag ok">Build now</span></h3>
+    <p class="scsub">Point the phone at a car. The app tells him what it is.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>The strongest idea on his page, and the only one with a social loop. It is also the one that makes the database worth owning — every spot is a row we keep.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="cam">
+  <div class="camtop">Point at the car</div>
+  <div class="brackets"><i></i><i></i><i></i><i></i>
+    <div class="carghost">▰▰▰▰▰</div>
+  </div>
+  <div class="idcard">
+    <div class="idk">Pretty sure this is</div>
+    <div class="idn">Lamborghini Huracán STO</div>
+    <div class="idm">2023 · 5.2L V10 · 631 hp</div>
+    <div class="idc"><span class="bar"><i style="width:88%"></i></span> 88%</div>
+  </div>
+  <div class="shutter"><div class="sh"></div></div>
+  <div class="camhint">Not right? Tap to pick from 3 close matches</div>
+</div>
+<div class="tabs"><span>Home</span><span class="on">Spot</span><span>Ask</span><span>Events</span><span>Garage</span></div></div></div>
+</div>
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">03</div>
+    <h3>New car — the pack rip<span class="tag ok">Build now</span></h3>
+    <p class="scsub">Spot a car nobody has opened before and it doesn&#x27;t just appear. It tears open.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>Colton's idea, and it is the cheapest big-feeling thing in the whole build — a CSS animation, not an engineering project. It also does real work: it makes the Garage a <i>collection</i> rather than a list, and it gives a reason to open the app when you are stood next to a car. <b>Colton's call: the ten already in the garage get ripped too</b> — they have never been opened this way — and every new car after them. Once per car, the first time it is opened.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="rip">
+  <div class="ripk">Nobody has opened this one</div>
+  <div class="pack">
+    <div class="packtop"></div>
+    <div class="packmk">✕</div>
+    <div class="tear"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="glow"></div>
+  </div>
+  <div class="cardout">
+    <img class="cardim" src="/garage/cars/senna-gtr/front.jpg" alt="">
+    <div class="cardk">NEW · 1 of 75</div>
+    <div class="cardn">Senna GTR</div>
+    <div class="cardm">McLaren · 2019</div>
+  </div>
+  <div class="riphint">Swipe down to tear</div>
+</div>
+<div class="tabs"><span>Home</span><span class="on">Spot</span><span>Ask</span><span>Gallery</span><span>Events</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">04</div>
+    <h3>What he found<span class="tag ok">Build now</span></h3>
+    <p class="scsub">The car&#x27;s own page — and the decision about what to do with the find.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>He asked for “information about that specific car.” That information needs a page you can open twice, so it reads from the database we own rather than being a chat reply that scrolls away.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Huracán STO</div>
+<div class="shot"><img src="/garage/cars/huracan/front.jpg" alt=""></div>
+<div class="specs">
+  <div class="sp"><span>0–60</span><b>3.0s</b></div>
+  <div class="sp"><span>Engine</span><b>5.2 V10</b></div>
+  <div class="sp"><span>Power</span><b>631 hp</b></div>
+  <div class="sp"><span>Weight</span><b>1,339 kg</b></div>
+  <div class="sp"><span>Made</span><b>2021–24</b></div>
+  <div class="sp"><span>New</span><b>$327k</b></div>
+</div>
+<div class="did">Why it's special<br><span>Rear-drive only. It's the road version of their race car — the whole front clamshell lifts as one piece.</span></div>
+<div class="acts">
+  <button class="cta">Post this find</button>
+  <button class="cta gh">Add to my garage</button>
+  <button class="cta gh">Ask about it</button>
+</div>
+<div class="tabs"><span>Home</span><span class="on">Spot</span><span>Ask</span><span>Events</span><span>Garage</span></div></div></div>
+</div>
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">05</div>
+    <h3>The Gallery — free<span class="tag ok">Build now</span></h3>
+    <p class="scsub">Where the cars live. Anyone can look. This is the media company.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>Curating the gallery and the car information IS the business — the app is a piece of that, not a separate venture. The free layer is the shop window: good photos, the headline numbers, and one locked door per car.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Gallery <span class="pill">10 cars</span></div>
+<div class="gbig">
+  <div class="gbim"><img src="/garage/cars/senna-gtr/side.jpg" alt=""></div>
+  <div class="gbn">McLaren Senna GTR</div>
+  <div class="gbm">2019 · the house car · gloss black</div>
+  <div class="minirow"><span><b>814</b>hp</span><span><b>2.6s</b>0–60</span><span><b>1,000kg</b>downforce</span></div>
+  <div class="locked"><span class="lk">▮</span> Full breakdown · specs, diagrams, parts, owning it</div>
+</div>
+<div class="grid2">
+  <div class="gc"><div class="gim"><img src="/garage/cars/huracan/front.jpg" alt=""></div><div class="gn">Huracán STO</div><div class="gm">631 hp</div></div>
+  <div class="gc"><div class="gim"><img src="/garage/cars/countach/front.jpg" alt=""></div><div class="gn">Countach</div><div class="gm">455 hp</div></div>
+</div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span class="on">Gallery</span><span>Events</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">06</div>
+    <h3>The locked door<span class="tag later">When it opens up</span></h3>
+    <p class="scsub">One button on every car. This is where Velocity.X lives — when there is somebody to sell it to.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>Jack's design and the right one: the upgrade is a button inside the gallery on the car you are already looking at, never a subscription in the abstract. <b>It is drawn, not built.</b> Today it is Jack and Colton, so there is no lock and no price — the deep dive is simply open. This screen is what it becomes.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Senna GTR</div>
+<div class="shot"><img src="/garage/cars/senna-gtr/front-low.jpg" alt=""></div>
+<div class="specs">
+  <div class="sp"><span>Power</span><b>814 hp</b></div>
+  <div class="sp"><span>0–60</span><b>2.6s</b></div>
+  <div class="sp"><span>Built</span><b>75</b></div>
+</div>
+<div class="gate">
+  <div class="gatek">✕ Velocity<span class="dotx">.X</span></div>
+  <div class="gatet">Go all the way down on this car</div>
+  <div class="gatel">◆ Every spec and what it means</div>
+  <div class="gatel">◆ Engine, stripped and explained</div>
+  <div class="gatel">◆ Diagrams — aero, chassis, brakes</div>
+  <div class="gatel">◆ The parts list, with what they cost</div>
+  <div class="gatel">◆ Hacks and setup notes</div>
+  <div class="gatel">◆ What owning one is actually like</div>
+  <div class="gatel">◆ Add what you know, and be credited</div>
+  <button class="cta">Unlock · $26.99/mo</button>
+  <div class="gatef">Same as Netflix. Cancel whenever.</div>
+</div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span class="on">Gallery</span><span>Events</span></div></div></div>
+</div>
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">07</div>
+    <h3>Inside the deep dive<span class="tag ok">Build now</span></h3>
+    <p class="scsub">What they paid for. The Senna GTR, built all the way.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>This is the product. One car done to a depth nobody else has bothered with is worth more than fifty cars done shallow — and it is exactly what a car-media company is for. Build this one completely, and the format repeats for every car after it.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Senna GTR <span class="pill x">✕ UNLOCKED</span></div>
+<div class="ddnav"><span class="on">Overview</span><span>Engine</span><span>Aero</span><span>Parts</span><span>Owning</span></div>
+<div class="ddsec">
+  <div class="ddk">The engine</div>
+  <div class="ddt">M840TR · 4.0L twin-turbo V8</div>
+  <div class="ddrow"><span>Power</span><b>814 hp @ 7,500</b></div>
+  <div class="ddrow"><span>Torque</span><b>800 Nm</b></div>
+  <div class="ddrow"><span>Crank</span><b>Flat-plane</b></div>
+  <div class="ddrow"><span>Turbos</span><b>Twin-scroll</b></div>
+  <div class="ddrow"><span>Oiling</span><b>Dry sump</b></div>
+  <div class="ddnote">25 hp over the road Senna. Most of it is exhaust and cooling, not internals — the GTR isn't emissions-legal, so McLaren stopped having to be polite.</div>
+</div>
+<div class="ddsec dim">
+  <div class="ddk">Aero</div>
+  <div class="ddt">≈1,000 kg of downforce</div>
+</div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span class="on">Gallery</span><span>Events</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">08</div>
+    <h3>Jack tells Gideon<span class="tag ok">Build now</span></h3>
+    <p class="scsub">He doesn&#x27;t write the dossier. He says what he knows, and that becomes the brief.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>This is the engine of the whole thing. Jack is never asked to produce forty hours of research — he is asked for the one thing a research pass can't get, which is what he noticed. It runs on <b>Ask Gideon</b>, which already exists and which he already uses, so there is almost nothing to build.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Ask Gideon <span class="pill x">Senna GTR</span></div>
+<div class="chat">
+  <div class="me">the tender lead isn't in the frunk on the GTR, it's behind the left access panel</div>
+  <div class="ai">
+    <div class="ain">✕ Gideon</div>
+    Noted, and that's not in the car yet. Two things I'll go and check off the back of it: whether the panel is the same on all 75, and what else moved when they deleted the frunk.
+    <div class="src">◆ added to the Senna GTR · queued for the next pass</div>
+  </div>
+  <div class="me">also everyone says the ride height sensor goes before the shock does</div>
+  <div class="ai">
+    <div class="ain">✕ Gideon</div>
+    That's worth chasing — if it's a known pattern there'll be a part number and a service bulletin behind it.
+    <div class="src">◆ added · 2 new questions to research</div>
+  </div>
+</div>
+<div class="inp"><span>Tell it what you know</span><i class="snd">↑</i></div>
+<div class="tabs"><span>Home</span><span>Spot</span><span class="on">Ask</span><span>Gallery</span><span>Events</span></div></div></div>
+</div>
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">09</div>
+    <h3>What came back<span class="tag ok">Build now</span></h3>
+    <p class="scsub">The next pass, seeded by what he said. The car is deeper than it was.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>This is the payoff and it has to be visible, or the loop feels like shouting into a box. He sees exactly what his note turned into &mdash; including the things nobody asked about, which the research only went looking for <i>because</i> he said something. That is the bit that makes him want to do it again.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Senna GTR <span class="pill x">v3</span></div>
+<div class="newsec">
+  <div class="nk">◆ New since you last looked</div>
+  <div class="nb">6 things added · because of 2 notes you left</div>
+</div>
+<div class="ddsec">
+  <div class="ddk">From what you said</div>
+  <div class="ddt">The tender lead</div>
+  <div class="ddnote">Behind the left-hand access panel &mdash; you were right, and it is the same on all 75. The frunk was deleted for the crash structure, so the 12V, the tools and the jack all moved with it.</div>
+  <div class="prov"><span class="pj">Jack</span> said it &middot; <span class="pd">the pass</span> found why</div>
+</div>
+<div class="ddsec">
+  <div class="ddk">From what you said</div>
+  <div class="ddt">Ride height sensors</div>
+  <div class="ddnote">Known pattern. There is a part number, it is a common failure across the whole Senna family, and it presents as a fault the dampers get blamed for.</div>
+  <div class="prov"><span class="pj">Jack</span> said it &middot; <span class="pd">the pass</span> found the part</div>
+</div>
+<div class="ddsec dim"><div class="ddk">Also added</div><div class="ddt">4 more in Owning one</div></div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span class="on">Gallery</span><span>Events</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">10</div>
+    <h3>Posting the find<span class="tag later">When it opens up</span></h3>
+    <p class="scsub">The social loop — the one screen that needs other people to exist.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>This is the feature that gets better the more people use it, so it is also the one that cannot launch to an audience of one. It is designed now and switched on when there is somebody to see it. Location is the CITY, never an address.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Post your find</div>
+<div class="shot">your photo</div>
+<div class="fld"><span>Car</span><b>Lamborghini Huracán STO</b></div>
+<div class="fld"><span>Spotted in</span><b>Scottsdale, AZ</b></div>
+<div class="warnrow">◔ City only. Never your exact spot, never your house.</div>
+<div class="fld ta"><span>Say something</span><b class="ph">Found this outside the coffee meet…</b></div>
+<button class="cta">Post to the feed</button>
+<div class="lock"><b>The feed is off for now.</b> It turns on when there are people in it — a spotting feed with one spotter is just your camera roll.</div>
+<div class="tabs"><span>Home</span><span class="on">Spot</span><span>Ask</span><span>Events</span><span>Garage</span></div></div></div>
+</div>
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">11</div>
+    <h3>Ask<span class="tag ok">Build now</span></h3>
+    <p class="scsub">The assistant. Reads the database first, and says so.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>His page wanted “way more specific” answers. Specific means citing something. Every answer that came from our own data says so, and anything it does not know it says it does not know instead of inventing a number.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Ask</div>
+<div class="chat">
+  <div class="me">Is an STO faster than a Senna round a track?</div>
+  <div class="ai">
+    <div class="ain">✕ Velocity.X</div>
+    Round most tracks, no — the Senna. It's lighter, has way more downforce, and makes 789 hp against the STO's 631.
+    <br><br>The STO is the better road car of the two, and it's about a third of the price.
+    <div class="src">◇ from your car database · 2 cars</div>
+  </div>
+  <div class="me">what does a Senna cost now</div>
+  <div class="ai">
+    <div class="ain">✕ Velocity.X</div>
+    I have its launch price — $1.0M — but not what they're trading at today. Live auction results aren't wired up yet.
+    <div class="src warn">◇ I don't have live prices. That's honest, not broken.</div>
+  </div>
+</div>
+<div class="inp"><span>Ask anything about cars</span><i class="snd">↑</i></div>
+<div class="tabs"><span>Home</span><span>Spot</span><span class="on">Ask</span><span>Events</span><span>Garage</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">12</div>
+    <h3>Events near you<span class="tag later">When it opens up</span></h3>
+    <p class="scsub">What&#x27;s on, and what it takes to get your car in.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>Straight off his page, including the entry-requirements line he marked “maybe.” It is the half of the app that already has its own written design — the Radar spec — and it stays human-approved rather than scraped, for the reasons set out there.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Events <span class="pill">Phoenix</span></div>
+<div class="evbig">
+  <div class="evd big"><b>SAT</b>4</div>
+  <div><div class="evn">Scottsdale Cars &amp; Coffee</div>
+  <div class="evm">7:00 – 10:00 AM</div>
+  <div class="evm">N. Scottsdale Rd</div></div>
+</div>
+<div class="getin">
+  <div class="gk">What it takes to get in</div>
+  <div class="gi">✓ Any car, no application</div>
+  <div class="gi">✓ Free to show and to walk</div>
+  <div class="gi">◔ Get there before 7:30 or you're parking outside</div>
+</div>
+<div class="ev sm"><div class="evd"><b>SAT</b>11</div><div><div class="evn">Pavilions Saturday Night</div><div class="evm">4:00 PM · free · any car</div></div></div>
+<div class="ev sm"><div class="evd"><b>SUN</b>19</div><div><div class="evn">Cars &amp; Coffee Peoria</div><div class="evm">8:00 AM · free</div></div></div>
+<div class="lock">Hand-checked, not scraped. Somebody real confirmed every one of these.</div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span class="on">Events</span><span>Garage</span></div></div></div>
+</div>
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">13</div>
+    <h3>The Garage<span class="tag ok">Build now</span></h3>
+    <p class="scsub">Every car he&#x27;s found or shot, in one place.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>This already exists on his site with real cars in it. In the app it becomes the spine — spots land here, and it is the proof that he is building something.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Garage</div>
+<div class="gstats"><div><b>14</b><span>cars</span></div><div><b>6</b><span>posted</span></div><div><b>3</b><span>this week</span></div></div>
+<div class="grid2">
+  <div class="gc"><div class="gim"><img src="/garage/cars/huracan/front.jpg" alt=""></div><div class="gn">Huracán STO</div><div class="gm">Scottsdale · Sat</div></div>
+  <div class="gc"><div class="gim"><img src="/garage/cars/senna-gtr/front.jpg" alt=""></div><div class="gn">Senna GTR</div><div class="gm">the house car</div></div>
+  <div class="gc"><div class="gim"><img src="/garage/cars/countach/front.jpg" alt=""></div><div class="gn">Countach</div><div class="gm">Peoria · Sep</div></div>
+  <div class="gc"><div class="gim"><img src="/garage/cars/aventador/front.jpg" alt=""></div><div class="gn">Aventador SVJ</div><div class="gm">Scottsdale</div></div>
+</div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span>Events</span><span class="on">Garage</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">14</div>
+    <h3>News<span class="tag later">When it opens up</span></h3>
+    <p class="scsub">A news station for the car world. He marked this one “maybe” himself.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>Kept because he wrote it down, marked honestly because he was unsure. It needs a live feed, which is the one thing this build deliberately does not have — so it is the last thing to turn on, not the first.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> News</div>
+<div class="maybe">You marked this one <b>maybe</b> on your page. It's here so it isn't forgotten — it needs a live feed, and that's the piece we chose not to build first.</div>
+<div class="nw"><div class="nwt">Revuelto production numbers</div><div class="nwm">Lamborghini · 2 days ago</div></div>
+<div class="nw dim"><div class="nwt">Monterey results roundup</div><div class="nwm">Auctions · last week</div></div>
+<div class="nw dim"><div class="nwt">New GT3 spec revealed</div><div class="nwm">Porsche · last week</div></div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span>Events</span><span>Garage</span></div></div></div>
+</div>
+<div class="sc">
+  <div class="scn">
+    <div class="scnum">15</div>
+    <h3>What a visitor sees<span class="tag later">When it opens up</span></h3>
+    <p class="scsub">Somebody who isn&#x27;t Jack, landing on a car. Sketched, not needed yet.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>You asked for it as a tile, and it is worth having drawn so the shape is agreed — but nobody is visiting. No login, no account, no payment. A visitor gets the photos and the headline numbers, and the depth is the thing behind the door. The honest note: this is the version that matters the day the work goes public, and not a day before.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="mk">✕</span> VELOCITY <span class="pill">visitor</span></div>
+<div class="shot"><img src="/garage/cars/senna-gtr/front.jpg" alt=""></div>
+<div class="gbn" style="margin:0 .95rem">McLaren Senna GTR</div>
+<div class="gbm" style="margin:0 .95rem .5rem">Shot by Velocity · 2019 · 75 built</div>
+<div class="specs">
+  <div class="sp"><span>Power</span><b>814 hp</b></div>
+  <div class="sp"><span>0–60</span><b>2.6s</b></div>
+  <div class="sp"><span>Built</span><b>75</b></div>
+</div>
+<div class="gate">
+  <div class="gatek">✕ Velocity<span class="dotx">.X</span></div>
+  <div class="gatet">There's a lot more on this car</div>
+  <div class="gatel">◆ The engine, stripped and explained</div>
+  <div class="gatel">◆ Aero, chassis and brake diagrams</div>
+  <div class="gatel">◆ Parts, costs and what owning one is like</div>
+  <button class="cta">See it all · $26.99/mo</button>
+</div>
+<div class="lock"><b>Not built.</b> Today it is Jack and Colton, so there is no visitor, no login and nothing to pay. This is the shape for later.</div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span class="on">Gallery</span><span>Events</span></div></div></div>
+</div>
+<div class="sc flip">
+  <div class="scn">
+    <div class="scnum">16</div>
+    <h3>The two tiers<span class="tag later">When it opens up</span></h3>
+    <p class="scsub">Velocity.AI free, Velocity.X at $26.99 a month. For later — nobody is being charged yet.</p>
+    <p class="scwhy"><span class="bl">Why this screen</span>Priced at Netflix, which is a real decision and a defensible one — it is the number people already have a slot for in their head. Note what is <i>not</i> behind the paywall: spotting, asking and the gallery stay free, because they are how people arrive. What you pay for is depth on a car, and the right to put your own knowledge into it.</p>
+  </div>
+  <div class="ph"><div class="phin">
+<div class="st"><span>9:41</span><span class="rr">▮▮▮</span></div>
+<div class="hd"><span class="bk">‹</span> Velocity<span class="dotx">.X</span></div>
+<div class="tier"><div class="tn">Velocity<span class="dotai">.AI</span></div><div class="tp">Free</div>
+  <div class="tf">Browse the whole gallery</div>
+  <div class="tf">Spot any car</div>
+  <div class="tf">20 asks a day</div>
+  <div class="tf">Headline numbers on every car</div></div>
+<div class="tier x"><div class="tn">VELOCITY<span class="dotx">.X</span></div><div class="tp">$26.99<span class="per">/month</span></div>
+  <div class="tf">✓ The full breakdown on every car</div>
+  <div class="tf">✓ Diagrams, parts lists, costs</div>
+  <div class="tf">✓ Hacks and ownership notes</div>
+  <div class="tf">✓ Add your own expertise</div>
+  <div class="tf">✓ Unlimited asks, quicker</div>
+  <button class="cta">Unlock everything</button>
+  <div class="gatef">Same as Netflix. Cancel whenever.</div></div>
+<div class="lock"><b>Free is the shop window.</b> Nobody pays for a car app they haven't used — so looking is free, and going deep is the thing worth money.</div>
+<div class="tabs"><span>Home</span><span>Spot</span><span>Ask</span><span class="on">Gallery</span><span>Events</span></div></div></div>
+</div>
+
+<h2><span class="n">04</span>The Senna GTR, built all the way</h2>
+<p class="sub">This is the whole product &mdash; and the one thing worth building right now. One
+car taken further than anyone has bothered to take it beats fifty cars done shallow, and doing it
+properly once gives you the format for every car after. It is worth writing whether or not anyone
+is ever charged for it, because it is the thing that makes the gallery worth visiting.</p>
+<div class="dos">
+<div class="dsec"><h4>The car</h4><ul><li>What a Senna GTR is, and why McLaren built one — in plain words</li><li>Track-only, 75 built, 2019. What that rarity actually means</li><li>Ours: gloss black, white leather and alcantara, our name on the door</li><li>Road Senna against GTR — what changed and what it cost</li></ul></div><div class="dsec"><h4>The numbers</h4><ul><li>814 hp · 800 Nm · 0–60 in 2.6s · ≈1,000 kg of downforce</li><li>Weight, and where McLaren took it out</li><li>Price new, and what they trade at now</li><li>Every number with a sentence saying what it means on a track</li></ul></div><div class="dsec"><h4>The engine</h4><ul><li>M840TR — 4.0L twin-turbo V8, flat-plane crank, dry sump</li><li>Why it makes 25 hp more than the road car, and why that is mostly exhaust</li><li>Twin-scroll turbos: what they fix and what they cost you</li><li>Cooling, oiling and the things that go wrong when it is used hard</li><li>Sound — where the noise comes from and why it is that pitch</li></ul></div><div class="dsec"><h4>Diagrams</h4><ul><li>Monocage III carbon tub, drawn and labelled</li><li>The aero map: splitter, dive planes, floor, diffuser, rear wing</li><li>How ≈1,000 kg of downforce is actually produced, panel by panel</li><li>Suspension layout and the active hydraulic system</li><li>Brake and cooling routing</li></ul></div><div class="dsec"><h4>The parts list</h4><ul><li>Carbon-ceramic discs and pads — spec, life, and what a set costs</li><li>Slicks: sizes, compounds, how many heat cycles before they go off</li><li>Centre-lock wheels and torque figures</li><li>Inconel exhaust, seats, harnesses, and their service dates</li><li>Part numbers where we have them, and lead times where we do not</li></ul></div><div class="dsec"><h4>Hacks and setup</h4><ul><li>Ride height, wing angle and tyre pressures — a starting setup</li><li>What owners change first, and what they change back</li><li>Data channels worth logging on a track day</li><li>The mistakes people make in the first three sessions</li></ul></div><div class="dsec"><h4>Owning one</h4><ul><li>It is not road legal. Transport, storage and what that costs a year</li><li>Service intervals, and what a service actually runs to</li><li>Battery tender, fluids, and how it wants to be left between outings</li><li>Insurance and agreed value on a track-only car</li><li>Who can work on it, and how far away the nearest one is</li><li>What it costs to run for a season, honestly</li></ul></div><div class="dsec"><h4>From the people who know</h4><ul><li>Owner-contributed notes, each credited to whoever added it</li><li>Corrections to anything above, with the record of what changed</li><li>Marked <b>verified owner</b>, <b>verified tech</b> or <b>unverified</b></li></ul></div>
+</div>
+
+<h2><span class="n">05</span>What it takes to build</h2>
+<p class="sub">The honest version, including the part that is hard.</p>
+<table class="bt">
+<tr><td>The car database</td><td><code>data/velocity-x/cars.json</code> on the NAS — make, model, years, engine, power, weight, 0–60, price, production numbers, and one line on why the car matters. We own it. It is the asset, not the app.</td></tr><tr><td>Where the answers come from</td><td>Ask reads that file first and says when it did. What is not in the file, it says it does not know. No live web — the Gideon cage stays shut, which is the decision from 25 September and it still holds.</td></tr><tr><td>Recognising a car</td><td><b>Built, 6 November: the Spot tab on Velocity.X.</b> The phone takes the photo; Gideon reads it on Colton's machine and names the car, with what gave it away. He confirms it or picks from three close matches, which labels our own data every single time he uses it. Figures come from the Garage when the car is in it, and say so when it isn't. The location stays on the phone, and the feed stays off.</td></tr><tr><td>Events</td><td>Curated and human-approved, from the Radar design already written on 19 August. No scraping — it is against every platform's terms, and it is a poor first liability for a company a minor founded.</td></tr><tr><td>Location</td><td>City level, always. Never a home address, never a live position, and a spot can be posted without any location at all.</td></tr><tr><td>Who can get in</td><td>Jack and Colton, and that is the whole list. No login screen, no accounts, no visitors — it sits behind the same Access gate as the rest of his site, which already knows who both of them are. Nothing to build.</td></tr><tr><td>Taking money</td><td><b>Not now.</b> Stripe, and an adult on the account, the tax details and the payouts — that is a real piece of work and it is worth nothing until somebody outside the two of you wants in. Deferred on purpose, not forgotten.</td></tr><tr><td>Moderating contributions</td><td><b>Not now.</b> Jack is the only contributor and it is his business, so there is nobody to moderate. The day that changes it becomes a standing human job rather than a feature — a badge nobody checks is worse than no badge.</td></tr><tr><td>The pack rip</td><td>CSS and a stored flag per car so it fires exactly once. Cheap, and the thing most likely to make somebody open the app twice.</td></tr><tr><td>Running the loop</td><td>A nightly timer that always fires, and a midday one that only fires if Jack has left notes since the last pass. Same shape as the timers already on this box, and a run costs nothing extra. It runs on the host as its own job &mdash; <b>Gideon's cage does not change</b>, because the mentor Jack talks to is a different thing from the pass that researches.</td></tr><tr><td>Not churning</td><td>A pass that finds nothing new must change nothing and say so. The version number is the trust: bump it for rewording and Jack stops reading the digest inside a fortnight.</td></tr><tr><td>Where it runs</td><td>His own box, behind his own login, installable to his home screen. Same place everything else of his lives.</td></tr>
+</table>
+
+<h2><span class="n">06</span>Settled, and what is next</h2>
+<p class="sub">Three of these were open this morning and are not any more. The last one is the only real question left, and it is about habit rather than design.</p>
+<div class="op"><b class="q">How much does Jack write himself? &mdash; <b>answered</b></b><p>He does not write it. <b>We pull it, he steers it.</b> He gives the one thing research cannot: what he noticed. That is the loop above, and it is what makes this worth doing at all.</p></div><div class="op"><b class="q">Does the pack rip fire for cars already in the garage? &mdash; <b>answered</b></b><p>Yes. All ten get ripped, because none of them has ever been opened this way, and every new car after them gets it too.</p></div><div class="op"><b class="q">What is the second car? &mdash; <b>answered: another one already in the garage</b></b><p>Ten to choose from. The recommendation is the <b>1999 Skyline GT-R R34</b> &mdash; it has the deepest owner knowledge of anything in there, the most real hacks and good-to-knows, and it is the furthest thing from a McLaren hypercar. If the format survives that jump it survives anything. Jack picks, though.</p></div><div class="op"><b class="q">How often does the loop run? &mdash; <b>answered: nightly, and midday when he is active</b></b><p>Weekly would go stale, and Colton is right &mdash; a note left Monday that surfaces nothing until Sunday teaches him not to bother. Two passes: a <b>nightly</b> one that always runs, and a <b>midday</b> one that only fires if he has left notes since the last pass. That gives same-day payback when he is active without churning the car when he is not.</p></div><div class="op"><b class="q">The one thing still open: what stops it churning?</b><p>Twice a day is a lot of passes, and a pass that finds nothing still wants to look busy. If the version number climbs on rewording, Jack stops trusting it within a fortnight. So a pass that finds nothing new has to be allowed to say so and change nothing &mdash; which is a rule somebody has to hold it to.</p></div>
+
+<a class="tryme" href="/velocity-x/">
+  <span class="tk2">It exists</span>
+  <span class="tt">Try Velocity.X now &rarr;</span>
+  <span class="ts">The gallery, your ten cars, the pack rip and your notes &mdash; the real thing,
+  not this drawing. Add it to your home screen.</span>
+</a>
+
+<div class="foot">Drawn from <i>Velocity.X &mdash; Product Notes</i>, your handwritten page,
+captured 19 August 2026. The events half follows the Radar design written the same day.
+Nothing here is live yet &mdash; it is a drawing of the thing, so you can change it before
+anybody builds it.</div>
+</div></body></html>

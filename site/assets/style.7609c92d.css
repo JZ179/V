@@ -1,0 +1,375 @@
+@font-face{font-family:"Inter";src:url("/assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Syne";src:url("/assets/fonts/syne.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/assets/fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --ss-void:#0d1322; --ss-ink:#161d31; --ss-bone:#e8ecf3; --ss-mist:#9aabd0;
+  --ss-faint:#74809a; --ss-fog:#28324a; --ss-border:#2a3142; --ss-pearl:#b8cfff;
+  --ss-gold:#f5c842; --ss-cyan:#00e5ff; --ss-green:#3effa0; --ss-amber:#fbbf24;
+  --ss-rose:#f43f5e;
+  --ss-display:"Syne","Inter",system-ui,sans-serif;
+  --ss-body:"Inter",system-ui,-apple-system,sans-serif;
+  --ss-mono:"DM Mono",ui-monospace,"SF Mono",monospace;
+  --ss-serif:"Fraunces",Georgia,serif;
+  --ss-ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ss-void);color:var(--ss-bone);
+  font-family:var(--ss-body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;}
+a{color:var(--ss-pearl);text-decoration-color:var(--ss-fog)}
+a:hover{text-decoration-color:var(--ss-gold)}
+
+/* ── the bean: one shape language, several sizes ────────────────────
+   Lifted from Scripts/home.js. Translucent gradient over the ground,
+   PAIRED shadows (inset highlight + deep drop) for depth rather than
+   glass — no backdrop-filter anywhere, house ban, repaint cost.        */
+.b{
+  position:relative; border-radius:26px; padding:18px 20px;
+  background:linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.022));
+  border:1px solid var(--ss-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 10px 26px -14px rgba(0,0,0,.9);
+  transition:transform .16s var(--ss-ease), border-color .16s, box-shadow .16s;
+  min-width:0; display:block; text-decoration:none; color:inherit;
+}
+a.b:hover{ transform:translateY(-2px); border-color:var(--acc,var(--ss-cyan));
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 16px 34px -16px rgba(0,0,0,.95); }
+.b::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.02) inset;}
+
+/* micro-label — mono, very wide tracking. .nlh-k */
+.k{font-family:var(--ss-mono);font-size:10px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--ss-mist);}
+.acc{color:var(--acc-tx,var(--acc,var(--ss-cyan)));}
+.sq{width:12px;height:12px;border-radius:3px;background:var(--acc,var(--ss-cyan));flex:none;}
+
+/* ── shell ──────────────────────────────────────────────────────── */
+.top{position:sticky;top:0;z-index:50;background:var(--ss-void);
+  border-bottom:1px solid var(--ss-border);}
+.top .bar{max-width:1000px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ss-bone);}
+.brand .mk{width:26px;height:26px;flex:none;}
+.mast .prepmark{width:78px;height:78px;margin:0 auto 1rem;display:block}
+.brand b{font-family:var(--ss-serif);font-style:italic;font-weight:500;font-size:19px;}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;}
+nav a{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 14px;
+  background:rgba(255,255,255,.05);border:1px solid var(--ss-border);
+  font-size:12px;color:var(--ss-bone);text-decoration:none;white-space:nowrap;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset;transition:border-color .16s,color .16s;}
+/* .doors is ALSO a <nav>, so `nav a` above was giving every door anchor nowrap and
+   its description could not wrap — on Stephen's phone the Tools card read
+   "an drag, the unit circle ... ery 2D figure and 3D s", clipped at both ends.
+   The pills need nowrap; a door is a card and must wrap. */
+nav.doors a{white-space:normal}
+nav a:hover{border-color:var(--ss-cyan);}
+nav a.on{border-color:var(--ss-gold);color:var(--ss-gold);}
+
+main{max-width:1000px;margin:0 auto;padding:34px 24px 100px;}
+.eyebrow{font-family:var(--ss-mono);font-size:10px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--ss-mist);display:block;margin-bottom:12px;}
+h1{font-family:var(--ss-serif);font-style:italic;font-weight:500;
+  font-size:clamp(36px,6vw,60px);line-height:1.02;letter-spacing:-.01em;
+  color:var(--ss-pearl);margin:0 0 12px;}
+h2{font-family:var(--ss-serif);font-style:italic;font-weight:500;font-size:29px;
+  color:var(--ss-bone);margin:44px 0 8px;}
+h3{font-family:var(--ss-display);font-weight:600;font-size:18px;margin:26px 0 8px;}
+h4{font-family:var(--ss-mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ss-mist);margin:22px 0 6px;}
+p,li{font-size:16px;}
+.lede{font-family:var(--ss-serif);font-style:italic;font-size:17px;
+  color:var(--ss-mist);margin:0 0 26px;max-width:60ch;}
+hr{border:0;border-top:1px solid var(--ss-border);margin:32px 0;}
+code{font-family:var(--ss-mono);font-size:.88em;background:rgba(255,255,255,.05);
+  padding:2px 7px;border-radius:6px;}
+pre{background:rgba(255,255,255,.04);border:1px solid var(--ss-border);
+  border-radius:16px;padding:16px 18px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{margin:18px 0;padding:2px 0 2px 18px;border-left:2px solid var(--ss-fog);
+  color:var(--ss-mist);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;}
+/* A wide table must scroll inside its own box. Without this the widest
+   table on the page sets the width of the whole document and every other
+   line runs off a phone screen — 201px of overflow at 320px on the
+   financial model, which is the page most worth reading on a phone. */
+.tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.tw>table{margin:0}
+th{font-family:var(--ss-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ss-mist);text-align:left;padding:9px 12px;border-bottom:1px solid var(--ss-border);}
+td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;}
+img{max-width:100%;height:auto;border-radius:14px;}
+
+/* ── the Line, as a thread ─────────────────────────────────────────
+   Oldest at top, newest at the bottom, because that is where a reader
+   looks for the last thing said. Dad right, Colton left — your own words
+   belong on your side. Bubbles, not cards: a card says "document", a
+   bubble says "someone said this to you".                              */
+.thread{display:flex;flex-direction:column;gap:3px;margin-top:8px;}
+.daysep{display:flex;align-items:center;gap:14px;margin:26px 0 14px;
+  font-family:var(--ss-mono);font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ss-faint);}
+.daysep::before,.daysep::after{content:"";flex:1;height:1px;background:var(--ss-border);}
+.turn{display:flex;flex-direction:column;max-width:78%;}
+.turn.first{margin-top:14px;}
+.turn.colton,.turn.a{align-self:flex-start;align-items:flex-start;--acc:var(--ss-cyan);}
+.turn.steve,.turn.r{align-self:flex-end;align-items:flex-end;--acc:var(--ss-gold);}
+.bname{font-family:var(--ss-mono);font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--acc);margin:0 6px 6px;}
+.bubble{position:relative;padding:13px 17px 22px;border:1px solid var(--ss-border);
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 8px 22px -14px rgba(0,0,0,.9);
+  font-size:15.5px;line-height:1.55;}
+.turn.colton .bubble,.turn.a .bubble{border-radius:18px 18px 18px 5px;}
+.turn.steve  .bubble,.turn.r .bubble{border-radius:18px 18px 5px 18px;
+  border-color:rgba(245,200,66,.30);}
+.bubble p{margin:0 0 9px;} .bubble > :last-of-type{margin-bottom:0;}
+.bubble a{color:var(--acc);}
+.btime{position:absolute;right:12px;bottom:6px;font-family:var(--ss-mono);
+  font-size:8.5px;letter-spacing:.1em;color:var(--ss-faint);}
+@media (max-width:640px){ .turn{max-width:88%;} }
+
+/* ── hero ───────────────────────────────────────────────────────── */
+.hero{--acc:var(--ss-cyan);border-radius:32px;padding:26px 28px 24px;margin:26px 0 38px;}
+.hero .t{font-family:var(--ss-serif);font-style:italic;font-weight:500;
+  font-size:clamp(26px,4vw,38px);line-height:1.05;color:var(--ss-bone);margin-top:10px;}
+.hero .d{color:var(--ss-mist);font-size:15px;margin-top:9px;max-width:56ch;}
+
+/* ── tiles ──────────────────────────────────────────────────────── */
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:20px 0;}
+.doc{display:flex;flex-direction:column;min-width:0;}
+.tile{--acc:var(--ss-pearl);border-radius:22px;padding:16px 18px;flex:1;}
+.tile .t{font-size:14.5px;font-weight:600;color:var(--ss-bone);margin-top:9px;line-height:1.28;}
+.tile .d{color:var(--ss-mist);font-size:12.5px;margin-top:7px;}
+.alts{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 0;padding:0 6px;}
+.alts a{font-family:var(--ss-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ss-mist);text-decoration:none;border-radius:999px;padding:3px 10px;
+  background:rgba(255,255,255,.05);border:1px solid var(--ss-border);}
+.alts a:hover{border-color:var(--ss-gold);color:var(--ss-gold);}
+
+/* ── callouts ───────────────────────────────────────────────────── */
+.co{margin:20px 0;padding:16px 20px;--acc:var(--ss-mist);}
+.co .co-t{font-family:var(--ss-mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--acc);margin-bottom:9px;}
+.co > :last-child{margin-bottom:0;} .co p{margin:0 0 10px;}
+.co h2,.co h3{margin:16px 0 6px;font-size:17px;font-style:normal;font-family:var(--ss-display);}
+.co-note,.co-open{--acc:var(--ss-cyan);} .co-tip,.co-spec{--acc:var(--ss-green);}
+.co-warning,.co-warn,.co-danger{--acc:var(--ss-gold);} .co-sources,.co-quote{--acc:var(--ss-pearl);}
+.omitted{font-family:var(--ss-mono);font-size:11px;color:var(--ss-faint);
+  border:1px dashed var(--ss-border);border-radius:16px;padding:11px 16px;margin:18px 0;}
+
+
+/* ── the composer, as a centred modal ────────────────────────────────────────
+   It used to hang off the dock in the corner, which put it under the thumb on a
+   phone and half off-screen at the bottom of a long page. A dialog that matters
+   belongs in the middle of the screen with a way out: click the scrim, press
+   Escape, or use the × — three exits, because a modal you cannot dismiss is a
+   trap. */
+.mscrim{position:fixed;inset:0;background:rgba(8,10,18,.62);z-index:90;display:none}
+.mscrim.on{display:block}
+.dock.m-open #mpanel{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;
+  z-index:95;margin:0}
+.mclose{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--ss-border);background:rgba(255,255,255,.06);color:inherit;
+  font-size:19px;line-height:1;cursor:pointer}
+.mclose:hover{border-color:var(--u,var(--ss-gold))}
+.attach{display:flex;align-items:center;gap:9px;margin-top:10px;padding:11px 13px;
+  border-radius:12px;border:1px dashed var(--ss-border);cursor:pointer;font-size:13.5px}
+.attach:hover{border-color:var(--ss-gold)}
+.attach.has{border-style:solid;border-color:var(--ss-gold)}
+/* ── the dock: one grouped control, bottom right ───────────────────
+   The two buttons are a single segmented unit, not two floating pills.
+   Collapsed they are icons only; the ACTIVE one grows a label. Tapping an
+   active button closes it, so there is no state without an exit — the
+   earlier overlay could trap you when its contents failed to load.        */
+.dscrim{position:fixed;inset:0;z-index:70;background:rgba(6,9,16,.55);display:none;}
+.dscrim.on{display:block;}
+
+/* z-index 100, ABOVE .mscrim's 90. It was 80, which put the modal's own backdrop on
+   top of the modal: opening the composer from the dock raised the scrim over the panel,
+   so every click inside it — Attach, Send, the textarea — landed on the scrim, whose
+   handler closes the composer. The button appeared to do nothing.
+   This never showed while a manifest used message_button.expanded, because that path
+   renders the panel open through CSS without ever setting m-open, and the scrim only
+   turns on for m-open. Docking Stephen's composer removed the mask, not the cause. */
+.dock{position:fixed;right:22px;bottom:22px;z-index:100;
+  display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+  font-family:var(--ss-body);}
+
+/* the group — one shell, one shadow, a hairline between the two */
+.dbar{display:inline-flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04)),var(--ss-void);
+  border:1px solid var(--ss-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 16px 38px -12px rgba(0,0,0,.95);}
+
+.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:0;cursor:pointer;
+  border:0;background:transparent;color:var(--ss-mist);border-radius:999px;padding:12px;
+  font-family:var(--ss-mono);font-size:11.5px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;white-space:nowrap;
+  transition:padding .22s var(--ss-ease),gap .22s var(--ss-ease),background .18s,color .18s;}
+.dbtn svg{width:18px;height:18px;flex:none;}
+.dbtn span{display:none;}                       /* icons only when collapsed */
+.dbtn:hover{color:var(--ss-bone);background:rgba(255,255,255,.06);}
+.dbtn.gold{color:#14181f;background:var(--ss-gold);}
+.dbtn.gold:hover{filter:brightness(1.07);background:var(--ss-gold);}
+
+/* the ACTIVE button is the only one that carries a label */
+.dock.s-open #sbtn,.dock.m-open #mbtn{padding:12px 18px;gap:9px;}
+.dock.s-open #sbtn span,.dock.m-open #mbtn span{display:inline;}
+.dock.s-open #sbtn{background:rgba(0,229,255,.14);color:var(--ss-cyan);}
+
+/* panels */
+.dpanel{display:none;width:min(92vw,460px);border-radius:26px;padding:18px 20px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),var(--ss-void);
+  border:1px solid var(--ss-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 28px 66px -20px rgba(0,0,0,.95);}
+.dock.s-open #spanel,.dock.m-open #mpanel{display:block;}
+.srow input{width:100%;border-radius:999px;background:rgba(0,0,0,.3);color:var(--ss-bone);
+  border:1px solid var(--ss-border);padding:13px 18px;font-family:var(--ss-body);font-size:16px;}
+.srow input:focus{outline:2px solid var(--ss-cyan);outline-offset:-2px;}
+.shint{font-family:var(--ss-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ss-mist);margin:11px 4px 7px;}
+.sres{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:3px;}
+.sr{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border-radius:14px;
+  text-decoration:none;color:inherit;}
+.sr:hover{background:rgba(255,255,255,.06);}
+.srt{flex:1 1 auto;min-width:0;font-size:14px;color:var(--ss-bone);}
+.srf{font-family:var(--ss-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ss-mist);white-space:nowrap;}
+#mpanel h4{margin:0 0 11px;}
+#mpanel textarea{width:100%;min-height:132px;resize:vertical;border-radius:18px;
+  background:rgba(0,0,0,.3);color:var(--ss-bone);border:1px solid var(--ss-border);
+  padding:13px 16px;font-family:var(--ss-body);font-size:16px;line-height:1.5;}
+#mpanel textarea:focus{outline:2px solid var(--ss-gold);outline-offset:-2px;}
+#mpanel .row{display:flex;margin-top:11px;}
+#mpanel .send{flex:1;background:var(--ss-gold);color:#14181f;border:0;cursor:pointer;
+  border-radius:999px;font-family:var(--ss-mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;padding:13px;}
+.status{margin-top:10px;font-size:14px;color:var(--ss-mist);min-height:20px;}
+.status.ok{color:var(--ss-green);} .status.err{color:var(--ss-rose);}
+
+footer{border-top:1px solid var(--ss-border);margin-top:64px;padding:22px 0 0;
+  font-family:var(--ss-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ss-faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+
+@media (max-width:640px){
+  body{font-size:15.5px;} main{padding:24px 16px 100px;}
+  .top .bar{padding:12px 16px;} nav{margin-left:0;width:100%;}
+  .dock{right:12px;bottom:12px;left:12px;align-items:stretch;}
+  .dbar{justify-content:flex-end;}
+  .tiles{grid-template-columns:1fr;}
+  .b{border-radius:22px;} .hero{border-radius:26px;}
+}
+
+/* Ported from NueroLinking/Scripts/builder.js — Colton's surface, in bean
+   geometry. Values are copied, not approximated, so the portal and the vault
+   cannot drift. The earlier version of this block used mono kickers as the
+   label; builder.js uses the ATHLETIC register — a 10px square, Syne caps at
+   800/.16em, and a right-aligned sub. That is the difference between looking
+   like the vault and being it. */
+
+/* the hero — .nlbd-hero */
+.mast{border-radius:32px;padding:24px 26px 20px;margin:0 0 26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  border:1px solid var(--ss-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 26px -16px rgba(0,0,0,.9);
+  text-align:left}
+.mast .prepmark{width:64px;height:64px;margin:0 0 14px}
+.mast .eyebrow,.mast .k{font-family:var(--ss-mono);font-size:10px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--ss-mist)}
+.mast h1{font-family:var(--ss-serif);font-style:italic;font-weight:500;
+  font-size:clamp(34px,5.4vw,54px);line-height:1;color:var(--ss-pearl);margin:6px 0 0}
+.mast .sub,.mast p{color:var(--ss-mist);font-size:13px;margin:10px 0 0;max-width:46ch}
+
+/* two-up where it helps — .nlbd-2 */
+.doors{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  align-items:start;margin:0 0 2.6rem;text-align:left}
+
+/* the bean — .nlbd-b */
+.door{position:relative;display:grid;grid-template-columns:auto 1fr;gap:0 10px;
+  border-radius:26px;padding:18px 20px;text-decoration:none;color:inherit;min-width:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  border:1px solid var(--ss-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 26px -16px rgba(0,0,0,.9);
+  transition:transform .16s var(--ss-ease),border-color .16s,box-shadow .16s}
+.door:hover,.door:focus-visible{transform:translateY(-2px);
+  border-color:var(--u,var(--ss-cyan));
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 16px 34px -16px rgba(0,0,0,.95)}
+.door:focus-visible{outline:2px solid var(--u,var(--ss-cyan));outline-offset:3px}
+
+/* the athletic label row — .nlbd-lab / .nlbd-sq / .nlbd-t */
+.door .kick{grid-column:1/-1;font-family:var(--ss-mono);font-size:10px;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--ss-mist);margin:0 0 10px}
+.door .state{grid-column:1;align-self:center;width:10px;height:10px;border-radius:2px;
+  background:var(--u,var(--ss-gold))}
+.door .name{grid-column:2;align-self:center;font-family:var(--ss-display);font-weight:800;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ss-bone)}
+/* the sub — .nlbd-sub */
+.door .desc{grid-column:1/-1;margin-top:10px;font-size:12px;line-height:1.55;
+  color:var(--ss-mist);max-width:46ch;white-space:normal;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* the accents builder.js actually names */
+.d1{--u:var(--ss-cyan)} .d2{--u:var(--ss-green)} .d3{--u:var(--ss-gold)} .d4{--u:var(--ss-amber)}
+.d5{--u:var(--ss-rose,#be123c)}
+@media (max-width:520px){.doors{grid-template-columns:1fr}}
+
+:root{
+  --ss-void:#0B080D;      /* carbon   — the ground */
+  --ss-ink:#14121A;       /* panel    — raised surfaces */
+  --ss-bone:#F2F2ED;      /* ivory    — body text */
+  --ss-mist:#C9CCD1;      /* titanium — quiet labels, hairlines */
+  --ss-faint:#7C8088;     /* muted */
+  --ss-fog:#24272C;       /* hair */
+  --ss-border:#24272C;
+  --ss-pearl:#C9CCD1;
+  --ss-cyan:#FF6A00;      /* ember — d1, focus rings, the accent */
+  --ss-green:#C9CCD1;     /* d2 titanium */
+  --ss-gold:#D4AF37;      /* champagne — d3, link hover */
+  --ss-amber:#7C8088;     /* d4 muted — the deal room reads quieter than the work */
+}
+/* Fraunces is not vendored, so the house serif was falling back to Georgia italic
+   and every heading read as an editorial magazine rather than a car brand. Point
+   the serif token at the local sans and drop the italic wherever bean sets it. */
+:root{ --ss-serif:"Inter",system-ui,-apple-system,sans-serif; }
+h1,h2,.lede,.brand b,.hero .t,.mast h1,.door .name{font-style:normal}
+.lede{font-family:var(--ss-body);color:var(--ss-mist)}
+.mast h1,.brand b{font-family:var(--ss-body)}
+/* Display type: the brand shouts in caps with air between the letters. */
+h1,.door .name,.hero .t,.brand b{
+  text-transform:uppercase;letter-spacing:.06em;font-weight:800;}
+h1{letter-spacing:.05em}
+.hero .t{letter-spacing:.045em}
+/* The ember rule under the masthead — the one line of brand furniture that is
+   not a colour swap. It reads as a chassis line rather than a border. */
+header{border-bottom:1px solid var(--ss-fog);
+  box-shadow:0 1px 0 0 rgba(255,106,0,.55);}
+.brand .mk{width:26px;height:26px}
+/* The eyebrow and door kickers are the brand's small caps voice. */
+.eyebrow,.door .kick{color:#FF6A00;letter-spacing:.16em;text-transform:uppercase}
+.hero .k.acc{color:#FF6A00;letter-spacing:.16em}
+/* ── the vault's own in-document markup ─────────────────────────────────────
+   Every Founder Kit and Investor Pack note opens with an inline <svg class="v-mk">
+   lockup and a <div class="v-nav"> breadcrumb. Those are styled by the vault's
+   velocity-doc snippet, which does not travel with the markdown — so unstyled,
+   the mark inherited nothing and painted at the full width of the article: one
+   800px-tall letter V above every page. Sized here so the documents read the same
+   way outside Obsidian as inside it. */
+.v-lockup{display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.v-mk{width:30px;height:30px;flex:0 0 30px}
+.v-wm{font-family:var(--ss-body);font-weight:600;font-size:15px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ss-mist)}
+.v-wm b{color:var(--ss-bone);font-weight:800}
+.v-nav,.de-nav{font-family:var(--ss-mono);font-size:11px;letter-spacing:.08em;
+  color:var(--ss-faint);margin:0 0 26px}
+.v-nav a,.de-nav a{color:var(--ss-mist)}
+.de-fig{margin:24px 0}
+.de-cap{display:block;font-family:var(--ss-mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ss-faint);margin-bottom:10px}
+/* Belt and braces: nothing in an article may set the page width. */
+img,svg,video{max-width:100%;height:auto}
+/* Ember edge on hover, so the accent is the thing that moves. */
+.door:hover,.door:focus-visible{border-color:rgba(255,106,0,.45)}
+a:hover{text-decoration-color:#FF6A00}

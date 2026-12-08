@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity Media Co — Investor Pitch</title>
+<style>
+  /* ============================================================
+     VELOCITY MEDIA CO · Investor Pitch Deck
+     Brand system per Brand Kit v1.0 — Carbon ground · Titanium ·
+     Gunmetal · EMBER = action · CHAMPAGNE GOLD = worth · Ivory.
+     Rajdhani (display, CDN-blocked in Artifacts → condensed
+     system fallback) + Space Grotesk (body → system fallback).
+     Committed single dark world (carbon), by brand design.
+     ============================================================ */
+  :root{
+    --carbon:#0B080D; --panel:#14121A; --hair:#24272C;
+    --titanium:#C9CCD1; --gunmetal:#3B3F45; --muted:#9AA0A8;
+    --ember:#FF6A00; --gold:#D4AF37; --ivory:#F2F2ED;
+    --display:'Rajdhani','Bahnschrift','Oswald','Arial Narrow',system-ui,sans-serif;
+    --body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-snap-type:y mandatory; scroll-behavior:smooth; scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  body{margin:0; background:var(--carbon); color:var(--ivory);
+    font-family:var(--body); font-weight:300; line-height:1.6; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;}
+
+  /* ---------- slide scaffold ---------- */
+  .slide{position:relative; min-height:100svh; scroll-snap-align:start; scroll-snap-stop:always;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:clamp(2rem,6vw,5rem) clamp(1.2rem,7vw,7rem);
+    border-bottom:1px solid var(--hair); overflow:hidden;}
+  .slide::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 80% at 85% 15%, rgba(255,255,255,.03), transparent 60%);}
+  .inner{width:100%; max-width:66rem; margin:0 auto; position:relative; z-index:1;}
+
+  .eyebrow{font-family:var(--display); font-weight:600; font-size:clamp(.62rem,1.4vw,.75rem);
+    letter-spacing:.28em; text-transform:uppercase; color:var(--ember); margin:0 0 1.3rem;
+    display:flex; align-items:center; gap:.7rem;}
+  .eyebrow::before{content:""; width:1.7rem; height:2px; background:var(--ember); flex:none;}
+  .eyebrow.gold{color:var(--gold)} .eyebrow.gold::before{background:var(--gold)}
+
+  h1{font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.01em;
+    font-size:clamp(2.3rem,7.5vw,5rem); line-height:.98; color:var(--ivory); margin:0 0 1.1rem;
+    text-wrap:balance;}
+  h2{font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.015em;
+    font-size:clamp(1.7rem,4.6vw,3rem); line-height:1.02; color:var(--ivory); margin:0 0 1rem;
+    text-wrap:balance;}
+  h1 .e,h2 .e{color:var(--ember)}   /* action-emphasis, per brand hero */
+  h1 .g,h2 .g{color:var(--gold)}    /* worth-emphasis */
+  p{margin:0 0 1rem; color:var(--titanium); font-size:clamp(1rem,1.7vw,1.18rem); max-width:44ch;}
+  p.lead{color:var(--ivory); font-size:clamp(1.1rem,2vw,1.4rem); max-width:40ch;}
+  strong{color:#fff; font-weight:500}
+  .q{color:var(--gold); font-style:normal}
+  .amp{color:var(--muted)}
+
+  /* utility: reserve gold strictly for worth (money, milestones) */
+  .worth{color:var(--gold); font-weight:500}
+
+  /* ---------- persistent chrome ---------- */
+  .brandmark{position:fixed; top:1.1rem; left:1.2rem; z-index:20; display:flex; align-items:center; gap:.6rem;
+    opacity:.9; pointer-events:none;}
+  .brandmark svg{width:26px; height:26px; display:block}
+  .brandmark .wm{font-family:var(--display); font-weight:700; font-size:.82rem; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--titanium)}
+  .brandmark .wm b{color:var(--ember); font-weight:700}
+
+  .counter{position:fixed; bottom:1.1rem; right:1.3rem; z-index:20; font-family:var(--display);
+    font-weight:600; font-size:.8rem; letter-spacing:.14em; color:var(--muted);}
+  .counter b{color:var(--ember); font-weight:700}
+
+  .rail{position:fixed; top:50%; right:1.15rem; transform:translateY(-50%); z-index:20;
+    display:flex; flex-direction:column; gap:.62rem;}
+  .rail button{width:9px; height:9px; padding:0; border:0; border-radius:50%; cursor:pointer;
+    background:var(--gunmetal); transition:background .2s, transform .2s;}
+  .rail button:hover{background:var(--titanium)}
+  .rail button[aria-current="true"]{background:var(--ember); transform:scale(1.35)}
+
+  .controls{position:fixed; bottom:1.05rem; left:1.2rem; z-index:20; display:flex; gap:.5rem}
+  .controls button{font-family:var(--display); font-weight:600; font-size:.68rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--titanium); background:transparent; border:1px solid var(--hair);
+    padding:.42rem .7rem; border-radius:2px; cursor:pointer; transition:border-color .2s,color .2s}
+  .controls button:hover{border-color:var(--ember); color:var(--ember)}
+
+  .hint{font-family:var(--display); font-weight:600; font-size:.72rem; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--muted); margin-top:2.2rem; display:flex; align-items:center; gap:.6rem}
+  .hint b{color:var(--ember)}
+  .arrows{color:var(--ember); letter-spacing:.1em}
+
+  /* ---------- cards / grids ---------- */
+  .grid{display:grid; gap:1rem; margin-top:1.6rem}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
+  .tile{background:var(--panel); border:1px solid var(--hair); padding:1.1rem 1.15rem;
+    border-top:2px solid var(--gunmetal);}
+  .tile.action{border-top-color:var(--ember)} .tile.worth{border-top-color:var(--gold)}
+  .tile h3{font-family:var(--display); font-weight:600; font-size:1.05rem; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--ivory); margin:.7rem 0 .3rem}
+  .tile p{font-size:.92rem; margin:0; color:var(--muted); max-width:none}
+  .tile .n{font-family:var(--display); font-weight:700; font-size:.8rem; letter-spacing:.14em; color:var(--ember)}
+  .tile.worth .n{color:var(--gold)}
+  .tile svg{display:block}
+
+  .stat{font-family:var(--display); font-weight:700; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1;
+    letter-spacing:.01em; margin:.2rem 0}
+  .stat.g{color:var(--gold)} .stat.i{color:var(--ivory)}
+  .stat + .lbl{font-family:var(--display); font-weight:600; font-size:.72rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted)}
+
+  /* note blocks — warn=ember(caution/action), worth=gold */
+  .note{border-left:4px solid var(--gold); background:var(--panel); padding:.85rem 1.1rem; margin:1.3rem 0 0;
+    max-width:52rem;}
+  .note.warn{border-left-color:var(--ember)}
+  .note .t{font-family:var(--display); font-weight:700; font-size:.72rem; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:.3rem}
+  .note.warn .t{color:var(--ember)}
+  .note p{font-size:.92rem; margin:0; color:var(--titanium); max-width:none}
+
+  /* flow (machine) */
+  .flow{display:flex; align-items:stretch; gap:.6rem; margin-top:1.7rem; flex-wrap:wrap}
+  .node{flex:1 1 9rem; background:var(--panel); border:1px solid var(--hair); border-top:2px solid var(--ember);
+    padding:1.1rem .9rem; text-align:center}
+  .node .n{font-family:var(--display); font-weight:700; font-size:.72rem; letter-spacing:.16em; color:var(--ember)}
+  .node svg{margin:.7rem auto .55rem}
+  .node .w{font-family:var(--display); font-weight:600; font-size:1.15rem; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--ivory)}
+  .node small{color:var(--muted); font-size:.82rem}
+  .flow .sep{align-self:center; color:var(--gunmetal); font-size:1.2rem; flex:0 0 auto}
+
+  /* table */
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:1.4rem}
+  table{width:100%; border-collapse:collapse; font-size:clamp(.85rem,1.5vw,.98rem)}
+  th{font-family:var(--display); font-weight:700; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    text-align:left; color:var(--ember); border-bottom:2px solid var(--ember); padding:.55rem .7rem; white-space:nowrap}
+  th.w{color:var(--gold); border-bottom-color:var(--gold)}
+  td{padding:.6rem .7rem; border-bottom:1px solid var(--hair); color:var(--titanium); vertical-align:top}
+  td.mono{font-family:var(--display); font-weight:600; letter-spacing:.04em; color:var(--ivory)}
+  tbody tr:last-child td{border-bottom:none}
+
+  /* chart */
+  .chartwrap{margin-top:1.4rem; background:var(--panel); border:1px solid var(--hair); padding:1rem 1.1rem 1.1rem;
+    position:relative}
+  .chartwrap .cap{font-family:var(--display); font-weight:600; font-size:.72rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; display:flex; justify-content:space-between; gap:1rem}
+  .chartwrap .cap .pill{color:var(--ember); border:1px solid var(--ember); padding:.05rem .5rem; letter-spacing:.16em}
+  .chart{position:relative}
+  .chart svg{display:block; width:100%; height:auto}
+  .bar{cursor:pointer; transition:filter .15s} .bar:hover,.bar:focus{filter:brightness(1.2); outline:none}
+  .tip{position:absolute; pointer-events:none; opacity:0; transform:translate(-50%,-8px);
+    background:var(--carbon); border:1px solid var(--hair); border-left:2px solid var(--gold); padding:.5rem .65rem;
+    font-family:var(--display); font-weight:600; font-size:.76rem; letter-spacing:.03em; color:var(--ivory);
+    white-space:nowrap; z-index:5; transition:opacity .12s; box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  .tip .ty{color:var(--gold); font-weight:700} .tip .tf{color:var(--muted)}
+  .scencap{font-family:var(--display); font-weight:600; font-size:.7rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); margin-top:1.2rem}
+
+  /* cover-specific */
+  .cover{align-items:center; text-align:center}
+  .cover .inner{max-width:52rem}
+  .cover .lockup{display:flex; flex-direction:column; align-items:center; gap:1.1rem; margin-bottom:2rem}
+  .cover .lockup svg{width:clamp(74px,13vw,110px); height:auto}
+  .cover .word{font-family:var(--display); font-weight:700; text-transform:uppercase; line-height:.9}
+  .cover .word .v{font-size:clamp(2.6rem,9vw,5.4rem); letter-spacing:.14em; color:var(--ivory); display:block}
+  .cover .word .m{font-size:clamp(1rem,3.2vw,1.7rem); letter-spacing:.42em; color:var(--ember); display:block; margin-top:.3rem}
+  .cover .tag{font-family:var(--display); font-weight:600; font-size:clamp(.7rem,1.8vw,.95rem);
+    letter-spacing:.34em; text-transform:uppercase; color:var(--titanium); opacity:.75}
+  .cover h1{margin-top:1.4rem}
+  .cover .meta{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin-top:1.8rem}
+  .cover .chip{font-family:var(--display); font-weight:600; font-size:.72rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--titanium); border:1px solid var(--hair); padding:.5rem .85rem}
+  .cover .chip b{color:var(--muted); font-weight:500}
+  .cover .chip .slot{color:var(--ivory); border-bottom:1px dashed var(--gunmetal); padding:0 1.6rem}
+
+  /* close / target car */
+  .target{align-items:center; text-align:center}
+  .target .car{max-width:min(560px,80vw); margin:1.2rem auto 0}
+  .target .car svg{width:100%; height:auto}
+  .target .carlabel{font-family:var(--display); font-weight:600; font-size:.72rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--muted); margin-top:.6rem}
+  .target .carlabel b{color:var(--gold)}
+
+  @media (max-width:820px){
+    .g2,.g3,.g4,.g5{grid-template-columns:1fr 1fr}
+    .rail{display:none}
+    .flow .sep{display:none}
+  }
+  @media (max-width:520px){
+    .g3,.g4,.g5{grid-template-columns:1fr}
+    p,p.lead{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto} *{transition:none!important}
+  }
+  @media print{
+    html{scroll-snap-type:none}
+    .slide{min-height:auto; page-break-after:always; break-after:page; border:0}
+    .brandmark,.counter,.rail,.controls,.hint{display:none}
+    body{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<!-- persistent brand lockup -->
+<div class="brandmark" aria-hidden="true">
+  <svg class="v-mk" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="nvm8">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M52.0,36.0 L74.0,60.0 L52.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.0,36.0 L60.0,60.0 L38.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <g mask="url(#nvm8)">
+    <path d="M76.90,61.39 L73.10,67.93 L74.62,97.23 A38.00,38.00 0 0 0 98.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M72.09,68.61 L64.60,69.71 L42.65,89.17 A38.00,38.00 0 0 0 70.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M63.44,69.34 L57.92,64.18 L29.01,59.15 A38.00,38.00 0 0 0 39.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M57.47,63.04 L58.07,55.50 L43.98,29.77 A38.00,38.00 0 0 0 29.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M58.68,54.45 L64.95,50.21 L76.28,23.15 A38.00,38.00 0 0 0 47.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M66.15,50.04 L73.37,52.29 L101.60,44.28 A38.00,38.00 0 0 0 80.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M74.26,53.13 L77.00,60.17 L100.86,77.25 A38.00,38.00 0 0 0 103.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M58.0,42.0 L74.0,60.0 L58.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0,42.0 L60.0,60.0 L44.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+  <span class="wm">Velocity<b>·</b>Media Co</span>
+</div>
+<div class="counter"><b id="cnum">01</b> / <span id="ctot">12</span></div>
+<nav class="rail" id="rail" aria-label="Slide navigation"></nav>
+<div class="controls">
+  <button id="presentBtn" title="Fullscreen">⛶ Present</button>
+  <button onclick="window.print()" title="Print / PDF">⎙ PDF</button>
+</div>
+
+<main>
+
+<!-- 01 · COVER -->
+<section class="slide cover" data-title="Cover">
+  <div class="inner">
+    <div class="lockup">
+      <svg class="v-mk" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="nvm9">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M52.0,36.0 L74.0,60.0 L52.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.0,36.0 L60.0,60.0 L38.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <g mask="url(#nvm9)">
+    <path d="M76.90,61.39 L73.10,67.93 L74.62,97.23 A38.00,38.00 0 0 0 98.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M72.09,68.61 L64.60,69.71 L42.65,89.17 A38.00,38.00 0 0 0 70.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M63.44,69.34 L57.92,64.18 L29.01,59.15 A38.00,38.00 0 0 0 39.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M57.47,63.04 L58.07,55.50 L43.98,29.77 A38.00,38.00 0 0 0 29.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M58.68,54.45 L64.95,50.21 L76.28,23.15 A38.00,38.00 0 0 0 47.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M66.15,50.04 L73.37,52.29 L101.60,44.28 A38.00,38.00 0 0 0 80.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M74.26,53.13 L77.00,60.17 L100.86,77.25 A38.00,38.00 0 0 0 103.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M58.0,42.0 L74.0,60.0 L58.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0,42.0 L60.0,60.0 L44.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+      <div class="word"><span class="v">Velocity</span><span class="m">Media&nbsp;Co.</span></div>
+      <div class="tag">Capture. Create. Compound.</div>
+    </div>
+    <h1>Automotive content,<br>built <span class="e">different.</span></h1>
+    <p class="lead" style="margin:0 auto">A founder-led automotive media brand — one audience, built once, that pays five ways.</p>
+    <div class="meta">
+      <span class="chip"><b>Round</b> &nbsp;Founder's · Pre-seed</span>
+      <span class="chip"><b>Founder</b> <span class="slot">&nbsp;</span></span>
+      <span class="chip"><b>Presented to</b> &nbsp;The Angel</span>
+      <span class="chip"><b>Status</b> &nbsp;Confidential · 2026</span>
+    </div>
+    <div class="hint"><b>▸</b> Use <span class="arrows">← →</span> or scroll · press <b>⛶</b> to present</div>
+  </div>
+</section>
+
+<!-- 02 · INSIGHT -->
+<section class="slide" data-title="The Insight">
+  <div class="inner">
+    <div class="eyebrow">01 · The insight</div>
+    <h2>Trusted car attention is <span class="e">expensive to buy</span> — and cheap to build.</h2>
+    <p>Every car brand, parts maker, and detailing company is desperate for the same thing: trusted attention from people who love cars. They pay creators well for it.</p>
+    <p>Meanwhile, building that attention starts with a phone and a person willing to post for years. <strong>The gap between how valuable an engaged automotive audience is and how cheap it is to start building one — that gap is the entire opportunity.</strong></p>
+    <div class="grid g3">
+      <div class="tile action"><div class="n">Demand</div><h3>Sponsors are hungry</h3><p>Auto is one of the most sponsor-rich niches in the creator economy.</p></div>
+      <div class="tile action"><div class="n">Supply</div><h3>Trust is scarce</h3><p>Almost nobody sustains a channel long enough to earn it.</p></div>
+      <div class="tile worth"><div class="n">The wedge</div><h3>Cheap to start</h3><p>Near-zero cost in, a compounding asset out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · WHY NOW -->
+<section class="slide" data-title="Why Now">
+  <div class="inner">
+    <div class="eyebrow">02 · Why now</div>
+    <h2>The timing is the <span class="e">edge.</span></h2>
+    <div class="grid g3">
+      <div class="tile action"><div class="n">Shift</div><h3>Attention is migrating</h3><p>Viewers — and the ad and sponsor dollars behind them — keep moving from traditional media to independent creators.</p></div>
+      <div class="tile action"><div class="n">Reach</div><h3>Short-form is the equalizer</h3><p>TikTok, Reels, and Shorts hand a beginner the same reach as an incumbent. One video can reach millions with zero ad spend.</p></div>
+      <div class="tile worth"><div class="n">Runway</div><h3>A decade to compound</h3><p>Starting young means the audience has years to compound before it's even needed.</p></div>
+    </div>
+    <div class="note"><div class="t">The founder is early to their own life</div><p>The cheapest time to build an audience is before anyone is watching. That window is open right now.</p></div>
+  </div>
+</section>
+
+<!-- 04 · THE MACHINE -->
+<section class="slide" data-title="The Machine">
+  <div class="inner">
+    <div class="eyebrow">03 · The product</div>
+    <h2>The product isn't the cars.<br>It's the <span class="e">machine.</span></h2>
+    <p class="lead">Four moves, run every week, forever. A viewer sees step three. An investor is buying steps one, two, and four.</p>
+    <div class="flow">
+      <div class="node"><div class="n">01</div>
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4a2 2 0 0 1 2-2h2.2l1.3-2.2h6.6l1.3 2.2h2.2a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.4" r="3.7"/></svg>
+        <div class="w">Capture</div><small>Shoot with intent.</small></div>
+      <div class="sep">→</div>
+      <div class="node"><div class="n">02</div>
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.4" cy="17.6" r="2.6"/><circle cx="6.4" cy="6.4" r="2.6"/><path d="M8.6 8.4L20 18.4M8.6 15.6L20 5.6"/></svg>
+        <div class="w">Cut</div><small>Edit with precision.</small></div>
+      <div class="sep">→</div>
+      <div class="node"><div class="n">03</div>
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.4V3.6"/><path d="M7.6 8L12 3.6 16.4 8"/><path d="M4 15v3.6a1.8 1.8 0 0 0 1.8 1.8h12.4A1.8 1.8 0 0 0 20 18.6V15"/></svg>
+        <div class="w">Post</div><small>Publish with consistency.</small></div>
+      <div class="sep">→</div>
+      <div class="node"><div class="n">04</div>
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 20.4h16.8"/><path d="M3.6 20.4V3.6"/><path d="M7.4 16.6l3.6-4.6 3.2 2.6 4.6-6.4"/></svg>
+        <div class="w">Log</div><small>Track, learn, compound.</small></div>
+    </div>
+    <div class="note"><div class="t">Discipline on camera. Compounding off camera.</div><p>The loop is the asset. Boring on purpose — and the boredom is the moat, because almost nobody sustains it. Every video keeps earning, so the back-catalog itself becomes a growing paycheck.</p></div>
+  </div>
+</section>
+
+<!-- 05 · REVENUE STREAMS -->
+<section class="slide" data-title="Revenue Streams">
+  <div class="inner">
+    <div class="eyebrow gold">04 · The model</div>
+    <h2>One audience.<br>Sold <span class="g">five ways.</span></h2>
+    <p>You don't pick one — you stack them as the audience grows. That's why the revenue curve bends upward instead of climbing straight.</p>
+    <div class="grid g5">
+      <div class="tile worth" style="text-align:center"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><rect x="2.8" y="4.6" width="18.4" height="12.8" rx="1.8"/><path d="M10.2 8.6l4.6 2.4-4.6 2.4z"/><path d="M8.4 20.4h7.2"/></svg><h3 style="text-align:center">Ads</h3><p style="text-align:center">Platform ad revenue on every view.</p></div>
+      <div class="tile worth" style="text-align:center"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><path d="M7.8 12.2l2.8 2.8 2-2 2.6 2.6"/><path d="M2.6 9.6l4.2-3.4h10.4l4.2 3.4"/><path d="M4.4 9.6v6.2a1.8 1.8 0 0 0 1.8 1.8h11.6a1.8 1.8 0 0 0 1.8-1.8V9.6"/></svg><h3 style="text-align:center">Sponsors</h3><p style="text-align:center">Brand deals — the real money.</p></div>
+      <div class="tile worth" style="text-align:center"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><path d="M3.2 5.4h2.4l2.2 9.8h9.6l2-6.6H6.4"/><circle cx="10" cy="19" r="1.5"/><circle cx="17.2" cy="19" r="1.5"/></svg><h3 style="text-align:center">Affiliate</h3><p style="text-align:center">A cut of what the audience buys.</p></div>
+      <div class="tile worth" style="text-align:center"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><path d="M8.6 4.2L4 6.6v3.6l2.4-.8v10.4h11.2V9.4l2.4.8V6.6l-4.6-2.4"/><path d="M8.6 4.2a3.4 3.4 0 0 0 6.8 0"/></svg><h3 style="text-align:center">Products</h3><p style="text-align:center">Merch, gear, a detailing line.</p></div>
+      <div class="tile worth" style="text-align:center"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><path d="M15.4 3.6a5 5 0 0 0-5.9 6.6L3.6 16v4.4H8l5.8-5.9a5 5 0 0 0 6.6-5.9l-3.1 3.1-2.9-.7-.7-2.9z"/></svg><h3 style="text-align:center">Services</h3><p style="text-align:center">Detailing, dealer media, events.</p></div>
+    </div>
+    <div class="note"><div class="t">Why five, not one</div><p>No single stream carries the business. Stacked, they make the model resilient — and the audience is the one asset that feeds all five. It's <strong>owned</strong>: portable across platforms and re-monetizable indefinitely, not rented from any one algorithm.</p></div>
+  </div>
+</section>
+
+<!-- 06 · PROOF METRIC -->
+<section class="slide" data-title="Proof Metric">
+  <div class="inner">
+    <div class="eyebrow">05 · The proof metric</div>
+    <h2>Don't measure the car.<br>Measure the <span class="e">streak.</span></h2>
+    <p class="lead">The metric that predicts everything downstream isn't views and isn't the car. It's whether the founder posts every week without missing.</p>
+    <div class="grid g2">
+      <div class="tile action"><div class="n">The test</div><h3>Week 0 of 13</h3><p>The first ninety days exist to prove one thing: the founder will show up. This gate filters out the vast majority of would-be creators — and it hasn't been earned yet. That's the point of the round.</p></div>
+      <div class="tile"><div class="n" style="color:var(--muted)">Why it matters</div><h3>Behavior predicts results</h3><p>You cannot buy two years of trust with money, and you cannot fake a streak. Consistency is the one moat a competitor can't purchase.</p></div>
+    </div>
+    <div class="note"><div class="t">Stated as a target, not an achievement</div><p>There is no streak yet. "Week 0 of 13" is the goal the first quarter is built to reach — and when it's real, you'll see the receipts.</p></div>
+  </div>
+</section>
+
+<!-- 07 · THE NUMBERS -->
+<section class="slide" data-title="The Numbers">
+  <div class="inner">
+    <div class="eyebrow gold">06 · The numbers</div>
+    <h2>Nothing, nothing, a little — <span class="g">then a lot.</span></h2>
+    <p>Watch the shape, not any single cell. Year one earns almost nothing on purpose — it's depositing reps into a catalog that pays out later.</p>
+    <div class="chartwrap">
+      <div class="cap"><span>Projected revenue by year · base case</span><span class="pill">Projection — not history</span></div>
+      <div class="chart">
+        <svg viewBox="0 0 760 340" role="img" aria-label="Projected base-case revenue: about $1,000 in year one, $24,000 year two, $140,000 year three, $320,000 year four, and $500,000 to $700,000 by year five, crossing the roughly $300,000 car-in-cash line in year four.">
+          <line x1="70" y1="286" x2="740" y2="286" stroke="#3B3F45"/>
+          <line x1="70" y1="188" x2="740" y2="188" stroke="#D4AF37" stroke-opacity=".45" stroke-dasharray="5 5"/>
+          <text x="76" y="182" fill="#D4AF37" font-family="Bahnschrift,'Rajdhani',sans-serif" font-weight="600" font-size="11" letter-spacing="1" opacity=".9">CAR-IN-CASH LINE · ~$300K</text>
+          <g id="bars">
+            <rect class="bar" data-y="Year 1" data-f="0 → 2k followers" data-r="≈ $1,000" x="96"  y="283" width="86" height="3"   fill="#D4AF37" fill-opacity=".55"/>
+            <rect class="bar" data-y="Year 2" data-f="2k → 25k followers" data-r="≈ $24,000" x="230" y="278" width="86" height="8"   fill="#D4AF37" fill-opacity=".7"/>
+            <rect class="bar" data-y="Year 3" data-f="25k → 120k followers" data-r="≈ $140,000" x="364" y="240" width="86" height="46"  fill="#D4AF37" fill-opacity=".85"/>
+            <rect class="bar" data-y="Year 4" data-f="120k → 300k followers" data-r="≈ $320,000" x="498" y="182" width="86" height="104" fill="#D4AF37"/>
+            <rect class="bar" data-y="Year 5" data-f="400k+ &amp; own products" data-r="$500k – $700k" x="632" y="91"  width="86" height="195" fill="#D4AF37"/>
+          </g>
+          <g font-family="Bahnschrift,'Rajdhani',sans-serif" font-weight="600" font-size="13" text-anchor="middle" fill="#C9CCD1">
+            <text x="139" y="274">$1k</text>
+            <text x="273" y="270">$24k</text>
+            <text x="407" y="230">$140k</text>
+            <text x="541" y="172">$320k</text>
+            <text x="675" y="81" fill="#F2F2ED" font-weight="700">$500–700k</text>
+          </g>
+          <g font-family="Bahnschrift,'Rajdhani',sans-serif" font-weight="600" font-size="12" text-anchor="middle" fill="#9AA0A8" letter-spacing="1">
+            <text x="139" y="306">YR 1</text><text x="273" y="306">YR 2</text><text x="407" y="306">YR 3</text><text x="541" y="306">YR 4</text><text x="675" y="306">YR 5</text>
+          </g>
+        </svg>
+        <div class="tip" id="tip"></div>
+      </div>
+    </div>
+    <div class="scencap">Year-5 scenarios — all projected, not results</div>
+    <div class="grid g3" style="margin-top:.6rem">
+      <div class="tile"><div class="n" style="color:var(--muted)">Bear</div><div class="stat i" style="font-size:1.7rem">~$120–200k</div><span class="lbl">slow but alive</span></div>
+      <div class="tile worth"><div class="n">Base</div><div class="stat g" style="font-size:1.7rem">~$500–700k</div><span class="lbl">executed</span></div>
+      <div class="tile"><div class="n" style="color:var(--muted)">Bull</div><div class="stat i" style="font-size:1.7rem">~$1M+</div><span class="lbl">above average</span></div>
+    </div>
+    <div class="note warn"><div class="t">Read this honestly</div><p>These are forward projections built on published creator-economy benchmarks and typical auto-niche rates — not results, and not a promise. Most creators never reach them; the ones who sustain the machine do. Even the bear case is a real income that comfortably covers the ~$20k/yr it costs to own the car.</p></div>
+  </div>
+</section>
+
+<!-- 08 · ROADMAP -->
+<section class="slide" data-title="Roadmap">
+  <div class="inner">
+    <div class="eyebrow">07 · Roadmap &amp; gates</div>
+    <h2>Every phase <span class="e">de-risks</span> the next.</h2>
+    <p>Capital and effort escalate only as risk falls. If a gate isn't cleared, the plan pauses there — no good money chases a broken streak.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Phase</th><th>Age</th><th>Proves</th><th class="w">Gate to advance</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">0 · Reps</td><td>11–14</td><td>The founder will show up</td><td><span class="worth">13-week streak</span></td></tr>
+          <tr><td class="mono">1 · First money</td><td>14–16</td><td>The audience monetizes</td><td><span class="worth">First payout + first deal</span></td></tr>
+          <tr><td class="mono">2 · Scale</td><td>16–18</td><td>It grows past one person</td><td><span class="worth">Editor + 2nd stream</span></td></tr>
+          <tr><td class="mono">3 · Business</td><td>18+</td><td>The whole thesis</td><td><span class="worth">~$500k/yr · 3+ streams</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><div class="t">The gate protects your capital</div><p>The earliest gate is behavioral, not financial — because behavior is what predicts everything after it.</p></div>
+  </div>
+</section>
+
+<!-- 09 · WHY THIS FOUNDER -->
+<section class="slide" data-title="Why This Founder">
+  <div class="inner">
+    <div class="eyebrow">08 · Why this founder</div>
+    <h2>At pre-seed, the founder <span class="e">is</span> the investment.</h2>
+    <p class="lead">No traction yet means you're backing a person. Here's the human reason the streak is credible — in the founder's own words.</p>
+    <div class="grid g3">
+      <div class="tile action"><div class="n">Why cars</div><h3>The real reason</h3><p><span style="color:var(--titanium)">________________</span> — the specific moment cars became the obsession.</p></div>
+      <div class="tile action"><div class="n">Can do today</div><h3>Already a real skill</h3><p><span style="color:var(--titanium)">________________</span> — shoots &amp; edits on a phone; knows the models cold.</p></div>
+      <div class="tile worth"><div class="n">Follow-through</div><h3>Finishes what they start</h3><p><span style="color:var(--titanium)">________________</span> — one piece of proof they don't quit.</p></div>
+    </div>
+    <div class="note"><div class="t">Name-free by design</div><p>These three slots are the founder's to complete before presenting — concrete, specific, and true. The streak is only credible if the person behind it is.</p></div>
+  </div>
+</section>
+
+<!-- 10 · RISKS -->
+<section class="slide" data-title="Risks">
+  <div class="inner">
+    <div class="eyebrow">09 · Risks — said out loud</div>
+    <h2>The risks, before you <span class="e">find them yourself.</span></h2>
+    <p>A founder who can name what might sink the business is the one disciplined enough to keep it afloat.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Founder quits early</td><td>Fatal</td><td>Streak-as-milestone; no revenue pressure in Phase 0</td></tr>
+          <tr><td class="mono">Slow audience growth</td><td>High</td><td>Volume + consistency raise the luck surface; bear case survivable</td></tr>
+          <tr><td class="mono">Platform / algo change</td><td>Medium</td><td>Multi-platform from day one; audience is owned</td></tr>
+          <tr><td class="mono">Burnout</td><td>High</td><td>Weekend batching, sustainable cadence over sprints</td></tr>
+          <tr><td class="mono">Founder is a minor</td><td>Legal/admin</td><td>Guardian co-signs; adult manages payouts &amp; contracts</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn"><div class="t">What we are not claiming</div><p>No existing traction, no promised figure, no pretense that the failure rate is low. It's high — which is exactly why a sustained audience is worth building.</p></div>
+  </div>
+</section>
+
+<!-- 11 · THE ASK -->
+<section class="slide" data-title="The Ask">
+  <div class="inner">
+    <div class="eyebrow gold">10 · The ask</div>
+    <h2>A small, clean, <span class="g">learning-grade</span> round.</h2>
+    <div class="grid g3">
+      <div class="tile worth"><div class="n">Raising</div><div class="stat g">$2,500</div><span class="lbl">Founder's round</span></div>
+      <div class="tile worth"><div class="n">Structure</div><div class="stat g" style="font-size:2rem">10% rev-share</div><span class="lbl">to a 3× cap</span></div>
+      <div class="tile worth"><div class="n">Investor upside</div><div class="stat g" style="font-size:2rem">up to 3×</div><span class="lbl">paid from real revenue</span></div>
+    </div>
+    <div class="note"><div class="t">How the return works</div><p>You receive <span class="worth">10% of gross revenue</span> until you've been paid back <span class="worth">$7,500 (3×)</span> — on the base case, around <span class="worth">Year 3–4</span>. After the cap, an optional <span class="worth">3% "mentor's share"</span>: a small continuing stake, capped or waived by agreement. Rev-share is paid from gross revenue; the founder's eventual car is a downstream personal milestone, <strong>not</strong> a pre-payout expense.</p></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Use of funds</th><th class="w">Amount</th><th>What it buys</th></tr></thead>
+        <tbody>
+          <tr><td>Camera · gimbal · mic</td><td class="mono"><span class="worth">$900</span></td><td>Production quality that earns trust faster</td></tr>
+          <tr><td>Lighting · accessories</td><td class="mono"><span class="worth">$350</span></td><td>Consistent, professional footage</td></tr>
+          <tr><td>Editing tools (2 yrs)</td><td class="mono"><span class="worth">$500</span></td><td>Faster cuts, more posts per week</td></tr>
+          <tr><td>Setup · brand assets</td><td class="mono"><span class="worth">$400</span></td><td>A real identity — this deck's brand</td></tr>
+          <tr><td>Reserve · test boosts</td><td class="mono"><span class="worth">$350</span></td><td>Small experiments to learn what travels</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn"><div class="t">The honest legal note</div><p>The founder is a minor. Any agreement is co-signed by a parent or guardian, who administers accounts, contracts, and payouts. No debt, no personal guarantee. Intentionally sized so the lesson — not the loss — is what compounds.</p></div>
+  </div>
+</section>
+
+<!-- 12 · CLOSE -->
+<section class="slide target" data-title="Close">
+  <div class="inner">
+    <div class="eyebrow gold" style="justify-content:center">11 · The vision</div>
+    <h2>The car is the <span class="g">receipt.</span><br>Back the streak.</h2>
+    <div class="car">
+      <svg viewBox="0 0 460 170" role="img" aria-label="Line drawing of a supercar silhouette representing the target vehicle, not yet owned.">
+        <!-- stylized wedge supercar — line art, clearly a target icon, not photography -->
+        <path d="M28 120 L60 118 L96 98 L168 90 L210 66 L268 60 L318 70 L392 96 L432 100 L432 120"
+              fill="none" stroke="#C9CCD1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M210 66 L232 92 L150 96" fill="none" stroke="#3B3F45" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="60" y1="118" x2="392" y2="118" stroke="#D4AF37" stroke-width="2" stroke-opacity=".5"/>
+        <rect x="418" y="102" width="14" height="7" fill="#C9CCD1"/>
+        <circle cx="120" cy="120" r="26" fill="#0B080D" stroke="#C9CCD1" stroke-width="3"/>
+        <circle cx="120" cy="120" r="11" fill="none" stroke="#3B3F45" stroke-width="3"/>
+        <circle cx="342" cy="120" r="26" fill="#0B080D" stroke="#C9CCD1" stroke-width="3"/>
+        <circle cx="342" cy="120" r="11" fill="none" stroke="#3B3F45" stroke-width="3"/>
+      </svg>
+      <div class="carlabel">The target — <b>a current-generation Lamborghini, bought in cash.</b> Not yet ours.</div>
+    </div>
+    <p class="lead" style="margin:1.6rem auto 0">You're not backing a car. You're backing the machine that makes it a rounding error — at the cheapest moment it will ever cost to build.</p>
+    <div class="hint" style="justify-content:center"><b>Velocity Media Co.</b> &nbsp;·&nbsp; Capture. Create. Compound.</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  (function(){
+    var slides=[].slice.call(document.querySelectorAll('.slide'));
+    var rail=document.getElementById('rail');
+    var cnum=document.getElementById('cnum'), ctot=document.getElementById('ctot');
+    var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var idx=0;
+    ctot.textContent=String(slides.length).padStart(2,'0');
+
+    // build rail dots
+    slides.forEach(function(s,i){
+      var b=document.createElement('button');
+      b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(s.dataset.title||''));
+      b.addEventListener('click',function(){go(i)});
+      rail.appendChild(b);
+    });
+    var dots=[].slice.call(rail.children);
+
+    function setActive(i){
+      idx=i;
+      cnum.textContent=String(i+1).padStart(2,'0');
+      dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i?'true':'false'); });
+    }
+    function go(i){
+      i=Math.max(0,Math.min(slides.length-1,i));
+      slides[i].scrollIntoView({behavior:rm?'auto':'smooth'});
+      setActive(i);
+    }
+
+    // track active slide on scroll
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ setActive(slides.indexOf(e.target)); } });
+      },{threshold:0.55});
+      slides.forEach(function(s){io.observe(s)});
+    }
+
+    // keyboard nav
+    window.addEventListener('keydown',function(e){
+      if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey) return;
+      var k=e.key;
+      if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||k===' '||k==='Spacebar'){e.preventDefault();go(idx+1);}
+      else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(idx-1);}
+      else if(k==='Home'){e.preventDefault();go(0);}
+      else if(k==='End'){e.preventDefault();go(slides.length-1);}
+    });
+
+    // fullscreen present
+    var pb=document.getElementById('presentBtn');
+    pb.addEventListener('click',function(){
+      if(document.fullscreenElement){ if(document.exitFullscreen){ document.exitFullscreen().catch(function(){}); } }
+      else { var el=document.documentElement; if(el.requestFullscreen){ el.requestFullscreen().catch(function(){}); } }
+    });
+    if(!document.documentElement.requestFullscreen){ pb.style.display='none'; }
+
+    // chart tooltip + accessible names
+    var chart=document.querySelector('.chart'), tip=document.getElementById('tip');
+    if(chart&&tip){
+      [].slice.call(chart.querySelectorAll('.bar')).forEach(function(b){
+        b.setAttribute('role','img');
+        b.setAttribute('aria-label', b.dataset.y+': '+b.dataset.r+' per year, '+b.dataset.f);
+        function show(){
+          tip.innerHTML='<span class="ty">'+b.dataset.y+'</span><br><span class="tf">'+b.dataset.f+'</span><br>'+b.dataset.r+' / yr';
+          var cr=chart.getBoundingClientRect(), br=b.getBoundingClientRect();
+          tip.style.left=(br.left-cr.left+br.width/2)+'px';
+          tip.style.top=(br.top-cr.top)+'px';
+          tip.style.opacity='1';
+        }
+        function hide(){tip.style.opacity='0'}
+        b.addEventListener('mouseenter',show); b.addEventListener('mousemove',show);
+        b.addEventListener('mouseleave',hide);
+        b.setAttribute('tabindex','0'); b.addEventListener('focus',show); b.addEventListener('blur',hide);
+      });
+    }
+  })();
+</script>
+</body>
+</html>

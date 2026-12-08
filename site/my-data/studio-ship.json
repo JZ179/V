@@ -1,0 +1,11 @@
+{
+ "queue": [
+  {
+   "build": "zero-sixty",
+   "name": "0–60 Calculator",
+   "at": "2026-10-03T05:59:17.509Z",
+   "python": "car('2018 Lamborghini Aventador SVJ')\nshow('lb per hp', (3362 / 759))\ncar('2019 McLaren Senna GTR')\nshow('lb per hp', (2619 / 814))\ncar('1999 Nissan Skyline GT-R R34')\nshow('lb per hp', (3395 / 315))\ncar('2005 Subaru Impreza WRX STI')\nshow('lb per hp', (3300 / 300))\ncar('2005 Subaru Impreza WRX STI')\nshow('lb per hp', (3415 / 320))\ncar('1985 Lamborghini Countach LP5000 QV')\nshow('lb per hp', (3285 / 450))\ncar('2021 Lamborghini Huracán STO')\nshow('lb per hp', (3000 / 631))\ncar('2014 Porsche 918 Spyder')\nshow('lb per hp', (3691 / 887))\ncar('2009 Pagani Zonda R')\nshow('lb per hp', (2359 / 750))\ncar('2015 Ferrari LaFerrari')\nshow('lb per hp', (2976 / 963))\n"
+  }
+ ],
+ "_saved_at": 1791007157575
+}

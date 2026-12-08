@@ -1,0 +1,16 @@
+{
+ "name": "Velocity.X",
+ "short_name": "Velocity.X",
+ "start_url": "/velocity-x/",
+ "display": "standalone",
+ "background_color": "#07080b",
+ "theme_color": "#FF6A00",
+ "icons": [
+  {
+   "src": "/investor-pack/brand/velocity-mark-icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
