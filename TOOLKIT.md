@@ -122,6 +122,11 @@ tell Mr. Sharp; deleting the file afterwards doesn't remove it from history.
   even he never sees the value. A key that was pasted somewhere gets deleted and remade.
 - **Keys for GitHub Actions** (like the nightly price check) go in the repo's Settings → Secrets and variables →
   Actions, never in a file.
+- **Keys in Codespaces** go in Codespaces secrets, not a `.env`. Create the codespace with Code → Codespaces → "…"
+  → **New with options**, and GitHub asks for each key in a secure box (the names come from
+  `.devcontainer/devcontainer.json`). To change one later: github.com → Settings → Codespaces → Secrets.
+- **`.env.example` is a label, `.env` is the drawer.** If a real value ever lands in `.env.example`, delete that key
+  where it was made and make a new one; taking it out of the file doesn't take it out of history.
 
 ## Learning, when you want it
 
