@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en"><head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090e">
+<title>The Market · Velocity</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--bg:#07090e;--panel:#0d111b;--panel-2:#121828;--ink:#f3f5f9;--mist:#aeb8cc;--faint:#6b7796;--line:#20263a;
+  --acc:#f2760c;--up:#34d399;--down:#f87171;
+  --ferrari:#e0322b;--porsche:#c9a54b;--bugatti:#3f7fe6;--lamborghini:#e8b923;--koenigsegg:#9fb4c8;--pagani:#b07cff;--mclaren:#ff8a1f;--nissan:#e0506a;--subaru:#4c8df0;--toyota:#d9d4c8;
+  --sans:"Inter",system-ui,sans-serif;--disp:"Syne",sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.num,.tk{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mist)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:18px;align-items:center;padding:14px 20px;background:rgba(7,9,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:13px}
+.bar a{text-decoration:none;color:var(--mist)}.bar a:hover{color:var(--ink)}.bar .nm{color:var(--ink);font-weight:600}
+.bar .sp{flex:1}
+/* hero */
+.hero{position:relative;min-height:300px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .img{position:absolute;inset:0;background:#07090e center/cover no-repeat;opacity:.9}
+.hero .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,14,.15) 0%,rgba(7,9,14,.55) 55%,#07090e 100%)}
+.hero .in{position:relative;padding:48px 20px 28px;max-width:1120px;width:100%;margin:0 auto}
+.k{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h1{font:800 clamp(38px,7vw,72px)/1 var(--disp);margin:10px 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mist);max-width:560px;margin:0;font-size:16px}
+main{max-width:1120px;margin:0 auto;padding:22px 20px 60px}
+/* board */
+.boardhead,.row{display:grid;grid-template-columns:76px minmax(0,1.6fr) 120px minmax(0,1fr) 110px 96px;gap:14px;align-items:center}
+.boardhead{padding:0 16px 10px;color:var(--faint);font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.boardhead .r,.row .r{text-align:right}
+.row{padding:14px 16px;border-top:1px solid var(--line);text-decoration:none;transition:background .15s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover,.row:focus-visible{background:var(--panel);outline:none}
+.row .tk{color:var(--acc);font-weight:500;font-size:15px}
+.row .car b{display:block;font-weight:600}
+.row .car span{display:block;color:var(--faint);font-size:12.5px}
+.row .px{font-size:16px;font-weight:500}
+.row .chg{font-size:14px}
+.row .chg small,.row .vsn small{display:block;color:var(--faint);font:400 11px/1.3 var(--sans)}
+.spark{width:100%;height:34px;display:block}
+.note{color:var(--faint);font-size:12.5px;margin:18px 2px 0;max-width:760px}
+/* car page */
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--mist);text-decoration:none;font-size:14px;margin-bottom:18px}
+.back:hover{color:var(--ink)}
+.ch{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between}
+.ch .tkchip{display:inline-block;font:500 13px/1 var(--mono);color:var(--acc);border:1px solid rgba(242,118,12,.45);border-radius:6px;padding:5px 8px;margin-bottom:10px}
+.ch h2{font:800 clamp(28px,5vw,46px)/1.05 var(--disp);margin:0}
+.ch .mk{color:var(--mist);font-size:14px;margin-top:4px}
+.big{text-align:right}
+.big .px{font:500 clamp(30px,5vw,44px)/1 var(--mono)}
+.big .chg{font:500 15px/1.4 var(--mono);margin-top:6px}
+.big .chg small{font:400 12px var(--sans);color:var(--faint)}
+.last{margin:14px 0 18px;color:var(--mist);font-size:14px}
+.last b{color:var(--ink);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ranges{display:flex;gap:6px;margin-bottom:10px}
+.ranges button{font:500 13px var(--mono);color:var(--mist);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;min-width:52px}
+.ranges button:hover{color:var(--ink);border-color:#2e3650}
+.ranges button[aria-pressed=true]{color:#07090e;background:var(--ink);border-color:var(--ink)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{fill:var(--faint);font:11px var(--mono)}
+.msrp{stroke:var(--mist);stroke-width:1.25;stroke-dasharray:4 5;opacity:.85}
+.msrpl{fill:var(--mist);font:500 11px var(--mono)}
+.pline{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.dot{stroke:var(--bg);stroke-width:2.5;cursor:pointer}
+.dot.new{fill:var(--bg);stroke:var(--mist);stroke-width:2}
+.hit{fill:transparent;cursor:pointer}
+.ath{fill:none;stroke:var(--acc);stroke-width:2}
+.athl{fill:var(--acc);font:600 11.5px var(--mono)}
+.tip{position:absolute;pointer-events:none;background:var(--panel-2);border:1px solid #2e3650;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45;min-width:180px;max-width:250px;box-shadow:0 8px 30px rgba(0,0,0,.45);opacity:0;transition:opacity .12s;z-index:3}
+.tip.on{opacity:1}
+.tip b{font:500 15px var(--mono);display:block}
+.tip span{color:var(--mist);display:block}
+.empty{color:var(--mist);font-size:14px;margin:10px 2px 0}
+.explain{color:var(--faint);font-size:12.5px;margin:10px 2px 0}
+.explain b{color:var(--mist);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;color:var(--faint);font-size:12px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+h3{font:700 18px var(--disp);margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--faint);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{white-space:nowrap}
+td .w{color:var(--faint);font-size:12px;display:block}
+td a{overflow-wrap:anywhere}
+.garage{display:inline-flex;gap:8px;align-items:center;margin-top:22px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.garage:hover{border-color:var(--acc)}
+[hidden]{display:none!important}
+/* ---------- the front page: gauges, the index, bars, lanes, a card per car ---------- */
+.tape{overflow:hidden;border-bottom:1px solid var(--line);background:#05070b;white-space:nowrap;position:relative}
+.tape::before,.tape::after{content:"";position:absolute;top:0;bottom:0;width:40px;z-index:1}
+.tape::before{left:0;background:linear-gradient(90deg,#05070b,transparent)}.tape::after{right:0;background:linear-gradient(-90deg,#05070b,transparent)}
+.tape .run{display:inline-flex;gap:34px;padding:10px 0;animation:tape 46s linear infinite}
+.tape:hover .run{animation-play-state:paused}
+.tape a{text-decoration:none;font:500 13px var(--mono);display:inline-flex;gap:8px;align-items:baseline}
+.tape a b{color:var(--acc);font-weight:500}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec{font:800 22px/1.1 var(--disp);margin:34px 0 4px}
+.secsub{color:var(--faint);font-size:13px;margin:0 0 14px}
+.dash{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.15fr;gap:12px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.card .lab{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.card .val{font:500 30px/1.1 var(--mono);margin-top:8px}
+.card .cap{color:var(--mist);font-size:12.5px;margin-top:6px}
+.gauge svg{width:100%;height:auto;display:block;margin-top:4px}
+.gauge .needle{transform-origin:100px 100px;transition:transform 1.4s cubic-bezier(.2,.9,.25,1.1)}
+.ring svg{width:112px;height:112px;display:block;margin:6px auto 0}
+.ring .arc{transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)}
+.mover{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);text-decoration:none}
+.mover:first-of-type{border-top:0;margin-top:6px}
+.mover .tk{color:var(--acc);font-size:14px}
+.mover small{display:block;color:var(--faint);font-size:11.5px;font-family:var(--sans)}
+.mover .num{font-size:17px}
+.idx{margin-bottom:12px}
+.idx .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.idx .now{font:500 34px/1 var(--mono)}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.8s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fade .9s .9s ease forwards}@keyframes fade{to{opacity:1}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar-row{display:grid;grid-template-columns:58px 1fr 64px;gap:10px;align-items:center;padding:5px 0;text-decoration:none}
+.bar-row .tk{color:var(--acc);font-size:13px}
+.bar-track{position:relative;height:16px}
+.bar-track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--mist);opacity:.5}
+.bar-fill{position:absolute;top:0;height:16px;border-radius:4px;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar-row .num{text-align:right;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{display:block;text-decoration:none;padding:14px 14px 10px;transition:border-color .15s,transform .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.tile .tt{display:flex;justify-content:space-between;align-items:baseline}
+.tile .tt .tk{color:var(--acc);font-size:14px}
+.tile .nm{font-weight:600;font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .px{font:500 19px var(--mono);margin-top:8px}
+.tile svg{display:block;width:100%;height:64px;margin-top:6px}
+.htip{position:absolute;pointer-events:none;background:var(--panel-2);border:1px solid #2e3650;border-radius:10px;padding:8px 10px;font-size:12.5px;opacity:0;transition:opacity .12s;z-index:3;white-space:nowrap}
+.htip.on{opacity:1}.htip b{font:500 14px var(--mono)}
+@media (max-width:1060px){.dash{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.two{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.dash{grid-template-columns:1fr}.card .val{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.tape .run,.draw,.fade{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}.gauge .needle,.ring .arc,.bar-fill{transition:none!important}}
+
+@media (max-width:860px){
+  .boardhead{display:none}
+  .row{grid-template-columns:62px minmax(0,1fr) auto;gap:4px 12px;padding:14px 12px}
+  .row .tk{grid-row:1/3;align-self:start;padding-top:2px}
+  .row .car{grid-column:2}.row .px{grid-column:3;text-align:right}
+  .row .sparkc{display:none}
+  .row .chg{grid-column:2;text-align:left!important;font-size:13px}
+  .row .vsn{grid-column:3;text-align:right;font-size:13px}
+  .big{text-align:left}
+  .ranges button{min-height:44px;flex:1}
+  .hero{min-height:240px}
+  table .hide-s{display:none}
+}
+@media (max-width:420px){
+  /* three columns in 320px: let the date and price wrap rather than push the page sideways */
+  table{font-size:12.5px} td,th{padding:8px 6px} td.num{white-space:normal}
+}
+/* ---------- the fleet: every car below the board ---------- */
+.bar .bl,.bar .nm{white-space:nowrap}
+.sbox{position:relative;flex:0 1 300px;min-width:0;display:flex}
+.search{flex:1;min-width:0;font:15px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.search:focus{outline:none;border-color:var(--acc)}
+.sugg{position:absolute;top:calc(100% + 6px);right:0;width:min(420px,calc(100vw - 24px));background:#0e1320;border:1px solid #2a3550;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6);padding:6px;z-index:20;max-height:min(70vh,560px);overflow:auto}
+.sugg a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:7px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.sugg a[aria-selected=true],.sugg a:hover{background:rgba(242,118,12,.14);color:var(--ink)}
+.sugg .t{width:72px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--mk) 30%,#0b0f18),#0b0f18)}
+.sugg .t img{width:100%;height:100%;object-fit:cover;display:block}
+.sugg b{display:block;font:650 14.5px/1.25 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg small{display:block;color:var(--faint);font:500 12px var(--mono);margin-top:2px}
+.sugg small .num{color:var(--ink)}
+.sugg .hd{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:6px 8px 4px}
+.sugg .no{padding:12px;color:var(--mist);font-size:14px}
+.sugg a.allm{display:block;text-align:center;font:600 13px var(--sans);color:var(--acc);padding:10px}
+.hcounts,.counts{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font:500 13px var(--mono);color:var(--mist)}
+.hcounts b,.counts b{color:var(--ink);font-size:20px;display:block;font-weight:500}
+.jump{display:inline-block;margin-top:16px;font:700 14px var(--sans);color:#07090e;background:var(--acc);border-radius:10px;padding:11px 16px;text-decoration:none}
+.jump:hover{background:#ff8a24}
+.fleet{scroll-margin-top:50px;margin-top:10px}
+.fleet .hero{border-top:1px solid var(--line);min-height:300px}
+.fleet .hero .img{opacity:1}
+.fleet .hero .img::after{background:linear-gradient(90deg,rgba(7,9,14,.9) 0%,rgba(7,9,14,.62) 45%,rgba(7,9,14,.08) 78%),linear-gradient(180deg,rgba(7,9,14,0) 55%,#07090e 100%)}
+.fh{font:800 clamp(32px,6vw,60px)/1.02 var(--disp);margin:10px 0 12px;letter-spacing:-.01em}
+.fbody{max-width:1120px;margin:0 auto;padding:18px 20px 70px}
+.controls{background:linear-gradient(180deg,var(--bg) 88%,rgba(7,9,14,0));padding:12px 0 14px}
+@media (min-width:900px) and (min-height:800px){.controls{position:sticky;top:49px;z-index:4}}
+.makes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.makes button{font:600 13.5px var(--sans);color:var(--mist);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap;flex:none}
+.makes button i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.makes button span{opacity:.6;font-weight:400}
+.makes button[aria-pressed=true]{color:#07090e;background:var(--ink);border-color:var(--ink)}
+.row2{display:flex;gap:10px;align-items:center;margin-top:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar,.makes::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:500 13px var(--sans);color:var(--mist);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.chips button span{color:var(--faint);font:400 11.5px var(--mono);margin-left:4px}
+.chips button[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:rgba(242,118,12,.12)}
+.chips button.sold{border-color:rgba(52,211,153,.45);color:var(--ink)}
+.chips button.sold[aria-pressed=true]{background:rgba(52,211,153,.14);border-color:var(--up)}
+.dec{font:800 26px var(--disp);margin:26px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dec span{font:500 12px var(--mono);color:var(--faint)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fc{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s,transform .15s}
+.fc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mk,var(--faint));z-index:1}
+.fc:hover,.fc:focus-visible{border-color:#33405f;transform:translateY(-2px);outline:none}
+.fc .ph{aspect-ratio:16/10;background:linear-gradient(135deg,color-mix(in srgb,var(--mk) 26%,#0b0f18),#0b0f18 70%);position:relative;overflow:hidden}
+.fc .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.fc:hover .ph img{transform:scale(1.04)}
+.fc .fm{position:absolute;left:10px;bottom:8px;font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e8ecf3;background:rgba(7,9,14,.72);padding:3px 6px;border-radius:5px}
+.fc .noph{position:absolute;inset:0;display:grid;place-items:center;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.fc .tkc{position:absolute;right:8px;top:8px;font:500 12px/1 var(--mono);color:var(--acc);background:rgba(7,9,14,.82);border:1px solid rgba(242,118,12,.55);border-radius:6px;padding:5px 7px;z-index:1}
+.fc .unc{position:absolute;right:8px;top:8px;font:600 10px var(--mono);color:var(--mist);background:rgba(7,9,14,.72);border:1px dashed var(--faint);border-radius:5px;padding:2px 5px;z-index:1}
+.fc .tx{padding:12px 14px 12px 16px;display:flex;flex-direction:column;flex:1}
+.fc .mk{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mk)}
+.fc b.nm{font:700 16.5px/1.22 var(--sans);margin:4px 0 2px}
+.fc .yr{color:var(--faint);font:500 12px var(--mono)}
+.fc .st{display:flex;gap:12px;margin-top:9px;font:500 12px var(--mono);color:var(--mist)}
+.fc .st em{font-style:normal;color:var(--faint);display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.rail{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;border-top:1px solid var(--line);padding:9px 14px 10px 16px;background:var(--panel-2)}
+.rail b{font:500 17px var(--mono)}
+.rail span{font:500 12px var(--mono)}
+.rail small{color:var(--faint);font:400 11px var(--sans);margin-left:3px}
+.rail.none{background:transparent;color:var(--faint);font:500 12px var(--sans)}
+.fempty{color:var(--mist);padding:40px 0;text-align:center}
+.more{display:block;margin:18px auto 0;font:600 14px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 20px;cursor:pointer}
+.walks{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px;scrollbar-width:thin}
+.walks a{position:relative;flex:none;width:236px;aspect-ratio:3/2;border-radius:14px;overflow:hidden;text-decoration:none;background:var(--panel);border:1px solid var(--line)}
+.walks a:hover{border-color:var(--acc)}
+.walks img{width:100%;height:100%;object-fit:cover;display:block}
+.walks span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(180deg,transparent,rgba(7,9,14,.92));display:flex;flex-direction:column}
+.walks em{font:500 11px/1.2 var(--mono);font-style:normal;color:#dfe4ee}.walks b{font-size:14px;line-height:1.25}
+/* ---------- one car: the chart, the facts, the photos, the case ---------- */
+.ch{flex-wrap:nowrap}.ch>div:first-child{flex:1 1 auto;min-width:0}.ch .big{flex:none}
+.ch .mk{margin:0 0 4px}
+.ch .sub{color:var(--mist);font-size:14px;margin-top:6px}
+.tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--panel-2);color:var(--mist);vertical-align:2px}
+.tag.f1{color:#ff8f8f}.tag.endurance{color:#8fd3ff}.tag.gt-racing{color:#ffc87a}.tag.rally{color:#c7a27a}.tag.limited{color:#e1b8ff}.tag.one-off{color:#9ff0c9}
+.carhero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;margin:18px 0 6px;align-items:start}
+.shot{margin:0;border-radius:14px;overflow:hidden;background:#0b0f18;border:1px solid var(--line)}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;padding:9px 12px;font:500 12px var(--sans);color:var(--faint)}
+.shot figcaption a{color:var(--mist)}
+.thumbs{display:flex;gap:8px;margin:8px 0 0;overflow-x:auto;scrollbar-width:none}
+.thumbs button{flex:none;width:96px;aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer;background:#0b0f18}
+.thumbs button[aria-pressed=true]{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pnote{margin:8px 0 0;padding:10px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--mist);font-size:13.5px}
+.why{font-size:17px;line-height:1.5;margin:0 0 14px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.stat:first-child{grid-column:1/-1}
+.stat em{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-style:normal;display:block}
+.stat b{font:500 14.5px/1.3 var(--mono);display:block;margin-top:4px;overflow-wrap:anywhere}
+.stat b.no{color:var(--faint)}
+.walkgo{display:block;margin:12px 0 0;padding:12px 14px;border:1px solid var(--acc);border-radius:12px;text-decoration:none}
+.walkgo b{display:block;color:var(--acc);font-size:15px}.walkgo span{color:var(--mist);font-size:14px}
+.nosale{margin-top:22px;background:var(--panel);border:1px dashed #33405f;border-radius:14px;padding:16px 18px}
+.nosale h3{margin:0 0 4px}.nosale p{margin:0 0 12px;color:var(--mist);font-size:14px;max-width:640px}
+.orig{display:block;color:var(--faint);font-size:12px}
+.more{margin-top:22px}.more h3{margin:0 0 4px}.more p{margin:0 0 10px;color:var(--mist);font-size:14px;max-width:640px}
+.more .parentgo{margin:0 8px 8px 0}
+.nosale button,.parentgo{display:inline-block;font:600 14px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--acc);border-radius:10px;padding:10px 14px;cursor:pointer;text-decoration:none}
+.parentgo{margin:12px 0 0}
+ul.l{margin:0;padding-left:20px}ul.l li{margin:0 0 6px}
+.gaps{background:rgba(242,118,12,.07);border:1px dashed rgba(242,118,12,.45);border-radius:12px;padding:12px 16px;margin-top:10px}
+.gaps p{margin:0 0 6px;color:var(--mist);font-size:13.5px}
+.src a{color:var(--mist);overflow-wrap:anywhere;font-size:13px}
+.fam{margin-top:28px}
+.fam .fgrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.case{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;scroll-margin-top:70px}
+.case h3{margin:0 0 4px}.case p{margin:0 0 12px;color:var(--mist);font-size:13.5px}
+.case .opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.case .opts button{font:600 13px var(--sans);color:var(--mist);background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.case .opts button[aria-pressed=true]{color:var(--ink);border-color:var(--acc);background:rgba(242,118,12,.12)}
+.case textarea{width:100%;min-height:96px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.case textarea:focus{outline:none;border-color:var(--acc)}
+.case .send{margin-top:10px;font:700 14px var(--sans);color:#07090e;background:var(--acc);border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.case .send:disabled{opacity:.5;cursor:default}
+.case .msg{display:block;margin-top:10px;font-size:13.5px;color:var(--mist)}
+@media (max-width:860px){.carhero{grid-template-columns:minmax(0,1fr)}.ch{flex-wrap:wrap}.ch .big{flex:1 1 100%}}
+@media (max-width:640px){
+  .fleet .hero .img::after{background:linear-gradient(180deg,rgba(7,9,14,.6) 0%,rgba(7,9,14,.72) 55%,#07090e 100%)}
+  .bar{gap:10px;padding:10px 12px}.bar .bl{display:none}.sbox{flex:1 1 auto}
+  .fbody{padding:10px 14px 60px}
+  .makes{margin:0 -14px;padding:0 14px}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fam .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fc .st{display:none}.fc .tx{padding:9px 10px 10px 12px}.fc b.nm{font-size:14.5px}
+  .rail{padding:7px 10px 8px 12px}.rail b{font-size:15px}.rail span{font-size:11px}
+  .walks a{width:190px}
+  .thumbs button{width:84px}
+}
+@media (prefers-reduced-motion:reduce){.fc,.fc .ph img{transition:none}}
+</style></head>
+<body>
+<div class="bar"><a class="nm" href="/">◂ Velocity</a><a class="bl" href="#">The Market</a><a class="bl" href="#fleet">Every car</a><span class="sp"></span>
+  <div class="sbox"><input class="search" id="q" type="search" placeholder="Search any car…" aria-label="Search every car" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div class="sugg" id="sugg" role="listbox" hidden></div></div></div>
+
+<section id="boardview">
+  <header class="hero"><div class="img" style="background-image:url(hero.jpg)"></div><div class="in">
+    <div class="k">Velocity · the market</div>
+    <h1>The Market</h1>
+    <p class="lede">Every car they ever built, and what the ones that trade really sell for. Every price is a real sale: what someone actually paid at auction.</p>
+    <div class="hcounts" id="hcounts"></div>
+    <a class="jump" href="#fleet">See every car ↓</a>
+  </div></header>
+  <div class="tape" aria-label="Ticker"><div class="run" id="tape"></div></div>
+  <main>
+    <div class="dash">
+      <div class="card gauge"><div class="lab">Market speed</div><svg viewBox="-30 -12 260 140" id="g-speed" aria-hidden="true"></svg><div class="cap" id="g-speed-cap"></div></div>
+      <div class="card ring"><div class="lab">Worth more than new</div><svg viewBox="0 0 120 120" id="g-ring" aria-hidden="true"></svg><div class="cap" id="g-ring-cap" style="text-align:center"></div></div>
+      <div class="card"><div class="lab">Market value</div><div class="val" id="g-total"></div><div class="cap" id="g-total-cap"></div><div class="cap" style="color:var(--faint)">All ten at their last sale</div><svg viewBox="0 0 200 40" id="g-stack" style="width:100%;height:auto;margin-top:12px" aria-hidden="true"></svg></div>
+      <div class="card"><div class="lab">Hottest &amp; coldest</div><div id="g-movers"></div></div>
+    </div>
+    <div class="card idx">
+      <div class="head"><div><div class="lab">The Velocity 10</div><div class="cap">All ten cars as one number, like the S&amp;P 500 for supercars. It started at <b style="color:var(--mist)">100</b> in __START__, once all ten were on sale, and it only moves when one of them sells.</div></div><div class="now" id="i-now"></div></div>
+      <div class="chartbox" id="idx"><div class="htip" id="idx-tip"></div></div>
+    </div>
+    <div class="two">
+      <div class="card"><div class="lab">Worth more than new?</div><div class="cap" style="margin-bottom:10px">Last sale compared with the price new. Right of the line = worth more.</div><div id="bars"></div></div>
+      <div class="card"><div class="lab">When they sold</div><div class="cap" style="margin-bottom:6px">Every dot is one real sale. Cars trade a few times a year, which is why the chart only moves when a dot appears.</div><div class="chartbox" id="lanes"><div class="htip" id="lane-tip"></div></div></div>
+    </div>
+    <h2 class="sec">The ten</h2><p class="secsub">The cars behind the Velocity 10. Tap one for its full chart and every sale.</p>
+    <div class="tiles" id="tiles"></div>
+    <h2 class="sec">The board</h2><p class="secsub">The same ten, the way a stock screen lists them.</p>
+    <div class="boardhead"><span>Ticker</span><span>Car</span><span>Trend</span><span class="r">Last sale</span><span class="r">Since last</span><span class="r">Vs new</span></div>
+    <div id="board"></div>
+    <p class="note"><b style="color:var(--mist)">How to read it.</b> <b style="color:var(--mist)">Since last</b> compares the most recent sale with the one before it. <b style="color:var(--mist)">Vs new</b> compares it with the car's original price (MSRP). Cars don't trade every second like stocks. They sell a few times a year, so the chart moves when one sells. Updated Oct 18, 2026.</p>
+  </main>
+  <section class="fleet" id="fleet" aria-label="Every car">
+    <header class="hero"><div class="img" style="background-image:url(fleet-hero.jpg)"></div><div class="in">
+      <div class="k">Velocity · every car</div>
+      <h2 class="fh">Every car they ever built.</h2>
+      <p class="lede">Ferrari, Porsche, Lamborghini, Bugatti, Pagani and Koenigsegg, from the first car to the newest, plus the cars we shot and the ten on the board. A price shows only when there is a real sale behind it. Every other car says so.</p>
+      <div class="counts" id="counts"></div>
+    </div></header>
+    <div class="fbody">
+      <div id="walks"></div>
+      <div class="controls">
+        <div class="makes" id="makes"></div>
+        <div class="row2"><div class="chips" id="cats"></div></div>
+        <div class="row2 decades"><div class="chips" id="decs"></div></div>
+      </div>
+      <div id="list"><div class="fempty">Loading every car…</div></div>
+    </div>
+  </section>
+</section>
+
+<section id="carview" hidden>
+  <main>
+    <a class="back" href="#" id="back">← The Market</a>
+    <div class="ch" id="c-head">
+      <div><span class="tkchip" id="c-tk"></span><div class="mk" id="c-mk"></div><h2 id="c-name"></h2><div class="sub" id="c-sub"></div></div>
+      <div class="big" id="c-big"><div class="px" id="c-px"></div><div class="chg" id="c-chg"></div></div>
+    </div>
+    <div class="carhero">
+      <div id="c-photo"></div>
+      <div id="c-about"></div>
+    </div>
+    <div id="c-nosale" hidden></div>
+    <div id="c-priced" hidden>
+      <h3>The price</h3>
+      <p class="last" id="c-last"></p>
+      <div class="panel" id="c-chartbox">
+        <div class="ranges" role="group" aria-label="Time range">
+          <button data-r="6M" aria-pressed="false">6M</button><button data-r="1Y" aria-pressed="false">1Y</button>
+          <button data-r="5Y" aria-pressed="false">5Y</button><button data-r="ALL" aria-pressed="true">ALL</button>
+        </div>
+        <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+        <p class="empty" id="c-empty" hidden></p>
+        <div class="legend">
+          <span><i style="width:18px;height:0;border-top:2px solid var(--up)"></i>Price line</span>
+          <span id="c-leg-new"><i style="width:18px;height:0;border-top:1.5px dashed var(--mist)"></i>Price when new (MSRP)</span>
+          <span><i style="width:9px;height:9px;border-radius:50%;background:var(--ink)"></i>A real sale</span>
+          <span><i style="width:11px;height:11px;border-radius:50%;border:2px solid var(--acc)"></i>All-time high</span>
+        </div>
+      </div>
+      <p class="explain" id="c-explain"><b>All-time high</b> = the most anyone has ever paid for one. The line is <span class="up">green</span> when the car is worth more than at the start of the range you picked, <span class="down">red</span> when it's worth less.</p>
+      <h3>Every sale</h3>
+      <table><thead><tr><th>Date</th><th>Price</th><th>Where</th><th class="hide-s">Which car</th></tr></thead><tbody id="c-sales"></tbody></table>
+      <p class="note" id="c-note"></p>
+    </div>
+    <div id="c-more"></div>
+    <div id="c-story"></div>
+    <div id="c-fam"></div>
+    <div class="case" id="case"></div>
+  </main>
+</section>
+
+<script>
+const DATA = {"cars": [{"ticker": "SVJ", "maker": "Lamborghini", "model": "Aventador SVJ", "msrp": {"usd": 517770, "date": "2018-08", "source": "https://news.dupontregistry.com/blogs/lamborghini-news/lamborghini-aventador-svj-specs-price-photos-review", "converted": false}, "sales": [{"date": "2020-05-29", "usd": 467500, "venue": "RM Sotheby's", "what": "2020 Aventador SVJ coupe, Blu Nereid over Nero Cosmus, 250 miles, chassis ZHWUM6ZD7LLA09029", "source": "https://rmsothebys.com/auctions/0120/lots/r0020-2020-lamborghini-aventador-svj/", "fee_included": true}, {"date": "2021-09", "usd": 660000, "venue": "Mecum Dallas", "what": "2019 Aventador SVJ coupe, 3,150 miles. Top sale of the auction. Price comes from news reports of the result (ClassicCars.com Journal and duPont Registry), not Mecum's own page", "source": "https://journal.classiccars.com/?p=247231", "fee_included": true}, {"date": "2022-10-21", "usd": 666666, "venue": "Bring a Trailer", "what": "2019 Aventador SVJ coupe, Blu Glauco over black, Canadian-market car (chassis ZHWCM6ZD0KLA08850), BaT Lot #88,175", "source": "https://bringatrailer.com/listing/2019-lamborghini-aventador-svj/", "fee_included": false}, {"date": "2025-09-19", "usd": 660000, "venue": "Saratoga Motorcar Auction", "what": "2020 Aventador SVJ coupe, Nero Aldebaran over Nero Cosmus, 14,542 miles, VIN ZHWUM6ZD9LLA09436. The page says 'TITLE IN TRANSIT', meaning the title paperwork was still in the mail; it does not say salvage", "source": "https://www.saratogaautoauction.org/inventory-item/3684/2020-lamborghini-aventador-svj-coupe", "fee_included": false}, {"date": "2026-04-24", "usd": 659971, "venue": "Bonhams", "what": "2019 Aventador SVJ LP 770-4 coupe, Giallo Orion, one owner, about 7,824 km, chassis ZHWEM6ZD3KLA08477", "source": "https://cars.bonhams.com/auction/31711/?category=results", "fee_included": true}, {"date": "2026-05-28", "usd": 1050000, "venue": "Bring a Trailer", "what": "2021 Aventador SVJ coupe, Bianco Isi with yellow accents, chassis ZHWUM6ZD1MLA10369, BaT Lot #244,402. Far above every other coupe sale here; treat as an outlier", "source": "https://bringatrailer.com/listing/2021-lamborghini-svj/", "fee_included": false}], "garage": "/garage/aventador/", "id": "lamborghini-aventador-svj-lp-770-4", "rec": {"id": "lamborghini-aventador-svj-lp-770-4", "make": "Lamborghini", "name": "Aventador SVJ LP 770-4", "family": "Aventador", "years": "2018–2021", "start": 2018, "category": "limited", "engine": "6.5 L (6,498 cc) L539 V12, mid-engine, four-wheel drive", "power": "770 CV (759 hp)", "top_speed": "350 km/h (217 mph)+", "accel": "0–100 km/h 2.8 s", "built": "900", "why": "The Nürburgring record-breaker: the most extreme regular Aventador.", "facts": ["SVJ means SuperVeloce Jota.", "In July 2018 it lapped the Nürburgring Nordschleife in 6:44.97, a production-car record at the time.", "Its ALA active aerodynamics shift air through the wing to help it turn and go faster."], "achievements": [], "drivers": [], "sources": ["https://www.lamborghini.com/en-en/history/aventador-svj", "https://en.wikipedia.org/wiki/Lamborghini_Aventador", "https://www.autocarindia.com/car-news-amp/lamborghini-aventador-svj-63-headed-to-india-in-2019-410951"], "gaps": ["900 is the announced production limit for all SVJ coupés, and it includes the 63 SVJ 63 cars (Autocar India)."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/72c122acc5511f-480.jpg", "large": "../registry/img/72c122acc5511f-1280.jpg", "author": "OWS Photography", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_SVJ_(LP_770-4)_Washington_DC_Metro_Area,_USA_(1).jpg"}, {"thumb": "../registry/img/55f0755d3ade40-480.jpg", "large": "../registry/img/55f0755d3ade40-1280.jpg", "author": "OWS Photography", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_SVJ_(LP_770-4)_Washington_DC_Metro_Area,_USA_(1.1).jpg"}, {"thumb": "../garage/cars/aventador/front.jpg", "large": "../garage/cars/aventador/front.jpg", "render": true}, {"thumb": "../garage/cars/aventador/side.jpg", "large": "../garage/cars/aventador/side.jpg", "render": true}, {"thumb": "../garage/cars/aventador/rear.jpg", "large": "../garage/cars/aventador/rear.jpg", "render": true}, {"thumb": "../garage/cars/aventador/wheel.jpg", "large": "../garage/cars/aventador/wheel.jpg", "render": true}], "photo_match": "exact", "story": {"n": 5, "slug": "aventador", "page": "../garage/aventador/", "title": "Underground", "tagline": "A naturally-aspirated V12 in a world that gave up on them.", "quote": "", "cover": "../garage/cars/aventador/front.jpg", "beats": [{"kicker": "The face", "title": "Angry on purpose.", "body": "Every crease on the Aventador points forward. Shot head-on under a single garage light, the orange looks lit from within and the whole car looks like it is mid-launch.", "img": "../garage/cars/aventador/front.jpg"}, {"kicker": "The doors", "title": "Up. Always up.", "body": "Scissor doors are the party trick, but the side profile is the real story — the long dihedral line from that low nose back to the engine deck. We tracked alongside it down the concrete ramp.", "img": "../garage/cars/aventador/side.jpg"}, {"kicker": "The exit", "title": "Four pipes and a wall of sound.", "body": "The back of an SVJ is all business: massive diffuser, the wing, the exhausts stacked high. Tail lights lit in the dark garage — this is the frame that sounds loud even on mute.", "img": "../garage/cars/aventador/rear.jpg"}, {"kicker": "In the details", "title": "Carbon, orange, and a brake the size of a plate.", "body": "Forged wheel, carbon-ceramic brake, orange caliper. Get on the floor and let it tower. Supercars reward the camera that gets close.", "img": "../garage/cars/aventador/wheel.jpg"}]}}}, {"ticker": "SF90", "maker": "Ferrari", "model": "SF90 Stradale", "msrp": {"usd": 507300, "date": "2019-08", "source": "https://autos.yahoo.com/wed-spec-2020-ferrari-sf90-191000440.html", "converted": false}, "sales": [{"date": "2022-04-03", "usd": 772000, "venue": "Bring a Trailer", "what": "2021 SF90 Stradale, Rosso Corsa with Nero roof, 400 miles, chassis ZFF95NLA7M0263166, BaT Lot #69,596", "source": "https://bringatrailer.com/listing/2021-ferrari-sf90-stradale/", "fee_included": false}, {"date": "2022-10-29", "usd": 700000, "venue": "Bring a Trailer", "what": "2021 SF90 Stradale, Grigio Scuro with Nero roof, 958 miles, chassis ZFF95NLA8M0266299, BaT Lot #88,727, no reserve", "source": "https://bringatrailer.com/listing/2021-ferrari-sf90-stradale-11/", "fee_included": false}, {"date": "2023-11-25", "usd": 506000, "venue": "Bonhams", "what": "2021 SF90 Stradale coupe, under 100 km from new, chassis ZFF95NMB000272926", "source": "https://cars.bonhams.com/auction/28793/lot/11/2021-ferrari-sf90-stradale-chassis-no-zff95nmb000272926/", "fee_included": true}, {"date": "2023-12-27", "usd": 670000, "venue": "Bring a Trailer", "what": "2022 SF90 Stradale with the Assetto Fiorano package (a factory option pack, still the coupe), Grigio Scuro, chassis ZFF95NLA2N0273492, BaT Lot #131,983", "source": "https://bringatrailer.com/listing/2022-ferrari-sf90-stradale-13/", "fee_included": false}, {"date": "2024-06", "usd": 472500, "venue": "RM Sotheby's", "what": "2021 SF90 Stradale coupe, Rosso Corsa over Nero, 1,371 km, Canadian-market car, chassis ZFF95NLA1M0264314", "source": "https://rmsothebys.com/auctions/dd24/lots/r0046-2021-ferrari-sf90-stradale/", "fee_included": true}, {"date": "2025-02", "usd": 423000, "venue": "RM Sotheby's", "what": "2021 SF90 Stradale coupe, special-order Rosso Dino with black roof, 667 miles, chassis ZFF95NLA7M0267668", "source": "https://rmsothebys.com/auctions/mi25/lots/r0079-2021-ferrari-sf90-stradale/", "fee_included": true}, {"date": "2026-04-13", "usd": 363000, "venue": "Bring a Trailer", "what": "2022 SF90 Stradale, Grigio Titanio with Nero roof, 19k miles (high for this car), chassis ZFF95NLA9N0271576, BaT Lot #237,620", "source": "https://bringatrailer.com/listing/2022-ferrari-sf90-stradale-23/", "fee_included": false}, {"date": "2026-08-15", "usd": 440000, "venue": "Bring a Trailer", "what": "2023 SF90 Stradale, triple black, 2,700 miles, chassis ZFF95NLA0P0291119, BaT Lot #258,008", "source": "https://bringatrailer.com/listing/2023-ferrari-sf90-stradale-24/", "fee_included": false}], "garage": null, "id": "ferrari-sf90-stradale", "rec": {"id": "ferrari-sf90-stradale", "make": "Ferrari", "name": "SF90 Stradale", "family": "SF90", "years": "2019–2024", "start": 2019, "category": "road", "engine": "4.0 L twin-turbo V8 + three electric motors (plug-in hybrid, AWD)", "power": "1000 cv (986 hp) combined", "top_speed": "340 km/h (211 mph)", "accel": "0–100 km/h 2.5 s", "built": null, "why": "Ferrari's first series-production plug-in hybrid — and the first with 1,000 cv.", "facts": ["Two of its three electric motors drive the front wheels, so it has all-wheel drive.", "It can drive 25 km on electricity alone.", "'SF90' marks 90 years since Scuderia Ferrari was founded."], "achievements": [], "drivers": [], "sources": ["https://www.ferrari.com/en-EN/auto/sf90-stradale", "https://en.wikipedia.org/wiki/Ferrari_SF90_Stradale"], "gaps": ["Production total not confirmed (series model)."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/4c89ed4b149a48-480.jpg", "large": "../registry/img/4c89ed4b149a48-1280.jpg", "author": "Calreyn88", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ferrari_SF90_Stradale_Mayfair.jpg"}, {"thumb": "../registry/img/1985dcb9b580cd-480.jpg", "large": "../registry/img/1985dcb9b580cd-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2021_Ferrari_SF90_Stradale_3.jpg"}], "photo_match": "exact"}}, {"ticker": "STO", "maker": "Lamborghini", "model": "Huracán STO", "msrp": {"usd": 327838, "date": "2020-11", "source": "https://techcrunch.com/2021/09/23/lamborghini-huracan-sto-a-final-celebration-before-electrification/", "converted": false}, "sales": [{"date": "2022-07-18", "usd": 442233, "venue": "PCARMARKET", "what": "2021 Huracán STO, Nero Noctis, 250 mi, VIN ZHWUA6ZX1MLA17714, clean title", "source": "https://www.pcarmarket.com/auction/2021-lamborghini-huracan-sto", "fee_included": false}, {"date": "2022-12-26", "usd": 426000, "venue": "Bring a Trailer", "what": "2022 Huracán STO, matte Verde Gea, VIN ZHWUA6ZX3NLA19059", "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-2/", "fee_included": false}, {"date": "2023-08-06", "usd": 381000, "venue": "Bring a Trailer", "what": "2022 Huracán STO, Matte Bianco Canopus with blue graphics, no reserve", "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-6/", "fee_included": false}, {"date": "2024-02-07", "usd": 364000, "venue": "Cars & Bids", "what": "2023 Huracán STO, Blu Fontus, ~2,600 mi, VIN ZHWUA6ZX5PLA21401, clean title (CA), only modification is paint-protection film", "source": "https://carsandbids.com/auctions/350JyaWJ/2023-lamborghini-huracan-sto", "fee_included": false}, {"date": "2024-08-19", "usd": 397777, "venue": "Bring a Trailer", "what": "2024 Huracán STO, Nero Nesoi", "source": "https://bringatrailer.com/listing/2024-lamborghini-huracan-sto-3/", "fee_included": false}, {"date": "2025-05-30", "usd": 355000, "venue": "Bring a Trailer", "what": "2022 Huracán STO, Arancio Argos, 219 mi, no reserve", "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-18/", "fee_included": false}, {"date": "2025-10-21", "usd": 295000, "venue": "Bring a Trailer", "what": "2022 Huracán STO, white over black and red", "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-22/", "fee_included": false}, {"date": "2026-07-23", "usd": 485000, "venue": "Cars & Bids", "what": "2022 Huracán STO, Verde Selvans Metallic, 954 mi, VIN ZHWUA6ZX0NLA20265, clean title (AL)", "source": "https://carsandbids.com/auctions/9elZ5W56/2022-lamborghini-huracan-sto", "fee_included": false}], "garage": "/garage/huracan/", "id": "lamborghini-huracan-sto", "rec": {"id": "lamborghini-huracan-sto", "make": "Lamborghini", "name": "Huracán STO", "family": "Huracán", "years": "2021–2024", "start": 2021, "category": "road", "engine": "5.2 L (5,204 cc) naturally aspirated V10, mid-engine, rear-wheel drive", "power": "640 CV (631 hp)", "top_speed": "310 km/h (193 mph)", "accel": "0–100 km/h 3.0 s", "built": null, "why": "A road-legal Super Trofeo race car: STO means 'Super Trofeo Omologato'.", "facts": ["75% of its body panels are carbon fibre, and it is 43 kg lighter than the Performante.", "The whole front clamshell opens in one piece, like a race car.", "Drive modes are called STO, TROFEO and PIOGGIA (rain)."], "achievements": [], "drivers": [], "sources": ["https://www.lamborghini.com/en-en/history/huracan-sto", "https://en.wikipedia.org/wiki/Lamborghini_Huracán"], "gaps": ["Build count not published."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/9c7cce04d83959-480.jpg", "large": "../registry/img/9c7cce04d83959-1280.jpg", "author": "Alexander Migl", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Huracan_STO_Auto_Zuerich_2021_IMG_0266.jpg"}, {"thumb": "../registry/img/ed8b338dcffaee-480.jpg", "large": "../registry/img/ed8b338dcffaee-1280.jpg", "author": "MrWalkr", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2021_Lamborghini_Huracan_STO_Blue.jpg"}, {"thumb": "../registry/img/b1924fc493e1f8-480.jpg", "large": "../registry/img/b1924fc493e1f8-1280.jpg", "author": "MrWalkr", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2021_Lamborghini_Huracan_STO_FOS21.jpg"}, {"thumb": "../registry/img/5302a371434616-480.jpg", "large": "../registry/img/5302a371434616-1280.jpg", "author": "MrWalkr", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2021_Lamborghini_Huracan_STO_Launch_spec.jpg"}, {"thumb": "../garage/cars/huracan/front.jpg", "large": "../garage/cars/huracan/front.jpg", "render": true}, {"thumb": "../garage/cars/huracan/side.jpg", "large": "../garage/cars/huracan/side.jpg", "render": true}, {"thumb": "../garage/cars/huracan/rear.jpg", "large": "../garage/cars/huracan/rear.jpg", "render": true}, {"thumb": "../garage/cars/huracan/wheel.jpg", "large": "../garage/cars/huracan/wheel.jpg", "render": true}], "photo_match": "exact", "story": {"n": 6, "slug": "huracan", "page": "../garage/huracan/", "title": "Sea Level", "tagline": "A race car that Lamborghini let you register for the road.", "quote": "", "cover": "../garage/cars/huracan/front.jpg", "beats": [{"kicker": "The nose", "title": "A hood scooped like a race car.", "body": "The STO's front end is all downforce — the shark-nose hood, the splitter, the vents. In bright coastal daylight the green pops against the blue and the whole car reads intent.", "img": "../garage/cars/huracan/front.jpg"}, {"kicker": "The line", "title": "Low, tight, and leaning forward.", "body": "From the side the Huracán is compact and coiled, the sea flat and bright behind it. This is the shot where the green paint does all the talking.", "img": "../garage/cars/huracan/side.jpg"}, {"kicker": "The fin", "title": "That shark fin means business.", "body": "The roof-mounted fin and the huge fixed wing are straight off the track. Rear three-quarter with the ocean behind — the frame that says this is not just for show.", "img": "../garage/cars/huracan/rear.jpg"}, {"kicker": "In the details", "title": "Center-lock wheels, like a real racer.", "body": "Single center-lock nut, drilled disc, green accents. Close-up in hard daylight — the details are where a road-legal race car proves what it actually is.", "img": "../garage/cars/huracan/wheel.jpg"}]}}}, {"ticker": "765LT", "maker": "McLaren", "model": "765LT", "msrp": {"usd": 358000, "date": "2020-04", "source": "https://www.carscoops.com/2020/04/limited-run-2021-mclaren-765lt-coming-to-america-priced-from-358000/", "converted": false}, "sales": [{"date": "2022-09-18", "usd": 510000, "venue": "Bring a Trailer", "what": "2021 765LT coupe #117/765, Ludus Blue, bought new at McLaren Newport Beach", "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-3/", "fee_included": false}, {"date": "2022-10-03", "usd": 525000, "venue": "Bring a Trailer", "what": "2021 765LT coupe #689/765, Fistral Blue, no reserve", "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-2/", "fee_included": false}, {"date": "2022-10-27", "usd": 529000, "venue": "Bring a Trailer", "what": "2021 765LT coupe #509/765, MSO Ludus Blue", "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-4/", "fee_included": false}, {"date": "2023-02-07", "usd": 479400, "venue": "Bring a Trailer", "what": "2021 765LT coupe #516/765, Nardo Orange", "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-7/", "fee_included": false}, {"date": "2023-03-19", "usd": 451000, "venue": "Bring a Trailer", "what": "2021 765LT coupe #695/765, MSO Ceramic Grey", "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-8/", "fee_included": false}, {"date": "2024-02-22", "usd": 390500, "venue": "PCARMARKET", "what": "2021 765LT coupe, White, 2,250 mi, VIN SBM14RCA3MW765084, clean title, no reserve", "source": "https://www.pcarmarket.com/auction/2021-mclaren-765lt-1", "fee_included": false}, {"date": "2024-07-01", "usd": 399000, "venue": "Bring a Trailer", "what": "2021 765LT #406/765, Elite Chicane Effect, delivered new to McLaren Tampa Bay, chassis SBM14RCAXMW765406", "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-17/", "fee_included": false}, {"date": "2026-07-08", "usd": 547275, "venue": "RM Sotheby's", "what": "2021 765LT coupe #371/765, Supernova Silver, 663 mi, chassis SBM14RCC4MW765371, UK V5C. UK-market car, not a US car", "source": "https://rmsothebys.com/auctions/wp26/lots/r0036-2021-mclaren-765lt-coupe/", "fee_included": true}], "garage": null, "id": "mclaren-765lt", "rec": {"id": "mclaren-765lt", "make": "McLaren", "name": "765LT", "family": "720S", "years": "2020–2023", "start": 2020, "category": "limited", "engine": "M840T 4.0 L twin-turbo V8", "power": "755 hp (765 PS)", "top_speed": "330 km/h (205 mph)", "accel": "0–100 km/h 2.8 s", "built": "765", "why": "The 720S with the weight cut and the power turned up: McLaren's Longtail recipe, built for the track and still legal on the road.", "facts": ["80 kg lighter than the 720S, at 1,339 kg in its lightest form.", "25% more downforce than the 720S, which is why its top speed is lower: 205 mph against 212 mph.", "The successor to the 675LT; the name and the production count both come from its 765 PS."], "achievements": [], "drivers": [], "sources": ["https://en.wikipedia.org/wiki/McLaren_720S", "https://www.motorauthority.com/news/1124841_review-2021-mclaren-765lt-price-photos-specs-info"], "gaps": ["How many of the 765 were sold new in the US."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/84f01d3d50b73b-480.jpg", "large": "../registry/img/84f01d3d50b73b-1280.jpg", "author": "Liam Walker", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2020_McLaren_765LT_4.0.jpg"}, {"thumb": "../registry/img/d90015b19d4f98-480.jpg", "large": "../registry/img/d90015b19d4f98-1280.jpg", "author": "Calreyn88", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:2020_McLaren_765LT_1.jpg"}, {"thumb": "../registry/img/b0bb42779a05f3-480.jpg", "large": "../registry/img/b0bb42779a05f3-1280.jpg", "author": "Calreyn88", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:2020_McLaren_765LT.jpg"}, {"thumb": "../registry/img/78194d456d6376-480.jpg", "large": "../registry/img/78194d456d6376-1280.jpg", "author": "Alexander Migl", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:McLaren_765LT_IMG_3930.jpg"}], "photo_match": "exact"}}, {"ticker": "GT3RS", "maker": "Porsche", "model": "911 GT3 RS", "msrp": {"usd": 223800, "date": "2022-08", "source": "https://newsroom.porsche.com/en_US/2022/products/porsche-911-gt3-rs-world-premiere-29439.html", "converted": false}, "sales": [{"date": "2023-10-04", "usd": 472000, "venue": "Bring a Trailer", "what": "2024 911 GT3 RS, Weissach Package, Racing Yellow, 128 miles, chassis WP0AF2A98RS272017, Lot #122,707 (BaT's URL slug says 2023, but the listing says 2024)", "source": "https://bringatrailer.com/listing/2023-porsche-911-gt3-rs-2/", "fee_included": false}, {"date": "2024-01-16", "usd": 435000, "venue": "Bring a Trailer", "what": "2023 911 GT3 RS, Weissach & Chrono Packages, Ice Gray Metallic, 49 km (~30 miles), chassis WP0AF2A94PS278412, Lot #133,619", "source": "https://bringatrailer.com/listing/2023-porsche-911-gt3-rs-8/", "fee_included": false}, {"date": "2024-08-15", "usd": 349999, "venue": "Bring a Trailer", "what": "2023 911 GT3 RS, Ice Gray Metallic, 26 miles, chassis WP0AF2A96PS278086, Lot #158,688. No Weissach package in the title or equipment list.", "source": "https://bringatrailer.com/listing/2023-porsche-911-gt3-rs-18/", "fee_included": false}, {"date": "2025-01-29", "usd": 380000, "venue": "Bring a Trailer", "what": "2024 911 GT3 RS, Weissach Package, Shark Blue, 1,400 miles, chassis WP0AF2A96RS272131, Lot #178,707 (dealer; $225 doc fee extra)", "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-25/", "fee_included": false}, {"date": "2025-08-06", "usd": 345000, "venue": "Bring a Trailer", "what": "2024 911 GT3 RS, Arctic Gray, 2,300 miles, chassis WP0AF2A96RS273134, Lot #203,960. No Weissach package listed. Listing says it cost $278k new in 2024.", "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-45/", "fee_included": false}, {"date": "2026-01-08", "usd": 341888, "venue": "Bring a Trailer", "what": "2024 911 GT3 RS, Guards Red, 7k miles, chassis WP0AF2A98RS272342, Lot #225,972. No Weissach package listed.", "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-59/", "fee_included": false}, {"date": "2026-05-23", "usd": 524500, "venue": "Bring a Trailer", "what": "2025 911 GT3 RS, Weissach Package, Paint-to-Sample Ultraviolet, 1,300 miles, chassis WP0AF2A97SS279465, Lot #244,164, no reserve", "source": "https://bringatrailer.com/listing/2025-porsche-911-gt3-rs-21/", "fee_included": false}, {"date": "2026-09-24", "usd": 431000, "venue": "Bring a Trailer", "what": "2024 911 GT3 RS, Weissach Package, Shark Blue, 13k miles, chassis WP0AF2A93RS272832, Lot #264,768. Window sticker total was $312k in 2024.", "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-79/", "fee_included": false}], "garage": null, "id": "porsche-911-992-1-gt3-rs", "rec": {"id": "porsche-911-992-1-gt3-rs", "make": "Porsche", "name": "911 GT3 RS (992.1)", "family": "911 · 992", "years": "2023–2024", "start": 2023, "category": "road", "engine": "4.0 L flat-six", "power": "525 PS (518 hp)", "top_speed": "296 km/h (184 mph)", "accel": "0–100 km/h 3.2 s (PDK)", "built": null, "why": "A road car with race-car aero: at 285 km/h it makes 860 kg of downforce, three times a GT3's.", "facts": ["Jörg Bergmeister lapped the full Nordschleife in 6:49.328 — 10.6 seconds faster than the 992 GT3.", "Its top speed is lower than the GT3's because the huge wing makes so much downforce.", "It was revealed on 17 August 2022."], "achievements": [], "drivers": [], "sources": ["https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-dream-lap-nuerburgring-nordschleife-30028.html", "https://en.wikipedia.org/wiki/Porsche_911_(992)"], "gaps": ["One table in the source gives 0–100 km/h as 3.0 s; the text gives 3.2 s.", "Production years: revealed 2022; source lists production 2023–2024.", "Production total not published by Porsche."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/e802d709ce3ae1-480.jpg", "large": "../registry/img/e802d709ce3ae1-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2023_Porsche_911_992_GT3_RS_(89511).jpg"}, {"thumb": "../registry/img/7e674606500c57-480.jpg", "large": "../registry/img/7e674606500c57-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2023_Porsche_911_992_GT3_RS_(26312).jpg"}, {"thumb": "../registry/img/736bbaf3f01f8e-480.jpg", "large": "../registry/img/736bbaf3f01f8e-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2023_Porsche_911_992_GT3_RS_(55643).jpg"}, {"thumb": "../registry/img/5b9b7a750d1d1f-480.jpg", "large": "../registry/img/5b9b7a750d1d1f-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2023_Porsche_911_992_GT3_RS_(16578).jpg"}], "photo_match": "exact"}}, {"ticker": "RVLT", "maker": "Lamborghini", "model": "Revuelto", "msrp": {"usd": 608358, "date": "2023-04", "source": "https://www.motor1.com/reviews/690352/2024-lamborghini-revuelto-first-drive-review/", "converted": false}, "sales": [{"date": "2025-01-23", "usd": 733000, "venue": "Bring a Trailer", "what": "2024 Revuelto, Nero Nemesis, 720 miles, chassis ZHWUC1ZM7RLA00300, Lot #177,773 (dealer, $0 extra charges)", "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto/", "fee_included": false}, {"date": "2025-05-15", "usd": 655000, "venue": "Bring a Trailer", "what": "2024 Revuelto, Verde Turbine, 756 miles, chassis ZHWUC1ZM0RLA00302, Lot #191,751", "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-4/", "fee_included": false}, {"date": "2025-09-19", "usd": 636666, "venue": "Bring a Trailer", "what": "2024 Revuelto, Arancio Apodis, 1,200 miles, chassis ZHWUC1ZM6RLA00112, Lot #210,941. Listing says $691k MSRP in 2024.", "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-6/", "fee_included": false}, {"date": "2026-02-27", "usd": 643000, "venue": "RM Sotheby's Miami", "what": "2024 Revuelto, Nero Nemesis matte over Nero leather, single owner, 844 miles, $112,700 in options, chassis ZHWUC1ZM5RLA01168", "source": "https://rmsothebys.com/auctions/mi26/lots/r0066-2024-lamborghini-revuelto", "fee_included": true}, {"date": "2026-04-01", "usd": 624000, "venue": "Bring a Trailer", "what": "2024 Revuelto, Nero Noctis with bronze accents, 1,500 miles, chassis ZHWUC1ZM2RLA01192, Lot #235,704", "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-7/", "fee_included": false}, {"date": "2026-05-27", "usd": 729000, "venue": "Bring a Trailer", "what": "2025 Revuelto, Verde Gea with satin PPF, 681 miles, chassis ZHWUC1ZM4SLA02933, Lot #244,403. Has a Capristo exhaust valve controller.", "source": "https://bringatrailer.com/listing/2025-lamborghini-revuelto-4/", "fee_included": false}, {"date": "2026-06-17", "usd": 678000, "venue": "Bring a Trailer", "what": "2025 Revuelto, Matte Blue Okeanos, 794 miles, chassis ZHWUC1ZMXSLA01897, Lot #247,486", "source": "https://bringatrailer.com/listing/2025-lamborghini-revuelto-5/", "fee_included": false}, {"date": "2026-08-27", "usd": 626000, "venue": "Bring a Trailer", "what": "2024 Revuelto, Verde Turbine, 3,400 miles, chassis ZHWUC1ZM8RLA00306, Lot #259,469. Has an aftermarket carbon-fiber front splitter.", "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-12/", "fee_included": false}], "garage": null, "id": "lamborghini-revuelto", "rec": {"id": "lamborghini-revuelto", "make": "Lamborghini", "name": "Revuelto", "family": "Revuelto", "years": "2023–present", "start": 2023, "category": "road", "engine": "6.5 L (6,498 cc) L545 V12 + 3 electric motors (plug-in hybrid), four-wheel drive", "power": "1,015 CV (1,001 hp) combined", "top_speed": "350 km/h (217 mph)+", "accel": "0–100 km/h 2.5 s", "built": null, "why": "The Aventador's successor and Lamborghini's first plug-in hybrid V12 — over 1,000 CV.", "facts": ["Named after a fighting bull that fought in Barcelona in the 1880s.", "Its new V12 makes 825 CV alone, and three electric motors add 190 CV.", "The carbon-fibre tub is 10% lighter and 25% stiffer than the Aventador's.", "The engine sits fully exposed through an opening in the rear deck, and 'Città' mode drives it quietly in town."], "achievements": [], "drivers": [], "sources": ["https://www.lamborghini.com/en-en/models/revuelto-models/revuelto", "https://en.wikipedia.org/wiki/Lamborghini_Revuelto"], "gaps": ["Ongoing production; no total count yet."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/d0b2b990e5c157-480.jpg", "large": "../registry/img/d0b2b990e5c157-1280.jpg", "author": "Alexander-93", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Revuelto_Auto_Zuerich_2023_1X7A1367.jpg"}, {"thumb": "../registry/img/5cbede81a4db51-480.jpg", "large": "../registry/img/5cbede81a4db51-1280.jpg", "author": "Alexander-93", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Revuelto_Auto_Zuerich_2023_1X7A1103.jpg"}, {"thumb": "../registry/img/81e5b9520cd01a-480.jpg", "large": "../registry/img/81e5b9520cd01a-1280.jpg", "author": "Alexander-93", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Revuelto_Auto_Zuerich_2023_1X7A1101.jpg"}, {"thumb": "../registry/img/e9bff0b0058986-480.jpg", "large": "../registry/img/e9bff0b0058986-1280.jpg", "author": "MrWalkr", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2023_Lamborghini_Revuelto_HCC23.jpg"}], "photo_match": "exact"}}, {"ticker": "918", "maker": "Porsche", "model": "918 Spyder", "msrp": {"usd": 845000, "date": "2013-01", "source": "https://gtspirit.com/2013/01/24/porsche-918-pricing-released-for-united-states/", "converted": false}, "sales": [{"date": "2017-08-19", "usd": 1842500, "venue": "RM Sotheby's Monterey", "what": "2015 918 Spyder, serial #089 (chassis WP0CA2A15FS800089), Basalt Black Metallic over Onyx Black, about 1,188 miles, one owner. Weissach package not listed.", "source": "https://rmsothebys.com/auctions/mo17/lots/r137-2015-porsche-918-spyder/", "fee_included": true}, {"date": "2021-05-22", "usd": 1182000, "venue": "RM Sotheby's Amelia Island", "what": "2015 918 Spyder, serial #337 (chassis WP0CA2A19FS800337), Meteor Grey Metallic over Garnet Red (the page also calls it Meteor Silver), about 2,620 miles. Weissach package not listed.", "source": "https://rmsothebys.com/auctions/am21/lots/r0054-2015-porsche-918-spyder/", "fee_included": true}, {"date": "2022-01-25", "usd": 1551000, "venue": "Bring a Trailer", "what": "2015 918 Spyder, serial #89 (chassis WP0CA2A15FS800089), Basalt Black Metallic, 1,800 miles, clean California title. Weissach package not listed. This is the same car RM sold in 2017 for $1,842,500.", "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-6/", "fee_included": false}, {"date": "2022-10-12", "usd": 1630000, "venue": "Bring a Trailer", "what": "2015 918 Spyder, serial #526 (chassis WP0CA2A11FS800526), GT Silver Metallic over Onyx Black, 180 miles, clean Connecticut title. Weissach package not listed.", "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-10/", "fee_included": false}, {"date": "2023-11-17", "usd": 1600000, "venue": "RM Sotheby's Las Vegas", "what": "2015 918 Spyder with Weissach package, serial #438 (chassis WP0CA2A14FS800438), white over black leather, about 9,900 miles.", "source": "https://rmsothebys.com/auctions/lv23/lots/r0031-2015-porsche-918-weissach-spyder/", "fee_included": true}, {"date": "2023-12-02", "usd": 3937500, "venue": "RM Sotheby's", "what": "2015 918 Spyder with Weissach package, serial #656 (chassis WP0CA2A13FS800656), paint-to-sample Grand Prix White over Yachting Blue, 12 miles, more than $96k of Porsche Exclusive options. A record and an outlier.", "source": "https://rmsothebys.com/auctions/wc23/lots/r0062-2015-porsche-918-weissach-spyder/", "fee_included": true}, {"date": "2025-04-24", "usd": 2610000, "venue": "Bring a Trailer", "what": "2015 918 Spyder with Weissach package, serial #821 (chassis WP0CA2A13FS800821), black foil Salzburg livery, 1,600 miles, clean Illinois title.", "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-18/", "fee_included": false}, {"date": "2026-01-19", "usd": 3205000, "venue": "Bring a Trailer", "what": "2015 918 Spyder with Weissach package, serial #221 (chassis WP0CA2A11FS800221), Guards Red (said to be one of four Guards Red Weissach cars for North America), about 2,000 miles.", "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-25/", "fee_included": false}], "garage": "/garage/918-spyder/", "id": "porsche-918-spyder", "rec": {"id": "porsche-918-spyder", "make": "Porsche", "name": "918 Spyder", "family": "918 Spyder", "years": "2013–2015", "start": 2013, "category": "limited", "engine": "4.6 L V8 + two electric motors (plug-in hybrid, all-wheel drive)", "power": "887 PS (875 hp) combined", "top_speed": "345 km/h (214 mph)", "accel": "0–100 km/h 2.6 s", "built": "918", "why": "The plug-in hybrid hypercar that proved electric power could make a car faster, not just cleaner.", "facts": ["Its V8 comes from the RS Spyder Le Mans prototype; one electric motor drives each axle.", "It was the first street-legal production car to lap the Nürburgring Nordschleife in under 7 minutes: 6:57 in September 2013.", "Exactly 918 were built at Zuffenhausen between September 2013 and June 2015.", "It can drive about 19 km on electricity alone (EPA test)."], "achievements": [], "drivers": [], "sources": ["https://en.wikipedia.org/wiki/Porsche_918_Spyder", "https://newsroom.porsche.com/dam/jcr%3Ad701ad55-e514-4712-93b3-4e217fa9d37f/Porsche%20finishes%20production%20of%20the%20918%20Spyder%20technology%20pioneer%2C%20press%20release%2C%2006-19-2015%2C%20Porsche%20AG.pdf", "https://carmagazine.co.uk/car-news/industry-news/porsche/porsche-918-spyder-sets-nrburgring-lap-record"], "gaps": [], "unconfirmed": false, "photos": [{"thumb": "../registry/img/4046c12137db8c-480.jpg", "large": "../registry/img/4046c12137db8c-1280.jpg", "author": "Thomas Wolf, www.foto-tw.de", "license": "CC BY-SA 3.0 de", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Porsche_918_Spyder_IAA_2013.jpg"}, {"thumb": "../registry/img/38dc4f57c76e2f-480.jpg", "large": "../registry/img/38dc4f57c76e2f-1280.jpg", "author": "Thomas Wolf, www.foto-tw.de", "license": "CC BY-SA 3.0 de", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Porsche_918_Spyder_IAA_2013_(Zuschnitt).jpg"}, {"thumb": "../registry/img/02a174251cfb00-480.jpg", "large": "../registry/img/02a174251cfb00-1280.jpg", "author": "Thomas Wolf, www.foto-tw.de", "license": "CC BY-SA 3.0 de", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Porsche_918_Spyder_IAA_2013_Heckansicht_links.jpg"}, {"thumb": "../registry/img/2c28d60bf18f13-480.jpg", "large": "../registry/img/2c28d60bf18f13-1280.jpg", "author": "Thomas Wolf, www.foto-tw.de", "license": "CC BY-SA 3.0 de", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Porsche_918_Spyder_IAA_2013_Heckansicht_rechts.jpg"}, {"thumb": "../garage/cars/918-spyder/front.jpg", "large": "../garage/cars/918-spyder/front.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/front-low.jpg", "large": "../garage/cars/918-spyder/front-low.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/side.jpg", "large": "../garage/cars/918-spyder/side.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/rear.jpg", "large": "../garage/cars/918-spyder/rear.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/wheel.jpg", "large": "../garage/cars/918-spyder/wheel.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/aero.jpg", "large": "../garage/cars/918-spyder/aero.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/interior.jpg", "large": "../garage/cars/918-spyder/interior.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/dash.jpg", "large": "../garage/cars/918-spyder/dash.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/engine.jpg", "large": "../garage/cars/918-spyder/engine.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/headlight.jpg", "large": "../garage/cars/918-spyder/headlight.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/taillight.jpg", "large": "../garage/cars/918-spyder/taillight.jpg", "render": true}, {"thumb": "../garage/cars/918-spyder/overhead.jpg", "large": "../garage/cars/918-spyder/overhead.jpg", "render": true}], "photo_match": "exact", "story": {"n": 7, "slug": "918-spyder", "page": "../garage/918-spyder/", "title": "The Glass House", "tagline": "A hybrid that made 'efficient' and '887 horsepower' fit in one sentence.", "quote": "Precision isn't cold. It's confidence with the noise turned down.", "cover": "../garage/cars/918-spyder/front.jpg", "beats": [{"kicker": "The face", "title": "Calm, until it isn't.", "body": "The 918 doesn't shout. Clean lines, cool silver, a face designed in a wind tunnel and a laboratory. We shot it in a glass house because that is where this car belongs — precise, lit, nothing to hide.", "img": "../garage/cars/918-spyder/front.jpg"}, {"kicker": "From the floor", "title": "Low is the whole idea.", "body": "Get the camera on the ground and the 918 turns from tidy to predatory. Every intake, every splitter edge is there to keep it planted at speeds most cars never see.", "img": "../garage/cars/918-spyder/front-low.jpg"}, {"kicker": "The profile", "title": "A shape with no wasted line.", "body": "German restraint, mid-engine proportions. From the side you read the whole story: cockpit forward, engine amidships, weight in the middle where it belongs.", "img": "../garage/cars/918-spyder/side.jpg"}, {"kicker": "The heart", "title": "Top-exit exhausts. On purpose.", "body": "The V8 breathes straight up through the deck — shortest path, least heat soak, and a sound like nothing else. This is the frame that explains why the 918 still matters.", "img": "../garage/cars/918-spyder/engine.jpg"}, {"kicker": "The office", "title": "Acid green means electric.", "body": "Inside, the signature acid-green trim marks every hybrid control. Race-inspired, screen-forward, built for someone who actually drives it.", "img": "../garage/cars/918-spyder/interior.jpg"}, {"kicker": "In the details", "title": "Ceramic brakes the size of dinner plates.", "body": "Yellow calipers behind a forged wheel — the tell that this stops as hard as it goes. Close and low, the details do the bragging.", "img": "../garage/cars/918-spyder/wheel.jpg"}, {"kicker": "The exit", "title": "The last thing most cars see.", "body": "Sculpted tail, active aero, that unmistakable stance. We closed the shoot where the road does — behind it, watching it leave.", "img": "../garage/cars/918-spyder/rear.jpg"}]}}}, {"ticker": "SENNA", "maker": "McLaren", "model": "Senna", "msrp": {"usd": 958966, "date": "2018-07", "source": "https://www.boston.com/cars/car-news/2019/01/18/most-expensive-new-england-auto-show/", "converted": false}, "sales": [{"date": "2019-01-19", "usd": 1457500, "venue": "Barrett-Jackson Scottsdale", "what": "2019 Senna, serial #005 (VIN SBM15ACAXKW800005), Black Amethyst, 281 miles.", "source": "https://www.barrett-jackson.com/scottsdale-2019/docket/vehicle/2019-mclaren-senna-229099", "fee_included": true}, {"date": "2021-01-22", "usd": 1044000, "venue": "RM Sotheby's Arizona", "what": "2019 Senna, serial #095 (chassis SBM15ACA4KW800095), Visual Carbon Fibre body with Burton Blue accents, more than $360k of options.", "source": "https://rmsothebys.com/auctions/az21/lots/r0069-2019-mclaren-senna/", "fee_included": true}, {"date": "2022-04-01", "usd": 1411000, "venue": "Bring a Trailer", "what": "2019 Senna, serial #422 (chassis SBM15ACA4KW800422), full gloss Visual Carbon body with McLaren Orange accents, 75 miles, one owner.", "source": "https://bringatrailer.com/listing/2019-mclaren-senna-6/", "fee_included": false}, {"date": "2023-01-30", "usd": 977000, "venue": "Bring a Trailer", "what": "2019 Senna, serial #410 (chassis SBM15ACA8KW800410), Volcano Orange, 2,400 miles. The lowest Senna price found.", "source": "https://bringatrailer.com/listing/2019-mclaren-senna-13/", "fee_included": false}, {"date": "2024-07-31", "usd": 1175000, "venue": "Bring a Trailer", "what": "2019 Senna, serial #133 (chassis SBM15ACA8KW800133), Chicane Grey, 503 miles.", "source": "https://bringatrailer.com/listing/2019-mclaren-senna-25/", "fee_included": false}, {"date": "2025-01-24", "usd": 1077500, "venue": "RM Sotheby's Arizona", "what": "2019 Senna, serial #064 (ID SBM15ACA4KW800064), Mira Orange with Burton Blue accents, under 600 miles.", "source": "https://rmsothebys.com/auctions/az25/lots/r0094-2019-mclaren-senna/", "fee_included": true}, {"date": "2025-08-15", "usd": 1470000, "venue": "Bring a Trailer", "what": "2019 Senna, serial #88 (chassis SBM15ACA7KW800088), Racing Green, 2,600 miles.", "source": "https://bringatrailer.com/listing/2019-mclaren-senna-31/", "fee_included": false}, {"date": "2026-05-04", "usd": 1506500, "venue": "Bring a Trailer", "what": "2019 Senna, serial #357 (chassis SBM15ACA8KW800357), Stealth Cosmos Black with orange accents, about 8,000 miles.", "source": "https://bringatrailer.com/listing/2019-mclaren-senna-34/", "fee_included": false}], "garage": null, "id": "mclaren-senna", "rec": {"id": "mclaren-senna", "make": "McLaren", "name": "Senna", "family": "Senna", "years": "2018–2019", "start": 2018, "category": "limited", "engine": "M840TR 4.0 L twin-turbo V8", "power": "789 hp (799 PS)", "top_speed": "335 km/h (208 mph)", "accel": "0–100 km/h 2.8 s", "built": "500", "why": "McLaren's road-legal track weapon, named for Ayrton Senna and built around lap time before anything else.", "facts": ["Named after Ayrton Senna, who won three world championships and 35 Grands Prix with McLaren between 1988 and 1993.", "Claimed dry weight 1,198 kg; kerb weight 1,374 kg.", "800 N⋅m of torque from the same engine family as the track-only GTR."], "achievements": [], "drivers": [], "sources": ["https://en.wikipedia.org/wiki/McLaren_Senna"], "gaps": ["How much downforce the road car makes: the 1,000 kg figure usually quoted belongs to the GTR."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/5fae72cfcb9418-480.jpg", "large": "../registry/img/5fae72cfcb9418-1280.jpg", "author": "Matti Blume", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:McLaren_Senna,_GIMS_2018,_Le_Grand-Saconnex_(1X7A0404).jpg"}, {"thumb": "../registry/img/026bac0a0766aa-480.jpg", "large": "../registry/img/026bac0a0766aa-1280.jpg", "author": "Alexander Migl", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:McLaren_Senna_Genf_2018.jpg"}, {"thumb": "../registry/img/b89426b2adc354-480.jpg", "large": "../registry/img/b89426b2adc354-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2018_McLaren_Senna_4.jpg"}], "photo_match": "exact"}}, {"ticker": "CHRN", "maker": "Bugatti", "model": "Chiron Pur Sport", "msrp": {"usd": 3335100, "date": "2020-03", "source": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-pur-sport-a-pure-driving-machine", "converted": true}, "sales": [{"date": "2022-11-18", "usd": 3800000, "venue": "Bring a Trailer", "what": "2021 Chiron Pur Sport, Agile Blue over Beluga Black, chassis VF9SC3V35MM795013, 517 miles, BaT Lot #90497", "source": "https://bringatrailer.com/listing/2021-bugatti-chiron/", "fee_included": false}, {"date": "2024-03-01", "usd": 4047500, "venue": "Broad Arrow Auctions", "what": "2022 Chiron Pur Sport, Lot 145, Racer X Collection, 393 miles at cataloguing", "source": "https://www.broadarrowauctions.com/vehicles/am24_r146/2022-bugatti-chiron-pur-sport", "fee_included": true}, {"date": "2024-05-10", "usd": 4100000, "venue": "Bring a Trailer", "what": "2022 Chiron Pur Sport, 'Pur Sport Split' white with exposed grey carbon over Tangerine leather, chassis VF9SC3V36NM795040, 5,400 miles, BaT Lot #145648", "source": "https://bringatrailer.com/listing/2022-bugatti-chiron-2/", "fee_included": false}, {"date": "2025-08-15", "usd": 3965000, "venue": "Bonhams|Cars", "what": "2021 Chiron Pur Sport, white with carbon accents over red leather/Alcantara, VIN VF9SC3V31MM795008, Lot 195, sold without reserve, under 1,900 miles", "source": "https://cars.bonhams.com/auction/30559/lot/195/2021-bugatti-chiron-pur-sport-vin-vf9sc3v31mm795008/", "fee_included": true}, {"date": "2026-01-16", "usd": 4012050, "venue": "duPont REGISTRY Live", "what": "2023 Chiron Pur Sport, Jaune Molsheim spec (Nocturne with Giallo Midas over Beluga Black), VIN VF9SC3V33PM795063, 6,848 miles; high bid $3,821,000, $4,012,050 with buyer's premium", "source": "https://live.dupontregistry.com/auction/2023-bugatti-chironpursport1of60jaunemolsheimspec-477", "fee_included": true}, {"date": "2026-01-17", "usd": 3850000, "venue": "Mecum Kissimmee", "what": "2022 Chiron Pur Sport, full exposed carbon fibre over black, VIN VF9SC3V32NM795035, Lot S228.1, 9,480 miles", "source": "https://www.mecum.com/lots/1165640", "fee_included": false}], "garage": null, "id": "bugatti-chiron-pur-sport", "rec": {"id": "bugatti-chiron-pur-sport", "make": "Bugatti", "name": "Chiron Pur Sport", "family": "Chiron", "years": "2020–2021", "start": 2020, "category": "limited", "engine": "8.0 L quad-turbo W16", "power": "1,500 PS (1,479 hp)", "top_speed": "350 km/h (217 mph), limited", "accel": "0–100 km/h 2.3 s", "built": "60", "why": "The cornering Chiron: lower top speed, shorter gears, a big fixed wing and 50 kg less weight.", "facts": ["Gear ratios 15% closer together; redline raised to 6,900 rpm.", "€3 million net."], "achievements": [], "drivers": [], "sources": ["https://newsroom.bugatti.com/press-releases/first-drives-in-the-bugatti-chiron-pur-sport", "https://en.wikipedia.org/wiki/Bugatti_Chiron"], "gaps": [], "unconfirmed": false, "photos": [{"thumb": "../registry/img/e003bd134d8995-480.jpg", "large": "../registry/img/e003bd134d8995-1280.jpg", "author": "MrWalkr", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_Pur_Sport.jpg"}, {"thumb": "../registry/img/78143e92b21eb6-480.jpg", "large": "../registry/img/78143e92b21eb6-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_Pur_Sport_10.jpg"}, {"thumb": "../registry/img/6d41a879bf0413-480.jpg", "large": "../registry/img/6d41a879bf0413-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_Pur_Sport_5.jpg"}, {"thumb": "../registry/img/09575dc0c6310e-480.jpg", "large": "../registry/img/09575dc0c6310e-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_Pur_Sport_Monaco.jpg"}], "photo_match": "exact"}}, {"ticker": "812", "maker": "Ferrari", "model": "812 Superfast", "msrp": {"usd": 339025, "date": "2018-01", "source": "https://www.kbb.com/ferrari/812-superfast/2018/", "converted": false}, "sales": [{"date": "2020-12-09", "usd": 320000, "venue": "Bring a Trailer", "what": "2019 812 Superfast, Rosso Corsa over Nero, chassis ZFF83CLA6K0248127, 1,600 miles, BaT Lot #40200", "source": "https://bringatrailer.com/listing/2019-ferrari-812-superfast/", "fee_included": false}, {"date": "2021-12-06", "usd": 380000, "venue": "Bring a Trailer", "what": "2019 812 Superfast, Grigio Silverstone over black, chassis ZFF83CLA2K0248139, ~2k miles, BaT Lot #60911", "source": "https://bringatrailer.com/listing/2019-ferrari-812-superfast-2/", "fee_included": false}, {"date": "2023-03-05", "usd": 395000, "venue": "Bring a Trailer", "what": "2018 812 Superfast, Grigio Ferro Metallic over Nero, chassis ZFF83CLA7J0235210, 1,900 miles, BaT Lot #100084", "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-3/", "fee_included": false}, {"date": "2024-03-11", "usd": 330000, "venue": "Bring a Trailer", "what": "2018 812 Superfast, Argento Nurburgring over Bordeaux, chassis ZFF83CLAXJ0237131, 3,700 miles, BaT Lot #139299", "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-13/", "fee_included": false}, {"date": "2025-01-17", "usd": 299999, "venue": "Bring a Trailer", "what": "2018 812 Superfast, Canadian-market car, Rosso Corsa over Nero, chassis ZFF83CLA8J0236866, ~6k miles, BaT Lot #177452", "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-20/", "fee_included": false}, {"date": "2026-08-13", "usd": 747500, "venue": "Broad Arrow Auctions", "what": "2019 812 Superfast, Lot 119, single owner, 1,816 miles, Bianco Avus over Rosso; estimate $350k–$400k, a world-record price for the model", "source": "https://www.broadarrowauctions.com/vehicles/ql26_r0029/2019-ferrari-812-superfast", "fee_included": true}, {"date": "2026-09-09", "usd": 463000, "venue": "Bring a Trailer", "what": "2018 812 Superfast, Grigio Silverstone over Cuoio, chassis ZFF83CLA7J0237040, ~18k miles, BaT Lot #262413", "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-25/", "fee_included": false}, {"date": "2026-10-15", "usd": 478000, "venue": "Bring a Trailer", "what": "2018 812 Superfast, Nero Daytona over Cuoio, $93k+ options, chassis ZFF83CLA8J0229979, ~14k miles, BaT Lot #268749", "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-27/", "fee_included": false}], "garage": null, "id": "ferrari-812-superfast", "rec": {"id": "ferrari-812-superfast", "make": "Ferrari", "name": "812 Superfast", "family": "812", "years": "2017–2022", "start": 2017, "category": "road", "engine": "6.5 L V12 (front-mounted)", "power": "800 cv (789 hp)", "top_speed": "340 km/h (211 mph)", "accel": "0–100 km/h 2.9 s", "built": null, "why": "Ferrari called it its fastest and most powerful car yet: 800 cv from a V12 with no turbos.", "facts": ["'812' means 800 cv and 12 cylinders.", "It revs to 8,900 rpm.", "Ferrari quotes 0–200 km/h in 7.9 seconds."], "achievements": [], "drivers": [], "sources": ["https://www.ferrari.com/en-EN/auto/812-superfast"], "gaps": ["Production total not confirmed.", "Wikipedia gives production to 2024."], "unconfirmed": false, "photos": [{"thumb": "../registry/img/f67546bd5c3284-480.jpg", "large": "../registry/img/f67546bd5c3284-1280.jpg", "author": "Matti Blume", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ferrari_812_Superfast,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1323).jpg"}, {"thumb": "../registry/img/da11cb029d95a4-480.jpg", "large": "../registry/img/da11cb029d95a4-1280.jpg", "author": "Calreyn88", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:2017_Ferrari_812_Superfast.jpg"}, {"thumb": "../registry/img/27167cde2c43f6-480.jpg", "large": "../registry/img/27167cde2c43f6-1280.jpg", "author": "Alexander-93", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ferrari_812_Superfast_IMG_8829.jpg"}, {"thumb": "../registry/img/d0a3cab47b82cf-480.jpg", "large": "../registry/img/d0a3cab47b82cf-1280.jpg", "author": "Matti Blume", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Ferrari_812_Superfast,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1324).jpg"}], "photo_match": "exact"}}], "counts": {"cars": 1244, "makes": 10, "priced": 93, "sales": 429}};
+// Chassis and VIN numbers are in the data for checking, not for reading: Jax gets year, colour,
+// package and miles.
+// Matched by SHAPE, a 17-character VIN, not by its label: the research wrote "chassis", "VIN" and
+// "ID", and a label list would miss the next one.
+const VIN = '[A-HJ-NPR-Z0-9]{17}';
+const tidy = w => String(w)
+  .replace(new RegExp('\\s*\\([^)]*' + VIN + '[^)]*\\)', 'g'), '')
+  .replace(new RegExp(',?\\s*(?:chassis|VIN|ID)?\\s*(?:no\\.?|#)?\\s*' + VIN, 'gi'), '')
+  .replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const money = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M' : '$' + Math.round(n / 1e3) + 'K';
+const full = n => '$' + Math.round(n).toLocaleString('en-US');
+const pct = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(1) + '%';
+const dir = x => x > 0.0005 ? 'up' : x < -0.0005 ? 'down' : 'flat';
+const arrow = x => x > 0.0005 ? '▲' : x < -0.0005 ? '▼' : '■';
+const D = s => new Date(s.length === 7 ? s + '-01T12:00:00' : s + 'T12:00:00');
+// The launch date is the price announcement, known to the year; showing a month would claim more
+// than the research found, so the MSRP point is labelled by year alone.
+const fmtYear = s => String(s).slice(0, 4);
+const fmtDate = s => s.length === 7 ? D(s).toLocaleDateString('en-US', {month:'short', year:'numeric'}) : D(s).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+
+// The numbers every view uses, worked out once per car.
+function stats(c) {
+  const s = c.sales, last = s[s.length - 1], prev = s[s.length - 2];
+  const base = prev ? prev.usd : c.msrp ? c.msrp.usd : last.usd;
+  const ath = s.reduce((m, x) => x.usd > m.usd ? x : m, s[0]);
+  return { last, sinceLast: (last.usd - base) / base, sinceLabel: prev ? 'since last sale' : 'vs new',
+           vsNew: c.msrp ? (last.usd - c.msrp.usd) / c.msrp.usd : null, ath };
+}
+
+function spark(c) {
+  const pts = [{ date: c.msrp.date, usd: c.msrp.usd }, ...c.sales];
+  const t = pts.map(p => D(p.date).getTime()), v = pts.map(p => p.usd);
+  const t0 = Math.min(...t), t1 = Math.max(...t), lo = Math.min(...v), hi = Math.max(...v);
+  const W = 120, H = 34, P = 3;
+  const xy = pts.map((p, i) => [P + (W - 2 * P) * (t[i] - t0) / ((t1 - t0) || 1), H - P - (H - 2 * P) * (v[i] - lo) / ((hi - lo) || 1)]);
+  const up = v[v.length - 1] >= v[0];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${xy.map(p => p.map(n => n.toFixed(1)).join(',')).join('L')}" fill="none" stroke="var(--${up ? 'up' : 'down'})" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+
+function board() {
+  $('board').innerHTML = DATA.cars.map(c => {
+    const s = stats(c);
+    return `<a class="row" href="#${encodeURIComponent(c.ticker)}">
+      <span class="tk">${esc(c.ticker)}</span>
+      <span class="car"><b>${esc(c.model)}</b><span>${esc(c.maker)}</span></span>
+      <span class="sparkc">${spark(c)}</span>
+      <span class="px num r">${money(s.last.usd)}</span>
+      <span class="chg num r ${dir(s.sinceLast)}">${arrow(s.sinceLast)} ${pct(s.sinceLast)}<small>${s.sinceLabel}</small></span>
+      <span class="vsn num r ${dir(s.vsNew)}">${arrow(s.vsNew)} ${pct(s.vsNew)}<small>vs new</small></span>
+    </a>`;
+  }).join('');
+}
+
+// ---------------------------------------------------------------- the chart
+const RANGES = { '6M': 0.5, '1Y': 1, '5Y': 5, 'ALL': null };
+let cur = null, range = 'ALL';
+
+function niceTicks(lo, hi, n) {
+  const span = hi - lo, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(v);
+  return out;
+}
+
+function draw() {
+  const c = cur; if (!c) return;
+  const box = $('chart'), W = Math.max(300, box.clientWidth), H = W < 520 ? 260 : 340;
+  const L = W < 520 ? 52 : 64, R = W < 520 ? 14 : 24, T = 26, B = 30;
+  const now = Date.now(), yrs = RANGES[range];
+  const from = yrs == null ? -Infinity : now - yrs * 365.25 * 864e5;
+  const all = [...(c.msrp ? [{ date: c.msrp.date, usd: c.msrp.usd, isNew: true }] : []), ...c.sales.map(s => ({ ...s }))];
+  let pts = all.filter(p => D(p.date).getTime() >= from);
+  // The line starts where the range starts: carry in the last sale before it, so a 1Y view of a
+  // car that sold 18 months ago still has somewhere to begin. It's drawn faint, since it's context.
+  const before = all.filter(p => D(p.date).getTime() < from).pop();
+  const shown = before ? [{ ...before, carried: true }, ...pts] : pts;
+  const sales = c.sales;
+  const empty = $('c-empty');
+  const inRange = pts.filter(p => !p.isNew).length;
+  if (inRange < 2) {
+    const last = sales[sales.length - 1];
+    empty.hidden = false;
+    empty.textContent = inRange === 0
+      ? `No sales in the last ${range === '6M' ? '6 months' : range === '1Y' ? 'year' : '5 years'}. Last sale: ${fmtDate(last.date)} · ${money(last.usd)}.`
+      : `Only one sale in this range. Pick a longer range to see the whole story.`;
+  } else empty.hidden = true;
+
+  const tmin = Math.min(...shown.map(p => D(p.date).getTime()), yrs == null ? Infinity : from);
+  const t0 = yrs == null ? Math.min(...shown.map(p => D(p.date).getTime())) : Math.max(tmin, from), t1 = now;
+  // One price scale per car, from zero, whatever the range (forge's DESIGN.md): rescaling per range
+  // made a 4% wobble fill the chart on 6M. Same car, same ruler.
+  let lo = 0, hi = 1.12 * Math.max(c.msrp ? c.msrp.usd : 0, ...c.sales.map(x => x.usd));
+  const ticks = niceTicks(lo, hi, W < 520 ? 4 : 5); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+  const X = t => L + (W - L - R) * (t - t0) / ((t1 - t0) || 1);
+  const Y = v => T + (H - T - B) * (1 - (v - lo) / ((hi - lo) || 1));
+
+  const first = shown[0], lastP = shown[shown.length - 1];
+  const up = lastP.usd >= first.usd, col = `var(--${up ? 'up' : 'down'})`;
+  let g = '';
+  for (const v of ticks) g += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="axis" x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${money(v)}</text>`;
+  // x labels: years, or months when the range is short
+  const d0 = new Date(t0), d1 = new Date(t1);
+  const short = (t1 - t0) < 2.2 * 365 * 864e5;
+  const xt = [];
+  if (short) { const d = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); const step = (t1 - t0) < 0.7 * 365 * 864e5 ? 1 : 3; while (d <= d1) { xt.push(new Date(d)); d.setMonth(d.getMonth() + step); } }
+  else { // A year label needs about 44px, so twenty years of sales on a phone can't label every other year.
+    const span = d1.getFullYear() - d0.getFullYear(); const step = [1, 2, 5, 10].find(n => span / n <= (W - L - R) / 44) || 20;
+    for (let y = Math.ceil((d0.getFullYear() + 1) / step) * step; y <= d1.getFullYear(); y += step) xt.push(new Date(y, 0, 1)); }
+  for (const d of xt) { const x = X(d.getTime()); if (x < L + 14 || x > W - R - 10) continue; g += `<text class="axis" x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle">${short ? d.toLocaleDateString('en-US', {month:'short'}) + (d.getMonth() === 0 ? " '" + String(d.getFullYear()).slice(2) : '') : d.getFullYear()}</text>`; }
+  const xy = shown.map(p => [X(Math.max(D(p.date).getTime(), t0)), Y(p.usd)]);
+  // MSRP. Its label takes the first corner with no dot under it: on a phone the usual one sat on the Senna's sales.
+  if (c.msrp) {
+    const ym = Y(c.msrp.usd), label = `New ${money(c.msrp.usd)}`, lw = label.length * 7;
+    const clear = ([a, b, y]) => !xy.some(p => p[0] > a - 8 && p[0] < b + 8 && p[1] > y - 19 && p[1] < y + 6);
+    const spots = [[W - R - lw, W - R, ym - 6, 'end'], [L + 6, L + 6 + lw, ym - 6, 'start'], [W - R - lw, W - R, ym + 15, 'end'], [L + 6, L + 6 + lw, ym + 15, 'start']];
+    const sp = spots.find(clear) || spots[0];
+    g += `<line class="msrp" x1="${L}" x2="${W - R}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}"/><text class="msrpl" x="${sp[3] === 'end' ? W - R : L + 6}" y="${sp[2].toFixed(1)}" text-anchor="${sp[3]}">${label}</text>`;
+  }
+  // line
+  if (xy.length > 1) g += `<path class="pline" stroke="${col}" d="M${xy.map(p => p.map(n => n.toFixed(1)).join(',')).join('L')}"/>`;
+  // all-time high (among sales in view)
+  const athSale = stats(c).ath;
+  // dots
+  shown.forEach((p, i) => {
+    const [x, y] = xy[i];
+    if (p.carried) { g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--faint)"/>`; return; }
+    if (p.isNew) { g += `<circle class="dot new" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`; }
+    else g += `<circle class="dot" fill="var(--ink)" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`;
+    if (!p.isNew && p.date === athSale.date && p.usd === athSale.usd) {
+      g += `<circle class="ath" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10"/>`;
+      const lx = Math.min(Math.max(x, L + 60), W - R - 60);
+      g += `<text class="athl" x="${lx.toFixed(1)}" y="${Math.max(12, y - 16).toFixed(1)}" text-anchor="middle">High ${money(p.usd)}</text>`;
+    }
+    g += `<circle class="hit" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" tabindex="0" aria-label="${esc(p.isNew ? 'New in ' + fmtYear(p.date) + ', ' + full(p.usd) : fmtDate(p.date) + ', ' + full(p.usd) + ', ' + p.venue)}"/>`;
+  });
+  box.querySelector('svg')?.remove();
+  box.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.name)} price chart">${g}</svg>`);
+  const tip = $('tip');
+  const show = el => {
+    const p = shown[+el.dataset.i]; if (!p) return;
+    tip.innerHTML = p.isNew
+      ? `<b>${full(p.usd)}</b><span>Price when new (MSRP)${c.msrp.converted ? ', converted from euros' : ''}</span><span>${fmtYear(p.date)}</span>`
+      : `<b>${full(p.usd)}</b><span>${fmtDate(p.date)} · ${esc(p.venue)}</span><span>${esc(tidy(p.what))}</span>`;
+    const cx = +el.getAttribute('cx'), cy = +el.getAttribute('cy');
+    const left = Math.min(Math.max(cx * box.clientWidth / W - 90, 0), box.clientWidth - 250);
+    tip.style.left = left + 'px'; tip.style.top = Math.max(0, cy * box.clientWidth / W - 96) + 'px';
+    tip.classList.add('on');
+  };
+  box.querySelectorAll('.hit').forEach(el => {
+    el.addEventListener('mouseenter', () => show(el)); el.addEventListener('focus', () => show(el));
+    el.addEventListener('click', () => show(el));
+    el.addEventListener('mouseleave', () => tip.classList.remove('on')); el.addEventListener('blur', () => tip.classList.remove('on'));
+  });
+}
+
+function setRange(r) {
+  range = r;
+  document.querySelectorAll('.ranges button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.r === r)));
+  draw();
+}
+document.querySelectorAll('.ranges button').forEach(b => b.addEventListener('click', () => setRange(b.dataset.r)));
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
+
+// ---------------------------------------------------------------- the front page
+const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svgEl = (tag, attrs) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`;
+const all = DATA.cars.map(c => ({ c, s: stats(c) }));
+
+function tape() {
+  const one = all.map(({ c, s }) => `<a href="#${encodeURIComponent(c.ticker)}"><b>${esc(c.ticker)}</b><span>${money(s.last.usd)}</span><span class="${dir(s.vsNew)}">${arrow(s.vsNew)} ${pct(s.vsNew)}</span></a>`).join('');
+  $('tape').innerHTML = one + one.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
+}
+
+function gauges() {
+  const avg = all.reduce((n, x) => n + x.s.vsNew, 0) / all.length;
+  // Speedometer: -50% to +300% vs new, the needle on the market's average.
+  const MIN = -0.5, MAX = 3, ang = v => -90 + 180 * (Math.min(MAX, Math.max(MIN, v)) - MIN) / (MAX - MIN);
+  const arcPath = (a0, a1, r) => { const p = a => [100 + r * Math.sin(a * Math.PI / 180), 100 - r * Math.cos(a * Math.PI / 180)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };
+  let g = `<path d="${arcPath(-90, 90, 80)}" stroke="var(--panel-2)" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+  g += `<path d="${arcPath(-90, ang(0), 80)}" stroke="var(--down)" stroke-opacity=".55" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+  g += `<path d="${arcPath(ang(0), 90, 80)}" stroke="var(--up)" stroke-opacity=".35" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+  for (const v of [-0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3]) { const a = ang(v) * Math.PI / 180, major = Number.isInteger(v) || v === -0.5;
+    g += `<line x1="${(100 + (major ? 62 : 66) * Math.sin(a)).toFixed(1)}" y1="${(100 - (major ? 62 : 66) * Math.cos(a)).toFixed(1)}" x2="${(100 + 71 * Math.sin(a)).toFixed(1)}" y2="${(100 - 71 * Math.cos(a)).toFixed(1)}" stroke="var(--${major ? 'mist' : 'faint'})" stroke-width="${major ? 1.8 : 1}"/>`; }
+  // Labels sit on the rim, outside the arc, so the needle never crosses them.
+  for (const [v, t] of [[0, 'NEW'], [1, '+100%'], [2, '+200%'], [3, '+300%']]) { const a = ang(v) * Math.PI / 180;
+    const deg = ang(v), anchor = deg < -20 ? 'end' : deg > 20 ? 'start' : 'middle';
+    // The dial's far end has no room beside the arc, so +300% sits under the arc's end instead.
+    const [lx, ly, la] = deg > 80 ? [180, 120, 'middle'] : [100 + 99 * Math.sin(a), 100 - 99 * Math.cos(a) + 4, anchor];
+    g += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${la}" class="axis">${t}</text>`; }
+  g += `<g class="needle" id="needle" style="transform:rotate(${motion ? -90 : ang(avg)}deg)"><line x1="100" y1="100" x2="100" y2="30" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="100" r="7" fill="var(--acc)"/><circle cx="100" cy="100" r="3" fill="var(--bg)"/>`;
+  g += `<text x="100" y="121" text-anchor="middle" style="font:500 15px var(--mono)" fill="var(--ink)">${pct(avg)}</text>`;
+  $('g-speed').innerHTML = g;
+  $('g-speed-cap').textContent = `On average these cars sell for ${Math.round(avg * 100)}% more than they cost new.`;
+  if (motion) requestAnimationFrame(() => requestAnimationFrame(() => { $('needle').style.transform = `rotate(${ang(avg)}deg)`; }));
+
+  const above = all.filter(x => x.s.vsNew > 0).length, C = 2 * Math.PI * 46;
+  $('g-ring').innerHTML = `<circle cx="60" cy="60" r="46" fill="none" stroke="var(--panel-2)" stroke-width="12"/>
+    <circle class="arc" id="ringarc" cx="60" cy="60" r="46" fill="none" stroke="var(--up)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${motion ? C.toFixed(1) : (C * (1 - above / all.length)).toFixed(1)}"/>
+    <text x="60" y="62" text-anchor="middle" style="font:500 30px var(--mono)" fill="var(--ink)">${above}</text><text x="60" y="80" text-anchor="middle" class="axis">of ${all.length}</text>`;
+  if (motion) requestAnimationFrame(() => requestAnimationFrame(() => { $('ringarc').style.strokeDashoffset = (C * (1 - above / all.length)).toFixed(1); }));
+  const below = all.filter(x => x.s.vsNew <= 0).map(x => x.c.ticker);
+  $('g-ring-cap').textContent = below.length ? `Only ${below.join(', ')} sold for less than new.` : 'Every one is worth more than new.';
+
+  const total = all.reduce((n, x) => n + x.s.last.usd, 0), newTotal = all.reduce((n, x) => n + x.c.msrp.usd, 0);
+  $('g-total').textContent = money(total);
+  $('g-total-cap').innerHTML = `<span class="${dir(total / newTotal - 1)}">${arrow(total / newTotal - 1)} ${pct(total / newTotal - 1)}</span> vs ${money(newTotal)} new`;
+  // A stacked bar: each car's share of the total, so the two Bugatti-sized cars show their weight.
+  let x0 = 0, st = '';
+  [...all].sort((a, b) => b.s.last.usd - a.s.last.usd).forEach(({ c, s }, i) => { const w = 200 * s.last.usd / total;
+    st += `<rect x="${(x0 + (i ? 1 : 0)).toFixed(1)}" y="8" width="${Math.max(0.5, w - (i ? 1 : 0)).toFixed(1)}" height="16" rx="2" fill="var(--acc)" fill-opacity="${(0.95 - i * 0.075).toFixed(2)}"><title>${esc(c.ticker)} ${money(s.last.usd)}</title></rect>`;
+    if (w > 26) st += `<text x="${(x0 + 4).toFixed(1)}" y="37" class="axis">${esc(c.ticker)}</text>`; x0 += w; });
+  $('g-stack').innerHTML = st;
+
+  const hot = [...all].sort((a, b) => b.s.vsNew - a.s.vsNew), recent = [...all].sort((a, b) => b.s.last.date.localeCompare(a.s.last.date))[0];
+  const mv = ({ c, s }, why) => `<a class="mover" href="#${encodeURIComponent(c.ticker)}"><span><span class="tk">${esc(c.ticker)}</span> ${esc(c.model)}<small>${why}</small></span><span class="num ${dir(s.vsNew)}">${arrow(s.vsNew)} ${pct(s.vsNew)}</span></a>`;
+  $('g-movers').innerHTML = mv(hot[0], 'hottest vs new') + mv(hot[hot.length - 1], 'coldest vs new')
+    + `<a class="mover" href="#${encodeURIComponent(recent.c.ticker)}"><span><span class="tk">${esc(recent.c.ticker)}</span> latest sale<small>${fmtDate(recent.s.last.date)} · ${esc(recent.s.last.venue)}</small></span><span class="num">${money(recent.s.last.usd)}</span></a>`;
+}
+
+// The Velocity 10, chain-linked the way real stock indexes are. A plain average jumped to ~215 in
+// 2017 (the 918 was nearly the only car) and then "crashed" as each new car joined at 100: a crash
+// that never happened. Here each month moves by the average change of the cars that were already
+// in it, so a new car joining moves it by nothing and only a real sale moves it at all.
+// It starts the month the LAST of the ten went on sale. Starting earlier let the 918, almost alone
+// in 2017, set the whole index: its first sale (x2.18) was compounded into everything after, and
+// the index read 450 when the board's real average was about +68% over new.
+function indexSeries() {
+  const t0 = Math.max(...DATA.cars.map(c => D(c.msrp.date).getTime()));
+  const valueAt = (c, t) => { const prior = c.sales.filter(s => D(s.date).getTime() <= t).pop(); return prior ? prior.usd : c.msrp.usd; };
+  const out = [], d = new Date(t0); d.setDate(1);
+  const end = new Date(); let idx = 100, prevT = null;
+  while (d <= end) {
+    const t = d.getTime();
+    const live = DATA.cars.filter(c => D(c.msrp.date).getTime() <= t);
+    if (prevT != null) {
+      const both = live.filter(c => D(c.msrp.date).getTime() <= prevT);
+      if (both.length) idx *= both.reduce((n, c) => n + valueAt(c, t) / valueAt(c, prevT), 0) / both.length;
+    }
+    out.push({ t, v: idx, n: live.length }); prevT = t; d.setMonth(d.getMonth() + 1);
+  }
+  return out;
+}
+
+function lineLen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return Math.ceil(L) + 2; }
+
+function indexChart() {
+  const box = $('idx'), W = Math.max(300, box.clientWidth), H = W < 520 ? 210 : 260, L = 44, R = 12, T = 14, B = 26;
+  const s = indexSeries(), now = s[s.length - 1];
+  const capEl = document.querySelector('.idx .cap'); capEl.innerHTML = capEl.innerHTML.replace('__START__', new Date(s[0].t).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
+  $('i-now').innerHTML = `${now.v.toFixed(0)} <span class="${dir(now.v / 100 - 1)}" style="font-size:16px">${arrow(now.v / 100 - 1)} ${pct(now.v / 100 - 1)}</span>`;
+  const lo = Math.min(90, ...s.map(p => p.v)), hi = Math.max(...s.map(p => p.v)) * 1.06;
+  const X = t => L + (W - L - R) * (t - s[0].t) / (now.t - s[0].t), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let g = '';
+  for (const v of niceTicks(lo, hi, 4)) g += `<line class="gridl" x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="axis" x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${Math.round(v)}</text>`;
+  const y0 = new Date(s[0].t).getFullYear(), y1 = new Date(now.t).getFullYear();
+  // Under three years of history: label every six months, so the axis isn't two lonely years.
+  const tick = new Date(s[0].t); tick.setMonth(tick.getMonth() < 6 ? 6 : 12, 1);
+  for (; tick.getTime() <= now.t; tick.setMonth(tick.getMonth() + (W < 520 ? 12 : 6))) { const x = X(tick.getTime()); if (x < L + 16 || x > W - R - 16) continue;
+    g += `<text class="axis" x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle">${tick.getMonth() === 0 ? tick.getFullYear() : tick.toLocaleDateString('en-US', { month: 'short' }) + " '" + String(tick.getFullYear()).slice(2)}</text>`; }
+  g += `<line class="msrp" x1="${L}" x2="${W - R}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}"/><text class="msrpl" x="${L + 6}" y="${(Y(100) - 6).toFixed(1)}">100 = where it started</text>`;
+  // Step line: the value holds until the next sale, which is what really happens.
+  const pts = []; s.forEach((p, i) => { const x = X(p.t), y = Y(p.v); if (i) pts.push([x, pts[pts.length - 1][1]]); pts.push([x, y]); });
+  const d = 'M' + pts.map(p => p.map(n => n.toFixed(1)).join(',')).join('L');
+  g += `<defs><linearGradient id="ig" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".38"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>`;
+  g += `<path class="fade" d="${d}L${X(now.t).toFixed(1)},${Y(lo).toFixed(1)}L${L},${Y(lo).toFixed(1)}Z" fill="url(#ig)"/>`;
+  g += `<path class="${motion ? 'draw' : ''}" style="--len:${lineLen(pts)}" d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g += `<circle cx="${X(now.t).toFixed(1)}" cy="${Y(now.v).toFixed(1)}" r="5" fill="var(--acc)" stroke="var(--bg)" stroke-width="2.5"/>`;
+  g += `<rect id="idx-hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/><line id="idx-x" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mist)" stroke-opacity="0" stroke-dasharray="2 3"/>`;
+  box.querySelector('svg')?.remove();
+  box.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The Velocity 10 index over time, now ${now.v.toFixed(0)}">${g}</svg>`);
+  const tip = $('idx-tip'), hit = $('idx-hit'), xl = $('idx-x'), scale = () => box.clientWidth / W;
+  const move = e => { const r = box.getBoundingClientRect(), px = (e.clientX - r.left) / scale();
+    let best = s[0]; for (const p of s) if (Math.abs(X(p.t) - px) < Math.abs(X(best.t) - px)) best = p;
+    xl.setAttribute('x1', X(best.t)); xl.setAttribute('x2', X(best.t)); xl.setAttribute('stroke-opacity', '.6');
+    tip.innerHTML = `<b>${best.v.toFixed(0)}</b> · ${new Date(best.t).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} · ${best.n} car${best.n > 1 ? 's' : ''}`;
+    tip.style.left = Math.min(Math.max(X(best.t) * scale() - 70, 0), box.clientWidth - 180) + 'px'; tip.style.top = '0px'; tip.classList.add('on'); };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { tip.classList.remove('on'); xl.setAttribute('stroke-opacity', '0'); });
+}
+
+function bars() {
+  const rows = [...all].sort((a, b) => b.s.vsNew - a.s.vsNew);
+  const MIN = Math.min(0, ...rows.map(r => r.s.vsNew)), MAX = Math.max(...rows.map(r => r.s.vsNew));
+  const span = MAX - MIN, zero = 100 * (-MIN) / span;
+  $('bars').innerHTML = rows.map(({ c, s }) => { const w = 100 * Math.abs(s.vsNew) / span, left = s.vsNew >= 0 ? zero : zero - w;
+    return `<a class="bar-row" href="#${encodeURIComponent(c.ticker)}"><span class="tk">${esc(c.ticker)}</span>
+      <span class="bar-track"><span class="zero" style="left:${zero}%"></span><span class="bar-fill" data-o="${s.vsNew >= 0 ? 'left' : 'right'}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%;background:var(--${s.vsNew >= 0 ? 'up' : 'down'});transform-origin:${s.vsNew >= 0 ? 'left' : 'right'}"></span></span>
+      <span class="num ${dir(s.vsNew)}">${pct(s.vsNew)}</span></a>`; }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar-fill').forEach(b => { b.style.transform = 'scaleX(1)'; })));
+}
+
+function lanes() {
+  const box = $('lanes'), W = Math.max(300, box.clientWidth), rowH = 22, L = 64, R = 10, T = 6, B = 24, H = T + B + rowH * all.length;
+  const t0 = Math.min(...DATA.cars.map(c => D(c.msrp.date).getTime())), t1 = Date.now();
+  const X = t => L + (W - L - R) * (t - t0) / (t1 - t0);
+  let g = '';
+  const y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear();
+  for (let y = y0 + 1; y <= y1; y += (W < 420 ? 3 : 2)) { const x = X(new Date(y, 0, 1).getTime());
+    g += `<line class="gridl" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${H - B}"/><text class="axis" x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle">${y}</text>`; }
+  all.forEach(({ c }, i) => { const y = T + rowH * i + rowH / 2;
+    g += `<text class="axis" x="${L - 16}" y="${(y + 4).toFixed(1)}" text-anchor="end" style="fill:var(--acc)">${esc(c.ticker)}</text>`;
+    g += `<line x1="${X(D(c.msrp.date).getTime()).toFixed(1)}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="2"/>`;
+    g += `<circle cx="${X(D(c.msrp.date).getTime()).toFixed(1)}" cy="${y}" r="3.5" fill="var(--bg)" stroke="var(--mist)" stroke-width="1.5"/>`;
+    c.sales.forEach((s, j) => { const up = s.usd >= c.msrp.usd;
+      g += `<circle class="ln" data-c="${i}" data-s="${j}" cx="${X(D(s.date).getTime()).toFixed(1)}" cy="${y}" r="5" fill="var(--${up ? 'up' : 'down'})" stroke="var(--bg)" stroke-width="1.5" style="cursor:pointer"/>`; }); });
+  box.querySelector('svg')?.remove();
+  box.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="When each car sold">${g}</svg>`);
+  const tip = $('lane-tip'), sc = () => box.clientWidth / W;
+  box.querySelectorAll('.ln').forEach(el => { const show = () => { const c = all[+el.dataset.c].c, s = c.sales[+el.dataset.s];
+      tip.innerHTML = `<b>${esc(c.ticker)} ${money(s.usd)}</b> · ${fmtDate(s.date)}`;
+      tip.style.left = Math.min(Math.max(+el.getAttribute('cx') * sc() - 70, 0), box.clientWidth - 190) + 'px'; tip.style.top = Math.max(0, +el.getAttribute('cy') * sc() - 40) + 'px'; tip.classList.add('on'); };
+    el.addEventListener('pointerenter', show); el.addEventListener('pointerdown', show); el.addEventListener('pointerleave', () => tip.classList.remove('on')); });
+}
+
+function tiles() {
+  $('tiles').innerHTML = all.map(({ c, s }) => {
+    const pts = [{ date: c.msrp.date, usd: c.msrp.usd }, ...c.sales];
+    const t = pts.map(p => D(p.date).getTime()), v = pts.map(p => p.usd), t0 = Math.min(...t), t1 = Math.max(...t);
+    const lo = Math.min(...v) * 0.92, hi = Math.max(...v) * 1.05, W = 200, H = 64;
+    const xy = pts.map((p, i) => [4 + (W - 8) * (t[i] - t0) / (t1 - t0), H - 4 - (H - 8) * (v[i] - lo) / (hi - lo)]);
+    const ym = H - 4 - (H - 8) * (c.msrp.usd - lo) / (hi - lo), up = s.vsNew >= 0, col = `var(--${up ? 'up' : 'down'})`;
+    const d = 'M' + xy.map(p => p.map(n => n.toFixed(1)).join(',')).join('L');
+    return `<a class="card tile" href="#${encodeURIComponent(c.ticker)}">
+      <div class="tt"><span class="tk">${esc(c.ticker)}</span><span class="num ${dir(s.vsNew)}" style="font-size:12.5px">${arrow(s.vsNew)} ${pct(s.vsNew)}</span></div>
+      <div class="nm">${esc(c.model)}</div><div class="px">${money(s.last.usd)}</div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="tg${esc(c.ticker)}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" x2="${W}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="var(--mist)" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" opacity=".7"/>
+        <path d="${d}L${xy[xy.length - 1][0].toFixed(1)},${H}L${xy[0][0].toFixed(1)},${H}Z" fill="url(#tg${esc(c.ticker)})"/>
+        <path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+      </svg></a>`;
+  }).join('');
+}
+
+function front() { tape(); gauges(); indexChart(); bars(); lanes(); tiles(); board(); }
+let rz2; addEventListener('resize', () => { clearTimeout(rz2); rz2 = setTimeout(() => { if (fronted && !$('boardview').hidden) { indexChart(); lanes(); } }, 150); });
+// ---------------------------------------------------------------- every car
+// The fleet arrives after the board has painted. Jax's words stand from the Garage (2026-10-25): "I don't know all the
+// cars", so the search suggests as you type, forgives spelling, and finds a car from anywhere on the page.
+const PREVIEW = false;
+const CAT = { all: 'All', road: 'Road cars', limited: 'Limited & hypercars', 'gt-racing': 'GT racing', endurance: 'Endurance', f1: 'Formula 1', rally: 'Rally', 'one-off': 'One-offs' };
+const mkc = m => `var(--${String(m).toLowerCase()}, var(--acc))`;
+const dec = c => c.start ? Math.floor(c.start / 10) * 10 : null;
+const num = n => Number(n).toLocaleString('en-US');
+let FLEET = [], MAKES = [], H = new Map();
+const S = { make: 'all', cat: 'all', dec: 'all', sold: false, q: '', shown: 120 };
+try { Object.assign(S, JSON.parse(sessionStorage.getItem('market-fleet') || '{}'), { shown: 120, q: '' }); } catch {}
+const save = () => { try { sessionStorage.setItem('market-fleet', JSON.stringify({ make: S.make, cat: S.cat, dec: S.dec, sold: S.sold })); } catch {} };
+// Forgiving search (Jax, 2026-10-25: "Bugatti Chiron Pure Sport" found nothing; Bugatti spells it "Pur"). Accents
+// fold away (huracan = Huracán), spacing and dashes do not matter (lp640 = LP 640-4), and a word of four letters or more
+// may be one letter off (two at eight or more): missing, extra, wrong or swapped. Every word typed must match.
+const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[“”"'’`]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim();
+const ixOf = t => { const f = fold(t); return { f, w: f.split(' '), flat: f.replace(/ /g, '') }; };
+function dl(a, b) {
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[m][n];
+}
+// How well one typed word matches: 3 a whole word, 2 the start of a word, 1 anywhere, 0.5 one letter off, 0 not at all.
+function wordScore(ix, q) {
+  if (ix.w.includes(q)) return 3;
+  if (ix.w.some(x => x.startsWith(q))) return 2;
+  if (ix.f.includes(q) || ix.flat.includes(q)) return 1;
+  if (q.length >= 4) { const lim = q.length >= 8 ? 2 : 1;
+    if (ix.w.some(x => x.length >= 3 && Math.min(dl(x, q), dl(x.slice(0, q.length), q)) <= lim)) return 0.5; }
+  return 0;
+}
+// 0 = not a match; otherwise higher is closer. A word found in the name always outweighs one found only in the
+// rest of the entry, and among equals the shorter name wins ("918 Spyder" before "918 Spyder Concept").
+function searchScore(nameIx, allIx, words) {
+  let s = 0;
+  for (const q of words) { const n = wordScore(nameIx, q), a = n ? 0 : wordScore(allIx, q); if (!n && !a) return 0; s += n ? 3 * n : Math.min(a, 0.5); }
+  return s - 0.01 * nameIx.len;
+}
+// A word that is the car's ticker opens that car first: "SVJ" is the board's SVJ, not the Roadster.
+const scoreCar = (c, words) => { const x = H.get(c.id), v = searchScore(x.name, x.all, words); return v && c.ticker && words.includes(c.ticker.toLowerCase()) ? v + 6 : v; };
+const pick = k => FLEET.filter(c => (k === 'make' || S.make === 'all' || c.make === S.make) && (k === 'cat' || S.cat === 'all' || c.category === S.cat)
+  && (k === 'dec' || S.dec === 'all' || dec(c) === +S.dec) && (k === 'sold' || !S.sold || c.sales)
+  && (!S.q || scoreCar(c, fold(S.q).split(' ').filter(Boolean)) > 0));
+const last = c => c.sales[c.sales.length - 1];
+const vsNew = c => (last(c).usd - c.msrp.usd) / c.msrp.usd;
+const hrefOf = c => '#' + encodeURIComponent(c.ticker || c.id);
+function rail(c) {
+  if (!c.sales || !c.sales.length) return `<div class="rail none">${c.researched ? 'No public sale found' : 'Not researched yet'}</div>`;
+  if (!c.msrp) return `<div class="rail"><b>${money(last(c).usd)}</b><span class="flat">last sale</span></div>`;
+  const v = vsNew(c);
+  return `<div class="rail"><b>${money(last(c).usd)}</b><span class="${dir(v)}">${arrow(v)} ${pct(v)}<small>vs new</small></span></div>`;
+}
+const photoOf = c => `<div class="ph">${c.photos ? `<img src="${esc(c.photos[0].thumb)}" alt="${esc(c.make + ' ' + c.name)}" loading="lazy" decoding="async">${c.photo_match === 'family' ? '<span class="fm">Family photo</span>' : c.photo_match === 'render' ? '<span class="fm">Studio render</span>' : ''}` : '<span class="noph">No photo yet</span>'}</div>`;
+const card = c => `<a class="fc" href="${hrefOf(c)}" style="--mk:${mkc(c.make)}">${c.ticker ? `<span class="tkc">${esc(c.ticker)}</span>` : c.unconfirmed ? '<span class="unc">unconfirmed</span>' : ''}${photoOf(c)}
+  <div class="tx"><span class="mk">${esc(c.make)}${c.family && c.family !== c.name ? ' · ' + esc(c.family) : ''}</span><b class="nm">${esc(c.name)}</b><span class="yr">${esc(c.years || '')}</span>
+  ${c.power || c.top_speed ? `<div class="st">${c.power ? `<span><em>Power</em>${esc(c.power.split(' (')[0])}</span>` : ''}${c.top_speed ? `<span><em>Top speed</em>${esc(c.top_speed.split(' (')[0])}</span>` : ''}</div>` : ''}</div>
+  ${rail(c)}</a>`;
+function counts() {
+  const race = FLEET.filter(c => ['gt-racing', 'endurance', 'f1', 'rally'].includes(c.category)).length;
+  $('counts').innerHTML = `<span><b>${num(FLEET.length)}</b>cars</span><span><b>${MAKES.length}</b>makes</span><span><b>${num(race)}</b>race cars</span><span><b>${FLEET.filter(c => c.sales).length}</b>with a real sale</span>`;
+}
+function controls() {
+  const mk = pick('make');
+  $('makes').innerHTML = ['all', ...MAKES].filter(m => m === 'all' || m === S.make || mk.some(c => c.make === m)).map(m => `<button data-make="${esc(m)}" aria-pressed="${S.make === m}">${m === 'all' ? '' : `<i style="background:${mkc(m)}"></i>`}${m === 'all' ? 'All makes' : esc(m)} <span>${num(m === 'all' ? mk.length : mk.filter(c => c.make === m).length)}</span></button>`).join('');
+  const ct = pick('cat'), so = pick('sold').filter(c => c.sales).length;
+  $('cats').innerHTML = `<button class="sold" data-sold="1" aria-pressed="${S.sold}">With a real sale<span>${so}</span></button>` + Object.keys(CAT).map(k => { const n = k === 'all' ? ct.length : ct.filter(c => c.category === k).length;
+    return (n || k === S.cat) ? `<button data-cat="${k}" aria-pressed="${S.cat === k}">${CAT[k]}<span>${num(n)}</span></button>` : ''; }).join('');
+  const dc = pick('dec'), ds = [...new Set(dc.map(dec).filter(Boolean))].sort((a, b) => b - a);
+  $('decs').innerHTML = `<button data-dec="all" aria-pressed="${S.dec === 'all'}">Every decade</button>` + ds.map(d => `<button data-dec="${d}" aria-pressed="${S.dec == d}">${d}s<span>${dc.filter(c => dec(c) === d).length}</span></button>`).join('');
+}
+function list() {
+  const cars = pick(), shown = cars.slice(0, S.shown);
+  if (!cars.length) { $('list').innerHTML = '<div class="fempty">No car matches that. Try fewer filters.</div>'; return; }
+  let html = '', d0, buf = [];
+  const flush = () => { if (buf.length) html += `<div class="fgrid">${buf.join('')}</div>`; buf = []; };
+  for (const c of shown) { const d = dec(c);
+    if (d !== d0) { flush(); const n = cars.filter(x => dec(x) === d).length; html += `<div class="dec">${d ? d + 's' : 'Year unknown'}<span>${num(n)} car${n === 1 ? '' : 's'}</span></div>`; d0 = d; }
+    buf.push(card(c)); }
+  flush();
+  if (cars.length > shown.length) html += `<button class="more" id="more">Show ${Math.min(120, cars.length - shown.length)} more of ${num(cars.length - shown.length)}</button>`;
+  $('list').innerHTML = html;
+}
+function render() { controls(); list(); save(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-make],[data-cat],[data-dec],[data-sold],#more'); if (!b) return;
+  if (b.id === 'more') { S.shown += 120; list(); return; }
+  if (b.dataset.make) S.make = b.dataset.make; if (b.dataset.cat) S.cat = b.dataset.cat; if (b.dataset.dec) S.dec = b.dataset.dec;
+  if (b.dataset.sold) S.sold = !S.sold;
+  S.shown = 120; render();
+});
+function walks() {
+  const w = FLEET.filter(c => c.story).sort((a, b) => a.story.n - b.story.n);
+  $('walks').innerHTML = w.length ? `<div class="dec">Take the walk<span>${w.length} cars, scroll by scroll</span></div><div class="walks">${w.map(c => `<a href="${hrefOf(c)}"><img src="${esc(c.story.cover)}" alt="${esc(c.make + ' ' + c.name)}" loading="lazy"><span><em>${esc(c.make)}</em><b>${esc(c.name)}</b></span></a>`).join('')}</div>` : '';
+}
+let fleetP;
+function loadFleet() {
+  fleetP = fetch('fleet.json').then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(d => {
+    FLEET = d.cars;
+    MAKES = [...new Set(FLEET.map(c => c.make))].sort((a, b) => FLEET.filter(c => c.make === b).length - FLEET.filter(c => c.make === a).length);
+    H = new Map(FLEET.map(c => [c.id, { name: { ...ixOf(`${c.make} ${c.name} ${c.ticker || ''}`), len: ixOf(`${c.make} ${c.name}`).w.length }, all: ixOf([c.name, c.make, c.family, c.engine, c.years, ...(c.drivers || []), ...(c.achievements || [])].join(' ')) }]));
+    counts(); walks(); render();
+  }).catch(() => {
+    $('list').innerHTML = '<div class="fempty">Every car did not load. <button class="more" id="fleet-retry">Try again</button></div>';
+    $('fleet-retry').onclick = () => { $('list').innerHTML = '<div class="fempty">Loading every car…</div>'; loadFleet().then(() => { if (location.hash) { shown = null; route(); } }); };
+    return Promise.reject();
+  });
+  fleetP.catch(() => {});
+  return fleetP;
+}
+// Suggestions as you type: the closest eight across every car, whatever the filters, each with its photo and its price
+// if it has one. Arrow keys move, Enter opens, Escape closes; the grid filters underneath.
+let SG = [], SA = -1, qt;
+function suggest() {
+  const words = fold($('q').value).split(' ').filter(Boolean), box = $('sugg');
+  if (!words.length) { box.hidden = true; $('q').setAttribute('aria-expanded', 'false'); return; }
+  const sc = [];
+  for (const c of FLEET) { const v = scoreCar(c, words); if (v) sc.push([v, c]); }
+  sc.sort((a, b) => b[0] - a[0]); SG = sc.slice(0, 8).map(x => x[1]); SA = -1;
+  box.innerHTML = !FLEET.length ? '<div class="no">Loading every car…</div>' : SG.length ? `<div class="hd">${sc.length > 8 ? `Closest 8 of ${sc.length}` : sc.length === 1 ? 'One match' : sc.length + ' matches'}</div>` + SG.map((c, i) =>
+    `<a href="${hrefOf(c)}" role="option" id="sg${i}" aria-selected="false" style="--mk:${mkc(c.make)}"><span class="t">${c.photos ? `<img src="${esc(c.photos[0].thumb)}" alt="" loading="lazy">` : ''}</span><span style="min-width:0"><b>${esc(c.make)} ${esc(c.name)}</b><small>${esc(c.years || '')}${c.sales ? ` · <span class="num">${money(last(c).usd)}</span>` : c.category ? ' · ' + CAT[c.category] : ''}</small></span></a>`).join('')
+    + (sc.length > 8 ? `<a class="allm" href="#fleet">See all ${sc.length} in Every car ↓</a>` : '')
+    : '<div class="no">Nothing close. Try fewer words, or just the model, like "Chiron" or "F40".</div>';
+  box.hidden = false; $('q').setAttribute('aria-expanded', 'true');
+}
+function sgMove(d) { if (!SG.length) return; SA = (SA + d + SG.length) % SG.length;
+  $('sugg').querySelectorAll('a[role=option]').forEach((a, i) => a.setAttribute('aria-selected', i === SA)); $('q').setAttribute('aria-activedescendant', 'sg' + SA);
+  $('sg' + SA)?.scrollIntoView({ block: 'nearest' }); }
+$('q').addEventListener('input', () => { suggest(); clearTimeout(qt); qt = setTimeout(() => { S.q = $('q').value.trim().toLowerCase(); S.shown = 120; if (FLEET.length) { controls(); list(); } }, 120); });
+$('q').addEventListener('focus', () => { if ($('q').value.trim()) suggest(); });
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); sgMove(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); sgMove(-1); }
+  else if (e.key === 'Enter' && SG.length && !$('sugg').hidden) { e.preventDefault(); location.hash = hrefOf(SG[Math.max(SA, 0)]).slice(1); $('sugg').hidden = true; $('q').blur(); }
+  else if (e.key === 'Escape') { $('sugg').hidden = true; $('q').setAttribute('aria-expanded', 'false'); }
+});
+$('sugg').addEventListener('click', () => { $('sugg').hidden = true; });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.sbox')) $('sugg').hidden = true; });
+
+// ---------------------------------------------------------------- one car
+const NOTE = 'Prices are what each auction reported. Some include the buyer’s fee and some don’t, so two sales a few weeks apart can differ by a few percent for that reason alone.';
+const CHART_MIN = 5;
+const andList = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} or ${a[a.length - 1]}`;
+const orig = x => new Intl.NumberFormat('en-US', { style: 'currency', currency: x.currency, maximumFractionDigits: 0 }).format(x.amount);
+function header(r) {
+  const tk = $('c-tk'); tk.hidden = !r.ticker; tk.style.display = r.ticker ? '' : 'none'; tk.textContent = r.ticker || '';
+  $('c-head').style.setProperty('--mk', mkc(r.make));
+  $('c-mk').textContent = r.make + (r.family && r.family !== r.name ? ' · ' + r.family : '');
+  $('c-name').textContent = r.name;
+  $('c-sub').innerHTML = `${esc(r.years || '')}${r.years ? ' · ' : ''}<span class="tag ${r.category}">${CAT[r.category]}</span>${r.unconfirmed ? ' · <span style="color:var(--faint)">not confirmed yet</span>' : ''}`;
+  $('c-big').hidden = !(r.sales && r.sales.length);
+  if (!r.sales || !r.sales.length) return;
+  $('c-px').textContent = money(last(r).usd);
+  if (r.msrp) { const s = stats(r);
+    $('c-chg').innerHTML = `<span class="${dir(s.sinceLast)}">${arrow(s.sinceLast)} ${pct(s.sinceLast)}</span> <small>${s.sinceLabel}</small> &nbsp; <span class="${dir(s.vsNew)}">${arrow(s.vsNew)} ${pct(s.vsNew)}</span> <small>vs new</small>`; }
+  else $('c-chg').innerHTML = `<small>last sale, ${fmtDate(last(r).date)}</small>`;
+}
+function gallery(r) {
+  const P = r.photos || [];
+  const cap = p => p.render ? '<span>Velocity studio render</span>' : `<span>Photo: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.author)}</a></span><span>${p.license_url ? `<a href="${esc(p.license_url)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license)} · Wikimedia Commons</span>`;
+  $('c-photo').innerHTML = P.length ? `<figure class="shot"><img id="shot" src="${esc(P[0].large)}" alt="${esc(r.make + ' ' + r.name)}"><figcaption id="cap">${cap(P[0])}</figcaption></figure>
+    ${P.length > 1 ? `<div class="thumbs">${P.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}"><img src="${esc(p.thumb)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    ${r.photo_match === 'family' ? `<p class="pnote">This photo is the ${esc(r.family || r.make)} family. Nobody has found a free photo of this exact car yet. Find one with an open licence and it goes on the page.</p>` : ''}
+    ${r.photo_match === 'render' && !r.story ? `<p class="pnote">This is a Velocity studio render, not a photograph, so details may differ from the real car. Find a free photo showing its front and it goes on the page.</p>` : ''}`
+    : `<p class="pnote">No free photo of this car yet. Find one with an open licence (Wikimedia Commons has thousands) and it goes on the page.</p>`;
+  $('c-photo').querySelectorAll('.thumbs button').forEach(b => b.onclick = () => { const p = P[+b.dataset.p];
+    $('shot').src = p.large; $('cap').innerHTML = cap(p); $('c-photo').querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+}
+function about(r) {
+  const stat = (k, v) => `<div class="stat"><em>${k}</em><b class="${v ? '' : 'no'}">${v ? esc(v) : 'Not found yet'}</b></div>`;
+  $('c-about').innerHTML = `${r.why ? `<p class="why">${esc(r.why)}</p>` : ''}
+    <div class="stats">${stat('Engine', r.engine)}${stat('Power', r.power)}${stat('Top speed', r.top_speed)}${stat('Acceleration', r.accel)}${stat('Built', r.built)}</div>
+    ${r.story ? `<a class="walkgo" href="${esc(r.story.page)}"><b>Take the walk</b><span>${esc(r.story.tagline)}</span></a>` : ''}`;
+}
+// Sites we can't read still have sales worth seeing, so every car points at them. A search, because we can't test their own addresses.
+function more(r) {
+  const q = `${r.make} ${r.name.replace(/\s*\(.*?\)/g, '')}`;
+  const go = (label, site) => `<a class="parentgo" href="https://www.google.com/search?q=${encodeURIComponent(`site:${site} ${q}`)}" target="_blank" rel="noopener">${label} ↗</a>`;
+  return `<div class="more"><h3>See more sales</h3><p>These open a search on another site. Sales there aren't in our numbers unless we've listed them above.</p>${go('Bring a Trailer', 'bringatrailer.com')}${go('Classic.com', 'classic.com')}</div>`;
+}
+function prices(r) {
+  $('c-more').innerHTML = more(r);
+  const has = r.sales && r.sales.length, ath = has && r.sales.reduce((m, x) => x.usd > m.usd ? x : m, r.sales[0]);
+  $('c-priced').hidden = !has; $('c-nosale').hidden = !!has;
+  const R = r.researched, big = R ? ['Bring a Trailer', 'Mecum'].filter(x => R.missed.includes(x)) : [];
+  const missed = big.length ? `Some auction sites, including ${big.join(' and ')}, could not be checked, so there may be more.` : '';
+  if (!has) {
+    const looked = R && R.looked.length ? `We looked at ${andList(R.looked)} and found no public sale of this exact car.` : 'We found no public sale of this exact car.';
+    $('c-nosale').innerHTML = `<div class="nosale"><h3>${R ? 'No public sale found' : 'Not researched yet'}</h3><p>The Market only shows what someone really paid, with a source to prove it. ${R ? `${looked} ${missed}` : "This car's sales have not been researched yet, so it has no price here."}</p>${r.msrp ? `<p>Price when new: <b>${full(r.msrp.usd)}</b> in ${fmtYear(r.msrp.date)}. <a href="${esc(r.msrp.source)}" target="_blank" rel="noopener" style="color:var(--acc)">Source ↗</a></p>` : ''}<button type="button" id="c-found">Found a real sale? Send it</button></div>`;
+    $('c-found').onclick = () => { caseOpen('Change it', 'Where and when it sold, what it sold for, and the link…'); };
+    cur = null; return;
+  }
+  // A line through two or three sales of different cars would claim a trend nobody can see yet. The ten keep theirs.
+  const charted = !r.sold_under && (r.ticker || r.sales.length >= CHART_MIN);
+  $('c-chartbox').hidden = !charted; $('c-explain').hidden = !charted;
+  $('c-leg-new').hidden = !r.msrp;
+  $('c-last').innerHTML = r.sold_under
+    ? `These are the ${esc(r.name)} sales we have. Its own price when new has not been found, so there is no chart yet. <a href="#${encodeURIComponent(r.sold_under)}" style="color:var(--acc)">See the ${esc(r.sold_under)} chart →</a>`
+    : `Last sale: <b>${full(last(r).usd)}</b> · ${fmtDate(last(r).date)} · ${esc(last(r).venue)}${r.msrp ? ` &nbsp;·&nbsp; New: <b>${full(r.msrp.usd)}</b>${r.msrp.converted ? ' (converted from euros)' : ''}` : ''}${charted ? '' : ` &nbsp;·&nbsp; A chart needs at least ${CHART_MIN} sales.`}`;
+  $('c-sales').innerHTML = [...r.sales].reverse().map(x => `<tr><td class="num">${fmtDate(x.date)}</td><td class="num">${full(x.usd)}${x.usd === ath.usd && r.sales.length > 1 ? ' <span style="color:var(--acc)">· high</span>' : ''}${x.fx ? `<small class="orig">${orig(x)}</small>` : ''}</td><td><a href="${esc(x.source)}" target="_blank" rel="noopener">${esc(x.venue)} ↗</a></td><td class="hide-s"><span class="w">${esc(tidy(x.what))}</span></td></tr>`).join('')
+    + (r.msrp ? `<tr><td class="num">${fmtYear(r.msrp.date)}</td><td class="num">${full(r.msrp.usd)}</td><td><a href="${esc(r.msrp.source)}" target="_blank" rel="noopener">New (MSRP) ↗</a></td><td class="hide-s"><span class="w">The price when it first went on sale${r.msrp.converted ? ', converted from euros; Bugatti never set a US price' : ''}</span></td></tr>` : '');
+  $('c-note').textContent = [NOTE, r.sales.some(x => x.fx) ? 'Sales in other currencies are converted to dollars at the European Central Bank rate for that date.' : '', missed].filter(Boolean).join(' ');
+  cur = charted ? r : null;
+  if (cur) setRange(range);
+}
+function story(r) {
+  const li = a => a && a.length ? `<ul class="l">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  $('c-story').innerHTML = `${r.facts && r.facts.length ? `<h3>Worth knowing</h3>${li(r.facts)}` : ''}
+    ${r.achievements && r.achievements.length ? `<h3>What it won</h3>${li(r.achievements)}` : ''}
+    ${r.drivers && r.drivers.length ? `<h3>Who drove it</h3><p style="margin:0;color:var(--mist)">${r.drivers.map(esc).join(' · ')}</p>` : ''}
+    ${r.gaps && r.gaps.length ? `<h3>Still to find out</h3><div class="gaps"><p>Nobody has pinned these down yet. Find one with a solid source and it goes on the page.</p>${li(r.gaps)}</div>` : ''}
+    ${r.sources && r.sources.length ? `<h3>Where this comes from</h3><ul class="l src">${r.sources.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a></li>`).join('')}</ul>` : ''}`;
+}
+function family(r) {
+  $('c-fam').innerHTML = '';
+  fleetP.then(() => { if (shownId !== r.id) return;
+    const fam = r.family ? FLEET.filter(x => x.make === r.make && x.family === r.family && x.id !== r.id).slice(0, 12) : [];
+    $('c-fam').innerHTML = fam.length ? `<div class="fam"><h3>Same family</h3><div class="fgrid">${fam.map(card).join('')}</div></div>` : ''; }).catch(() => {});
+}
+let caseV = '', caseReady = () => {};
+function caseOpen(v, hint) {
+  caseV = v; $('case').querySelectorAll('.opts button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v));
+  if (hint) $('case-t').placeholder = hint;
+  caseReady(); $('case').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('case-t').focus({ preventScroll: true });
+}
+function caseBox(r) {
+  caseV = '';
+  $('case').innerHTML = `<h3>${r.unconfirmed ? 'Should this one be here?' : 'Make the case'}</h3>
+    <p>${r.unconfirmed ? 'Nobody could confirm this car exists as listed. Keep it, cut it or fix it, and say why.' : 'Think something here is wrong, missing, or does not belong? Say so, and say why.'}</p>
+    <div class="opts">${['Keep it', 'Cut it', 'Change it'].map(o => `<button type="button" data-v="${o}" aria-pressed="false">${o}</button>`).join('')}</div>
+    <textarea id="case-t" maxlength="1500" placeholder="Your reason, and where you found it if you can…"></textarea>
+    <button class="send" id="case-go" type="button" disabled>Save to my case log</button><span class="msg" id="case-m"></span>`;
+  caseReady = () => { $('case-go').disabled = !caseV || $('case-t').value.trim().length < 3; };
+  $('case').querySelectorAll('.opts button').forEach(b => b.onclick = () => { caseV = b.dataset.v;
+    $('case').querySelectorAll('.opts button').forEach(x => x.setAttribute('aria-pressed', x === b)); caseReady(); });
+  $('case-t').oninput = caseReady;
+  $('case-go').onclick = async () => {
+    // Exact wording: this line reached Mr. Sharp from the Garage, and whatever reads it keeps working.
+    const text = `Registry · ${r.make} ${r.name} (${r.id}) · ${caseV}: ${$('case-t').value.trim()}`;
+    if (PREVIEW) { $('case-m').textContent = 'Preview: this did not send. It would say: ' + text; return; }
+    $('case-go').disabled = true; $('case-m').textContent = 'Sending…';
+    const res = await fetch('/api/steve/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => null);
+    if (res && res.ok) { $('case-m').textContent = 'Saved to your case log. Home page → Save my data keeps it.'; $('case-t').value = ''; caseV = '';
+      $('case').querySelectorAll('.opts button').forEach(x => x.setAttribute('aria-pressed', 'false')); }
+    else { $('case-m').textContent = res && res.status === 429 ? 'One moment, then try again.' : 'That did not send. Try again in a minute.'; $('case-go').disabled = false; }
+  };
+}
+let shownId = null;
+function carPage(r) {
+  shownId = r.id;
+  document.title = `${r.make} ${r.name} · The Market · Velocity`;
+  $('boardview').hidden = true; $('carview').hidden = false;
+  header(r); gallery(r); about(r); prices(r); story(r); family(r); caseBox(r);
+  scrollTo(0, 0);
+}
+const asRec = c => ({ ...c.rec, ticker: c.ticker, msrp: c.msrp, sales: c.sales });
+let fronted = false, boardY = 0, shown = null;
+function showBoard(h) {
+  cur = null; shownId = null; document.title = 'The Market · Velocity';
+  $('boardview').hidden = false; $('carview').hidden = true;
+  if (!fronted) { fronted = true; front(); }
+  if (h === 'fleet') $('fleet').scrollIntoView(); else scrollTo(0, boardY);
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === shown && h) return;
+  if (!$('boardview').hidden && fronted) boardY = scrollY;
+  shown = h;
+  if (!h || h === 'fleet') { if (h === 'fleet') shown = null; return showBoard(h); }
+  const t = DATA.cars.find(x => x.ticker === h || x.id === h);
+  if (t) return carPage(asRec(t));
+  fleetP.then(() => { if (shown !== h) return; const r = FLEET.find(x => x.id === h); r ? carPage(r) : showBoard(''); }).catch(() => { if (shown === h) showBoard('fleet'); });
+}
+$('back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname); shown = null; route(); });
+addEventListener('hashchange', route); addEventListener('popstate', route);
+$('hcounts').innerHTML = `<span><b>${num(DATA.counts.cars)}</b>cars</span><span><b>${DATA.counts.makes}</b>makes</span><span><b>${DATA.counts.priced}</b>with a real sale</span><span><b>${DATA.counts.sales}</b>real sales</span>`;
+loadFleet(); route();
+</script>
+</body></html>

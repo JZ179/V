@@ -1,0 +1,26 @@
+{
+  // Velocity in GitHub Codespaces. Create one with Code → Codespaces → "…" → "New with options"
+  // so GitHub asks for the keys below in its own secure boxes.
+  "name": "Velocity",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+
+  // Run the site with: python3 tools/serve.py   (Codespaces opens port 8080 for you)
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Velocity site", "onAutoForward": "openPreview" }
+  },
+
+  // Keys never go in the repo (it's public). GitHub asks for these when you create the codespace,
+  // keeps them as your Codespaces secrets, and hands them to the codespace as environment variables.
+  "secrets": {
+    "CLOUDFLARE_ACCOUNT_ID": {
+      "description": "Your Cloudflare account ID, from the Cloudflare dashboard. See TOOLKIT.md."
+    },
+    "CLOUDFLARE_API_TOKEN": {
+      "description": "A NEW Cloudflare API token with only: Cloudflare Pages Edit, Access: Apps and Policies Edit, Account Settings Read. Never one that has been pasted or committed anywhere."
+    }
+  }
+}

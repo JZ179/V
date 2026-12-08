@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Find Your Lane · Velocity</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  :root{--bg:#0b1020;--panel:#141b30;--line:#26314f;--ink:#e8ecf3;--mist:#9aabd0;--faint:#6b7796;
+    --acc:#f2760c;--good:#3effa0;
+    --sans:"Inter",system-ui,sans-serif;--disp:"Syne",sans-serif;--mono:"DM Mono",monospace;--serif:"Fraunces",Georgia,serif;
+    --ease:cubic-bezier(.22,1,.36,1);}
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:radial-gradient(120% 80% at 50% -8%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 55%),var(--bg);
+    background-attachment:fixed;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh;
+    padding:max(20px,env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom))}
+  .shell{max-width:760px;margin:0 auto}
+  .crumb{display:flex;align-items:center;gap:10px;margin:2px 2px 2px;flex-wrap:wrap}
+  .crumb a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .crumb a:hover{color:var(--ink);border-color:var(--acc)}
+  header{margin:16px 2px 4px}
+  .k{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(32px,7.5vw,54px);line-height:.92;margin:8px 0 0}
+  .tag{color:var(--mist);font-family:var(--serif);font-style:italic;font-size:16.5px;margin-top:11px;max-width:52ch;line-height:1.5}
+
+  /* progress */
+  .bar{height:3px;background:var(--line);border-radius:999px;margin:22px 2px 6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:999px;transition:width .45s var(--ease)}
+  .step{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 2px}
+
+  /* question */
+  .q{margin-top:20px;animation:rise .42s var(--ease)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .q h2{font-family:var(--disp);font-weight:800;font-size:clamp(21px,4.4vw,27px);line-height:1.18;margin:0 0 4px}
+  .sect{color:var(--faint);font-family:var(--serif);font-style:italic;font-size:15px;margin:0 0 12px;line-height:1.5}
+  .mine{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:999px;padding:3px 9px;margin-bottom:10px}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .opt{background:rgba(13,19,34,.55);border:1px solid var(--line);border-radius:14px;padding:14px 20px;color:var(--ink);
+    font-family:var(--sans);font-size:16px;font-weight:600;cursor:pointer;transition:transform .12s var(--ease),border-color .18s,background .18s}
+  .opt:hover{border-color:var(--acc);background:rgba(242,118,12,.09)}
+  .opt:active{transform:translateY(1px)}
+  .opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+  .opt .pen{opacity:.75;margin-left:7px}
+
+  .follow{margin-top:14px;animation:rise .32s var(--ease)}
+  .follow label{display:block;font-family:var(--serif);font-style:italic;color:var(--mist);font-size:15.5px;margin-bottom:8px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .fld{flex:1;min-width:180px;background:rgba(13,19,34,.7);border:1px solid var(--line);border-radius:13px;
+    padding:13px 15px;color:var(--ink);font:inherit;font-size:16px;outline:none}
+  .fld:focus{border-color:var(--acc)}
+  .go{background:var(--acc);color:#0b1020;border:none;border-radius:13px;padding:13px 24px;
+    font-family:var(--disp);font-weight:800;font-size:15.5px;cursor:pointer;flex:none}
+  .go:active{transform:translateY(1px)}
+  .skip{background:none;border:none;color:var(--faint);font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;cursor:pointer;padding:13px 4px}
+  .skip:hover{color:var(--mist)}
+  .said{color:var(--good);font-family:var(--mono);font-size:12px;margin-top:11px}
+
+  /* result */
+  .res{animation:rise .5s var(--ease)}
+  .lane{background:linear-gradient(158deg,color-mix(in srgb,var(--acc) 13%,transparent),rgba(20,27,48,.6));
+    border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:22px;padding:24px 22px;margin-top:8px}
+  .lane .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+  .lane h2{font-family:var(--disp);font-weight:800;font-size:clamp(34px,8.5vw,52px);line-height:.94;margin:8px 0 0}
+  .lane .long{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:7px}
+  .lane p{color:var(--mist);font-size:16px;line-height:1.62;margin:15px 0 0}
+  .because{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
+  .because .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .because ul{margin:0;padding-left:19px;color:var(--mist);font-size:14.8px;line-height:1.66}
+
+  h3.sec{font-family:var(--disp);font-weight:800;font-size:22px;margin:30px 2px 4px}
+  .sub{color:var(--faint);font-size:14.5px;margin:0 2px 14px;line-height:1.55}
+  .alt{background:rgba(20,27,48,.5);border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:12px}
+  .alt h4{font-family:var(--disp);font-weight:800;font-size:19.5px;margin:0}
+  .alt .why{color:var(--ink);font-size:15px;line-height:1.6;margin-top:10px}
+  .alt .why b{color:var(--acc);font-weight:700}
+  .alt .blurb{color:var(--faint);font-size:14px;line-height:1.55;margin-top:9px}
+
+  .move{background:rgba(62,255,160,.07);border:1px solid color-mix(in srgb,var(--good) 30%,var(--line));
+    border-radius:18px;padding:19px;margin-top:8px}
+  .move .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--good)}
+  .move p{color:var(--ink);font-size:15.5px;line-height:1.6;margin:10px 0 0}
+  .move p+p{color:var(--mist);font-size:14.5px;margin-top:10px}
+
+  .again{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+  .ghost{background:none;border:1px solid var(--line);color:var(--mist);border-radius:13px;padding:12px 20px;
+    font-family:var(--disp);font-weight:700;font-size:14.5px;cursor:pointer}
+  .ghost:hover{border-color:var(--acc);color:var(--ink)}
+</style></head>
+<body><div class="shell">
+  <div class="crumb"><a href="/">&larr; Dashboard</a><a href="/line/">Ask Gideon</a></div>
+  <header>
+    <div class="k">Velocity</div>
+    <h1>Find Your Lane</h1>
+    <div class="tag" id="tag">A few quick taps and you will know which car culture fits you &mdash;
+      and the others worth a look that you probably have not tried.</div>
+  </header>
+
+  <div class="bar"><i id="fill"></i></div>
+  <div class="step" id="step"></div>
+  <div id="stage"></div>
+</div>
+<script>
+var CFG = {"cultures":[{"id":"jdm","name":"JDM","long":"Japanese performance","blurb":"Japanese cars built to be tuned. Supras, Silvias, Civics, GT-Rs — usually turbocharged, usually modified, and the modifying is half the point.","attrs":{"speed":3,"craft":3,"street":3,"modern":2,"meet":2,"sound":2,"looks":2},"hooks":{"speed":"built to make big power out of small engines, and people chase the numbers hard","craft":"almost nothing stays stock. The scene is built around what you did to it yourself","street":"it lives on real roads and at night meets far more than on a circuit","modern":"80s through today, and the newer stuff is genuinely quick","meet":"night meets and takeovers are where the scene actually gathers","sound":"turbo spool, blow-off and a high-revving four or six — a different kind of loud from a V8","looks":"wide arches, aggressive aero and wheel fitment that people argue about for hours"},"start":"Pick one car and learn it properly — a Silvia, a Supra, an Integra. Knowing one car deeply beats knowing ten shallowly.","film":"Build progress. JDM people will watch a twelve-part series on one engine swap and ask for part thirteen."},{"id":"muscle","name":"Muscle","long":"American muscle","blurb":"Big American engines in relatively simple cars. Mustangs, Camaros, Challengers, Chargers. Straight-line power and a sound you feel in your chest.","attrs":{"sound":3,"speed":3,"classic":3,"street":2,"looks":2,"craft":2,"show":2},"hooks":{"sound":"a big V8 at idle is the whole argument. Nothing else sounds like it","speed":"straight-line speed above everything — this is where drag racing lives","classic":"the 60s and 70s cars are the heart of it and still the ones people want","street":"made for long roads and short bursts rather than for corners","looks":"long hood, short deck, and a shape that reads as a muscle car from a block away","craft":"simple engines with room to work — a good place to actually learn what parts do","show":"cruise-ins and local shows are a big part of owning one"},"start":"Learn what the engine sizes mean — 302, 350, 383, 426. The numbers come up constantly and they are easy once someone explains them.","film":"Cold starts and rev clips do numbers on their own, but the ones that last are the ones where you explain what the engine actually is."},{"id":"euro","name":"Euro","long":"European performance","blurb":"German and Italian engineering — BMW, Audi, Porsche, VW. Precision, balance and a car that feels expensive to drive, even the cheap ones.","attrs":{"looks":3,"modern":3,"craft":2,"street":2,"track":2,"speed":2},"hooks":{"looks":"restraint rather than flash. Clean lines, good stance, nothing shouted","modern":"the newest tech usually shows up here first","craft":"a deep tuning scene, especially VW and BMW, though the engineering is less forgiving of guesswork","street":"the kind of car that makes an ordinary drive to the shop feel like something","track":"built to corner, not just to go fast in a straight line","speed":"quick in a way that hides how quick it is until you look at the speedometer"},"start":"Ride in something rear-wheel-drive and balanced before you decide. Euro is about how a car feels, and that does not come across in photos.","film":"Driving footage and interiors. This is the scene where the details and the feel are the story, not the power figure."},{"id":"drift","name":"Drift","long":"Drifting","blurb":"Deliberately breaking traction and holding the car sideways through a corner, with control. Judged on line, angle and commitment.","attrs":{"craft":3,"track":3,"sound":2,"speed":2,"street":2,"meet":2},"hooks":{"craft":"you will break things and fix things constantly. Drifters are some of the best mechanics in car culture by necessity","track":"the whole sport happens at events — this is not a street thing if you are doing it right","sound":"engines held at the limit for a full lap, and tyre smoke you can hear","speed":"less about top speed, more about control right at the edge of losing it","street":"the cars are usually road-legal and driven there, which keeps it accessible","meet":"a small, tight community where people help each other, because everyone breaks something eventually"},"start":"Go watch a local event before anything else. Drifting on video and drifting fifteen feet away are two different experiences.","film":"Track days and failures. Drift audiences want the runs that did not work as much as the ones that did."},{"id":"offroad","name":"Off-Road","long":"Off-road and overlanding","blurb":"Trucks, Jeeps and 4x4s built to leave the pavement. Rock crawling, trails, and overlanding — going somewhere remote and camping out of the vehicle.","attrs":{"trail":3,"craft":3,"modern":2,"meet":2},"hooks":{"trail":"the entire point is going where the roads stop","craft":"suspension, armour, recovery gear — almost everything is something you fit yourself","modern":"modern 4x4s are hugely capable straight out of the box, which makes this an easy scene to start in","meet":"nobody wheels alone. You go in a group because you will need someone to pull you out"},"start":"Find out where people legally wheel near you. Off-road is the one scene where knowing the places matters as much as knowing the vehicles.","film":"Recoveries and trail runs. The moment something goes wrong and the group sorts it out is the whole genre."},{"id":"rally","name":"Rally","long":"Rally and rallycross","blurb":"Racing flat-out on gravel, dirt and snow, against the clock. Subarus, Evos, Fiestas — all-wheel drive, huge suspension travel, and a co-driver reading the road ahead.","attrs":{"trail":3,"speed":3,"craft":2,"track":2,"sound":2},"hooks":{"trail":"dirt and gravel, but raced rather than crawled","speed":"arguably the most committed driving in motorsport — full speed on a surface that keeps changing","craft":"rally cars are built to take a beating, so the work is about surviving the stage, not just going fast","track":"timed stages rather than a circuit, but the clock decides all the same","sound":"anti-lag and gravel under the arches is a sound of its own"},"start":"Watch onboard footage with the co-driver audio on. The pace notes are the part nobody expects and everybody gets hooked by.","film":"Onboard footage. Rally is the most watchable thing in motorsport from inside the car and the least impressive from outside it."},{"id":"classics","name":"Classics","long":"Classic cars","blurb":"Older cars kept close to how they were built. The value is in originality, condition and history — what the car is, not what you turned it into.","attrs":{"classic":3,"looks":3,"show":3,"craft":2,"meet":2,"sound":2},"hooks":{"classic":"this is the deep end of old — pre-70s and further back","looks":"shapes from before aerodynamics and safety rules decided what a car looked like","show":"shows and judging are the centre of it, and condition is scored in real detail","craft":"restoration rather than modification — slower, more patient work","meet":"the show field is the scene. People come to stand around and talk","sound":"carburettors and old iron, which sound nothing like anything built since"},"start":"Go to one local show and ask an owner about their car. Classic owners will talk for an hour and you will learn more than from any video.","film":"Owner interviews. Every classic has a story attached to a person, and that is the content nobody else is making."},{"id":"restomod","name":"Restomods","long":"Restomods","blurb":"A classic body with modern everything underneath — engine, brakes, suspension, sometimes the whole interior. Looks period-correct, drives like it was built this year.","attrs":{"craft":3,"classic":3,"modern":2,"speed":2,"looks":2,"show":2},"hooks":{"craft":"the hardest builds in car culture. You are engineering, not just assembling","classic":"the shape and the character stay, which is the whole reason to start with an old car","modern":"modern brakes and suspension mean you can actually drive it, not just park it","speed":"old car, current power — usually far quicker than anything that shape ever was","looks":"the good ones look stock until you look twice","show":"the reveal is the payoff, and these builds get built to be revealed"},"start":"Find a restomod build thread and read it start to finish. Seeing every decision in order teaches more than a finished-car video.","film":"The before and after. No other lane has a bigger gap between where it started and where it ended."},{"id":"lowrider","name":"Lowriders","long":"Lowrider culture","blurb":"Impalas, Regals and Monte Carlos on hydraulics or airbags, laid out low, with paint and interior work that takes years. As much a cultural tradition as a car scene.","attrs":{"looks":3,"craft":3,"classic":3,"meet":3,"show":3,"street":2},"hooks":{"looks":"paint, murals, gold work and upholstery — a higher finish standard than almost anywhere else in car culture","craft":"hydraulics, bodywork and paint are all skilled trades, and people spend years getting good at them","classic":"the 60s to 80s American cars are the canon and that is not really up for debate","meet":"the cruise and the show are the point. This is a scene you join, not just a car you own","show":"hopping and judging are real competitions with real standards","street":"cruising slowly, in public, on purpose, is the original form of it"},"start":"Look up the history, not just the cars. Lowriding comes out of a specific community and time, and the scene takes that seriously.","film":"The paint and the process. Close-up work on a single panel will hold attention longer than a full walkaround."},{"id":"stance","name":"Stance","long":"Stance and show builds","blurb":"Cars set up around how they sit — ride height, wheel fitment, camber, the gap over the tyre. Built to be looked at and photographed.","attrs":{"looks":3,"meet":3,"show":3,"craft":2,"modern":2,"street":2},"hooks":{"looks":"the scene that is most openly about looks, and it does not pretend otherwise","meet":"shows and meets are where a stance build actually gets seen","show":"judged on fitment and finish, down to millimetres of wheel gap","craft":"air suspension, custom fitment and bodywork — fiddly, precise work","modern":"mostly newer platforms, with a huge wheel and suspension market behind it","street":"still driven, though usually carefully and not over speed bumps"},"start":"Learn what offset and camber actually mean. Two numbers explain most of what you are looking at in a stance photo.","film":"Photography, not video. This is the one lane where a single still can be the whole post."},{"id":"track","name":"Track","long":"Track and time attack","blurb":"Circuit driving where the clock decides. Track days, HPDE and time attack — the car is set up to be fast around a lap and nothing else.","attrs":{"track":3,"speed":3,"craft":2,"modern":2},"hooks":{"track":"a real circuit, corners and all, with a lap time at the end of it","speed":"the only scene where your progress is a number that cannot be argued with","craft":"brakes, tyres, cooling and seat time — in that order, and mostly not engine power","modern":"modern cars are fast and reliable enough to run all day, which is why most track cars are newer"},"start":"Find out whether anywhere near you runs beginner track days. Most circuits do, and most people are shocked how ordinary the cars are.","film":"Lap times improving. A number going down over a season is a story that tells itself."},{"id":"exotics","name":"Exotics","long":"Supercars and hypercars","blurb":"Ferrari, Lamborghini, McLaren, Porsche GT. The fastest and most extreme road cars made, usually in small numbers, usually to a spec nobody needed.","attrs":{"speed":3,"looks":3,"modern":3,"track":2,"sound":2,"show":2},"hooks":{"speed":"the outright fastest road cars there are, with no compromise anywhere","looks":"designed to stop people in the street, and they do","modern":"the engineering here is genuinely ahead of everything else on the road","track":"most of them are quicker than their owners will ever find out","sound":"naturally-aspirated V10s and V12s, which are quietly disappearing","show":"these turn up at the big events and draw the biggest crowd in the room"},"start":"Pick a decade and learn what was the fastest car in it and why. Exotics make far more sense as a story over time than as a poster.","film":"Spotting and events. You do not need to own one to make the best content about them, which is why this lane is open to anybody."},{"id":"trucks","name":"Trucks","long":"Trucks and towing","blurb":"Pickups, diesels and work trucks — lifted, lowered, tuned or left alone. Built around doing a job, and often around pulling something.","attrs":{"craft":2,"trail":2,"modern":2,"sound":2,"looks":2,"street":2},"hooks":{"craft":"diesel tuning and suspension work, in a scene that is very hands-on","trail":"capable off pavement without being a dedicated trail rig","modern":"the current trucks are enormously capable and the aftermarket is huge","sound":"a tuned diesel has a presence that is completely its own","looks":"stance, wheels and lift height are argued over as hard as on any car","street":"the one scene where the vehicle is also genuinely useful every single day"},"start":"Learn the difference between a half-ton and a three-quarter-ton and why it matters for towing. It is the first thing truck people ask about.","film":"Towing and hauling tests. Real loads, real numbers — truck audiences are unusually interested in whether a claim is true."}],"questions":[{"sec":0,"id":"know","credit":true,"q":"What is your current base knowledge of cars?","opts":[{"k":"new","label":"Just starting"},{"k":"some","label":"I know some"},{"k":"deep","label":"I'm deep in it"}]},{"sec":0,"id":"people","credit":true,"q":"Do you know anyone with cool cars?","opts":[{"k":"yes","label":"Yes"},{"k":"no","label":"No"},{"k":"soon","label":"Not yet"}]},{"sec":0,"id":"been","q":"Have you ever been to a car meet or a show?","opts":[{"k":"yes","label":"Yes","w":{"meet":2}},{"k":"no","label":"No"},{"k":"want","label":"Want to","w":{"meet":1}}]},{"sec":0,"id":"dream","q":"Do you have a dream car?","opts":[{"k":"yes","label":"Yes","ask":"Nice — what is it?","hint":true},{"k":"no","label":"No","note":"No problem. That is what this is for."},{"k":"other","label":"Other","pen":true,"ask":"Tell me.","hint":true}]},{"sec":1,"id":"grabs","q":"What grabs you first?","opts":[{"k":"sound","label":"Sound","w":{"sound":3}},{"k":"looks","label":"Looks","w":{"looks":3}},{"k":"speed","label":"Speed","w":{"speed":3}},{"k":"build","label":"Building it myself","w":{"craft":3}},{"k":"other","label":"Other","pen":true,"ask":"What is it?"}]},{"sec":1,"id":"noise","q":"Pick a sound.","opts":[{"k":"turbo","label":"Turbo flutter","w":{"sound":2,"modern":1,"speed":1}},{"k":"v8","label":"V8 rumble","w":{"sound":2,"classic":1}},{"k":"revs","label":"High-revving scream","w":{"sound":2,"speed":2}},{"k":"diesel","label":"Diesel clatter","w":{"sound":2,"trail":1}},{"k":"quiet","label":"Near-silent","w":{"modern":2}},{"k":"other","label":"Other","pen":true,"ask":"What sound?"}]},{"sec":1,"id":"moment","q":"What matters more — how it looks parked, or how it feels moving?","opts":[{"k":"parked","label":"Parked","w":{"looks":2,"show":2}},{"k":"moving","label":"Moving","w":{"speed":2,"street":2}},{"k":"both","label":"Both","w":{"looks":1,"speed":1}}]},{"sec":1,"id":"volume","q":"A car should be…","opts":[{"k":"loud","label":"Loud and obvious","w":{"sound":2,"looks":2}},{"k":"clean","label":"Clean and subtle","w":{"looks":2,"modern":1}},{"k":"mid","label":"Somewhere between","w":{"looks":1}}]},{"sec":1,"id":"era","q":"New or old?","opts":[{"k":"modern","label":"Modern","w":{"modern":3}},{"k":"classic","label":"Classic","w":{"classic":3}},{"k":"either","label":"Don't care","w":{"modern":1,"classic":1}}]},{"sec":2,"id":"hands","q":"Would you rather build a car or drive one?","opts":[{"k":"build","label":"Build","w":{"craft":3}},{"k":"drive","label":"Drive","w":{"speed":2,"street":2}},{"k":"both","label":"Both","w":{"craft":2,"street":1,"speed":1}}]},{"sec":2,"id":"broke","q":"If something broke on it, would you…","opts":[{"k":"self","label":"Fix it myself","w":{"craft":3}},{"k":"learn","label":"Learn how to","w":{"craft":2}},{"k":"pay","label":"Pay someone","w":{"show":1}}]},{"sec":2,"id":"stock","q":"Stock or modified?","opts":[{"k":"stock","label":"Keep it stock","w":{"classic":2,"show":2}},{"k":"mod","label":"Mod it","w":{"craft":3}},{"k":"depends","label":"Depends on the car","w":{"craft":1,"classic":1}}]},{"sec":2,"id":"money","q":"First money you spend on it goes to…","opts":[{"k":"power","label":"Engine and power","w":{"speed":3}},{"k":"handling","label":"Suspension and handling","w":{"track":3}},{"k":"wheels","label":"Wheels and looks","w":{"looks":3}},{"k":"exhaust","label":"Exhaust and sound","w":{"sound":3}},{"k":"interior","label":"Interior","w":{"show":2,"looks":1}}]},{"sec":3,"id":"saturday","q":"Where would you rather be on a Saturday?","opts":[{"k":"meet","label":"Car meet","w":{"meet":3,"looks":1}},{"k":"track","label":"Racetrack","w":{"track":3,"speed":2}},{"k":"trail","label":"Off-road trail","w":{"trail":3}},{"k":"garage","label":"In the garage","w":{"craft":3}},{"k":"cruise","label":"Out driving","w":{"street":3}},{"k":"other","label":"Other","pen":true,"ask":"Where?"}]},{"sec":3,"id":"company","q":"Better with people, or on your own?","opts":[{"k":"crowd","label":"Big crowd","w":{"meet":3}},{"k":"few","label":"A few friends","w":{"meet":1,"street":1}},{"k":"solo","label":"On my own","w":{"street":2}}]},{"sec":3,"id":"compete","q":"Would you want to compete?","opts":[{"k":"clock","label":"Yes — against the clock","w":{"track":3,"speed":1}},{"k":"judged","label":"Yes — judged on the build","w":{"show":3,"looks":1}},{"k":"no","label":"No, just enjoy it","w":{"street":2}}]},{"sec":3,"id":"surface","q":"Pavement or dirt?","opts":[{"k":"pave","label":"Pavement","w":{"street":2,"track":1}},{"k":"dirt","label":"Dirt","w":{"trail":3}},{"k":"both","label":"Both","w":{"trail":1,"street":1}}]},{"sec":4,"id":"film","q":"Would you want to film it and post it?","opts":[{"k":"yes","label":"Yes"},{"k":"maybe","label":"Maybe"},{"k":"no","label":"No"}]}],"attrLabel":{"sound":"how it sounds","looks":"how it looks","speed":"how fast it is","craft":"building it yourself","modern":"newer cars","classic":"older cars","track":"being on a track","trail":"getting off the pavement","meet":"the people and the meets","street":"the drive itself","show":"building something to be looked at closely"},"hints":{"supra":"jdm","skyline":"jdm","gtr":"jdm","gt-r":"jdm","silvia":"jdm","240sx":"jdm","rx7":"jdm","rx-7":"jdm","civic":"jdm","integra":"jdm","s2000":"jdm","miata":"jdm","mx-5":"jdm","nsx":"jdm","lancer":"rally","evo":"rally","wrx":"rally","sti":"rally","impreza":"rally","fiesta":"rally","mustang":"muscle","camaro":"muscle","challenger":"muscle","charger":"muscle","corvette":"muscle","chevelle":"muscle","firebird":"muscle","hellcat":"muscle","barracuda":"muscle","roadrunner":"muscle","gto":"muscle","nova":"muscle","bmw":"euro","m3":"euro","m4":"euro","audi":"euro","golf":"euro","gti":"euro","porsche":"euro","911":"euro","cayman":"euro","gt3":"track","caterham":"track","ferrari":"exotics","lamborghini":"exotics","lambo":"exotics","huracan":"exotics","aventador":"exotics","mclaren":"exotics","senna":"exotics","bugatti":"exotics","koenigsegg":"exotics","pagani":"exotics","countach":"exotics","f40":"exotics","jeep":"offroad","wrangler":"offroad","bronco":"offroad","4runner":"offroad","tacoma":"offroad","land cruiser":"offroad","defender":"offroad","raptor":"offroad","f150":"trucks","f-150":"trucks","silverado":"trucks","cummins":"trucks","duramax":"trucks","powerstroke":"trucks","ram ":"trucks","sierra":"trucks","impala":"lowrider","monte carlo":"lowrider","regal":"lowrider","caprice":"lowrider","bel air":"classics","model a":"classics","deuce":"classics","e-type":"classics","mini cooper":"classics","beetle":"classics"},"nextMove":{"yes":"You already know someone with cool cars. Ask them what they are into and why — one real conversation beats a month of videos, and people love being asked.","no":"Look up whether there is a cars and coffee near you. They are usually a weekend morning, free, and nobody minds someone who just wants to look. Take an adult the first time.","soon":"Find one event near you and put it in your calendar. Showing up once is the whole difference between watching a scene and being in it."},"levelNote":{"new":"You said you are just starting, so ignore anyone who acts like you should already know this. Everyone deep in it started exactly where you are.","some":"You already know some of this, so the fastest gain now is going deep on one thing rather than a bit wider on everything.","deep":"You are already deep in it — so the interesting part below is probably the two lanes you have not tried."},"sections":[{"name":"Where you're at","sub":"First, so the rest lands where you actually are."},{"name":"What pulls you in","sub":"The part that made you care about cars in the first place."},{"name":"How you'd want it","sub":"What you would actually do with one."},{"name":"Where it happens","sub":"Different lanes live in different places."},{"name":"What you'd do with it","sub":"One last thing."}],"filmIntro":{"yes":"Since you would film it — here is what actually works in this lane:","maybe":"If you ever did film it, this is the part of this lane worth pointing a camera at:"}};
+var answers = {}, profile = {}, qi = 0, hintCulture = null;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(id){return document.getElementById(id);}
+
+function addWeights(w){ if(!w) return; for(var k in w){ profile[k]=(profile[k]||0)+w[k]; } }
+
+/* A typed car nudges the result toward its own culture. Plain lowercase substring: a miss just
+   means the buttons decide on their own, which is the correct behaviour for a free text box. */
+function hintFrom(text){
+  var t=String(text||'').toLowerCase();
+  if(!t) return null;
+  for(var key in CFG.hints){ if(t.indexOf(key)!==-1) return CFG.hints[key]; }
+  return null;
+}
+
+function progress(){
+  el('fill').style.width = Math.round((qi/CFG.questions.length)*100)+'%';
+  if(qi>=CFG.questions.length){ el('step').textContent=''; return; }
+  var q = CFG.questions[qi], s = CFG.sections[q.sec];
+  el('step').textContent = (s?s.name.toUpperCase()+'  ·  ':'') +
+    (qi+1)+' of '+CFG.questions.length;
+}
+
+function render(){
+  progress();
+  if(qi>=CFG.questions.length){ return result(); }
+  var q = CFG.questions[qi];
+  var h = '<div class="q">';
+  /* The section blurb appears only on the FIRST question of each section. Repeating it on every
+     question of the section would turn a signpost into wallpaper, and eighteen questions need the
+     signposts to still read as signposts by the end. */
+  var first = (qi===0) || (CFG.questions[qi-1].sec !== q.sec);
+  if(first && CFG.sections[q.sec]) h += '<div class="sect">'+esc(CFG.sections[q.sec].sub)+'</div>';
+  if(q.credit) h += '<div class="mine">Jaxson\'s question</div>';
+  h += '<h2>'+esc(q.q)+'</h2><div class="opts">';
+  q.opts.forEach(function(o,i){
+    h += '<button class="opt" data-i="'+i+'">'+esc(o.label)+(o.pen?'<span class="pen">&#9998;</span>':'')+'</button>';
+  });
+  h += '</div><div id="after"></div></div>';
+  el('stage').innerHTML = h;
+  el('stage').querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){ choose(q, parseInt(b.getAttribute('data-i'),10), b); });
+  });
+}
+
+function choose(q, i, btn){
+  var o = q.opts[i];
+  el('stage').querySelectorAll('.opt').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+  answers[q.id] = o.k;
+  addWeights(o.w);
+
+  if(o.ask){ return followUp(q, o); }
+  var after = el('after');
+  if(o.note){ after.innerHTML = '<div class="said">'+esc(o.note)+'</div>'; }
+  setTimeout(next, o.note ? 620 : 240);
+}
+
+/* Tap Yes -> "nice, what is it?". His point was that a simple question should still tell you
+   something; the follow-up is where it does. Skipping is always allowed and costs nothing. */
+function followUp(q, o){
+  el('after').innerHTML =
+    '<div class="follow"><label for="fu">'+esc(o.ask)+'</label>'+
+    '<div class="row"><input class="fld" id="fu" autocomplete="off" placeholder="Type it here">'+
+    '<button class="go" id="fugo">OK</button>'+
+    '<button class="skip" id="fuskip">Skip</button></div></div>';
+  var box = el('fu');
+  box.focus();
+  function commit(){
+    var v = box.value.trim();
+    if(v){
+      answers[q.id+'_text'] = v;
+      if(o.hint){ var c = hintFrom(v); if(c) hintCulture = c; }
+    }
+    next();
+  }
+  el('fugo').addEventListener('click', commit);
+  el('fuskip').addEventListener('click', next);
+  box.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(); } });
+}
+
+function next(){ qi++; render(); }
+
+function byId(id){
+  for(var i=0;i<CFG.cultures.length;i++){ if(CFG.cultures[i].id===id) return CFG.cultures[i]; }
+  return null;
+}
+
+/* Overlap, not a point total. A culture scores by how much of YOUR profile it actually carries,
+   which is what lets the same numbers explain the alternatives further down. */
+function score(c){
+  var s=0; for(var k in profile){ s += (profile[k]||0) * (c.attrs[k]||0); } return s;
+}
+
+/* How unlike each other two cultures are. Used to keep "you might also like" genuinely new
+   rather than three names for the same thing. */
+function distance(a,b){
+  var keys={}, k; for(k in a.attrs) keys[k]=1; for(k in b.attrs) keys[k]=1;
+  var d=0; for(k in keys){ d += Math.abs((a.attrs[k]||0)-(b.attrs[k]||0)); }
+  return d;
+}
+
+function topAttrs(){
+  var ks=[]; for(var k in profile){ if(profile[k]>0) ks.push(k); }
+  ks.sort(function(x,y){ return profile[y]-profile[x]; });
+  return ks;
+}
+
+function result(){
+  el('step').textContent='';
+  el('tag').textContent='Here is where you land — and where else to look.';
+
+  var ranked = CFG.cultures.slice().sort(function(a,b){ return score(b)-score(a); });
+  var match = ranked[0];
+  /* A typed dream car outranks the buttons only if that culture is already a reasonable fit —
+     naming one car should colour the answer, not overrule everything else you said. */
+  if(hintCulture){
+    var h = byId(hintCulture);
+    if(h && ranked.indexOf(h) < 5) match = h;
+  }
+
+  /* Remember the lane, so the dashboard can open with "last time you landed on JDM". That is
+     Jaxson's answer to his own greeting question — "yes I think it would add a sense of
+     quality". Fire and forget on purpose: someone who is not signed in gets a 401 from this
+     endpoint and must still see their result, so nothing waits on it and nothing reports it. */
+  try{
+    fetch('/api/velocity/doc/finder', {method:'PUT', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({data:{lane:match.id, laneName:match.name, ts:Date.now()}})})
+      .catch(function(){});
+  }catch(e){}
+
+  var mine = topAttrs();
+  var picks = [], used = {};
+  used[match.id] = 1;
+  mine.slice(0,3).forEach(function(attr){
+    if(picks.length>=3) return;
+    if(!(match.attrs[attr]>0)) return;          /* only explain through something the match has */
+    var best=null, bestScore=-1;
+    CFG.cultures.forEach(function(c){
+      if(used[c.id]) return;
+      if(!(c.attrs[attr]>=2)) return;           /* it has to genuinely deliver on that attribute */
+      if(!c.hooks[attr]) return;                /* and be able to say why, in its own words */
+      /* PLAUSIBILITY LEADS, NOVELTY NUDGES. The first version ranked on the shared attribute
+         plus distance from the match, and it offered Off-Road to someone whose dream car is a
+         Supra — technically the most different culture that still involves building things, and
+         a suggestion no car person would make. Jaxson asked for lanes that are new to you and
+         that you MIGHT ENJOY; distance alone delivers the first half and throws away the second.
+         So the candidate's overlap with the whole profile is the main term, and distance is a
+         tiebreak that prefers the less obvious of two equally good fits. */
+      var s = score(c) + distance(c,match)*0.8;
+      if(s>bestScore){ bestScore=s; best=c; }
+    });
+    if(best){ used[best.id]=1; picks.push({c:best, attr:attr}); }
+  });
+
+  var because = mine.slice(0,3).filter(function(a){ return match.attrs[a]>0 && match.hooks[a]; });
+
+  var h = '<div class="res">';
+  h += '<div class="lane"><div class="lbl">Your lane</div>'+
+       '<h2>'+esc(match.name)+'</h2><div class="long">'+esc(match.long)+'</div>'+
+       '<p>'+esc(match.blurb)+'</p>';
+  if(because.length){
+    h += '<div class="because"><div class="t">Why this one</div><ul>';
+    because.forEach(function(a){ h += '<li>'+esc(match.hooks[a])+'</li>'; });
+    h += '</ul></div>';
+  }
+  h += '</div>';
+
+  if(answers.dream_text){
+    h += '<div class="sub" style="margin-top:14px">You said your dream car is <b style="color:var(--ink)">'+
+         esc(answers.dream_text)+'</b>.</div>';
+  }
+
+  if(picks.length){
+    h += '<h3 class="sec">You might also like</h3>'+
+         '<div class="sub">Not a second guess. These are lanes you did not pick that are built '+
+         'around the same thing you said matters most.</div>';
+    picks.forEach(function(p){
+      h += '<div class="alt"><h4>'+esc(p.c.name)+'</h4>'+
+           '<div class="why">Because <b>'+esc(CFG.attrLabel[p.attr]||p.attr)+'</b> is what grabs you — '+
+           esc(p.c.hooks[p.attr])+'.</div>'+
+           '<div class="blurb">'+esc(p.c.blurb)+'</div></div>';
+    });
+  }
+
+  var lvl = CFG.levelNote[answers.know] || '';
+  var mv  = CFG.nextMove[answers.people] || '';
+  h += '<h3 class="sec">Your first move</h3><div class="move"><div class="t">Start here</div>'+
+       '<p>'+esc(match.start)+'</p>';
+  if(mv) h += '<p>'+esc(mv)+'</p>';
+  if(lvl) h += '<p>'+esc(lvl)+'</p>';
+  h += '</div>';
+
+  /* Velocity's own question, and the only place this page hands someone something to do in
+     Jaxson's actual business. Hidden entirely if they said no — telling someone who does not
+     want to film what they should film is not advice. */
+  var fi = CFG.filmIntro[answers.film];
+  if(fi && match.film){
+    h += '<h3 class="sec">If you film it</h3><div class="alt">'+
+         '<div class="why">'+esc(fi)+'</div>'+
+         '<div class="blurb" style="color:var(--ink);font-size:15px;margin-top:8px">'+esc(match.film)+'</div></div>';
+  }
+
+  h += '<div class="again"><button class="ghost" id="restart">Start over</button>'+
+       '<a class="ghost" href="/line/" style="text-decoration:none;display:inline-block">Ask about this</a></div>';
+  h += '</div>';
+
+  el('stage').innerHTML = h;
+  el('fill').style.width='100%';
+  el('restart').addEventListener('click', function(){
+    answers={}; profile={}; qi=0; hintCulture=null;
+    el('tag').textContent='A few quick taps and you will know which car culture fits you — and the others worth a look that you probably have not tried.';
+    render(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+</script>
+</body></html>

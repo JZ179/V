@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Add what you know &middot; Velocity</title>
+<link rel="icon" href="/assets/favicon.svg">
+<style>
+:root{--o:#FF6A00;--bg:#07080b;--pnl:#101218;--ln:#1e2129;--tx:#eceef2;--mu:#8e94a3;--gd:#3fb984}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+.w{max-width:780px;margin:0 auto;padding:22px 18px 90px}
+a.back{color:var(--mu);text-decoration:none;font-size:13.5px}
+a.back:hover{color:var(--o)}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:700;
+ margin-top:20px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:.1em 0 .15em;letter-spacing:-.03em}
+.lede{color:var(--mu);font-size:.97rem;max-width:52ch;margin:0 0 1.5rem}
+h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);
+ margin:1.9rem 0 .6rem;font-weight:700}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:.55rem}
+.car{position:relative;text-align:left;background:var(--pnl);border:1px solid var(--ln);
+ border-radius:11px;padding:.65rem .75rem;color:var(--tx);font:inherit;cursor:pointer;
+ display:flex;flex-direction:column;gap:.05rem}
+.car:hover{border-color:#3a3f4b}
+.car.on{border-color:var(--o);background:rgba(255,106,0,.1)}
+.cy{font-size:9.5px;letter-spacing:.12em;color:var(--mu);font-weight:700}
+.cm{font-size:10.5px;color:var(--mu)}
+.cn{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.cc{position:absolute;top:.5rem;right:.6rem;font-size:10px;font-weight:800;color:var(--o)}
+.panel{margin-top:1.5rem;background:var(--pnl);border:1px solid var(--ln);border-radius:14px;
+ padding:1rem 1.1rem}
+.panel.hide{display:none}
+.for{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin-bottom:.7rem}
+.kinds{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem}
+.kind{background:transparent;border:1px solid var(--ln);border-radius:20px;color:var(--mu);
+ padding:.3rem .7rem;font:600 12px/1 inherit;cursor:pointer}
+.kind.on{background:rgba(255,106,0,.16);border-color:var(--o);color:var(--o)}
+textarea{width:100%;min-height:110px;background:#0a0b0f;border:1px solid var(--ln);
+ border-radius:10px;color:var(--tx);padding:.7rem .8rem;font:15px/1.6 inherit;resize:vertical}
+textarea:focus{outline:0;border-color:var(--o)}
+.row{display:flex;gap:.6rem;align-items:center;margin-top:.7rem}
+button.save{background:var(--o);color:#140a02;border:0;border-radius:9px;padding:.6rem 1.2rem;
+ font:800 14px/1 inherit;cursor:pointer}
+button.save:disabled{opacity:.45;cursor:default}
+.state{font-size:12.5px;color:var(--mu)}
+.state.ok{color:var(--gd)}
+.state.err{color:#ff6b6b}
+.notes{margin-top:1.2rem}
+.note{background:#0a0b0f;border:1px solid var(--ln);border-left:3px solid var(--o);
+ border-radius:0 10px 10px 0;padding:.65rem .8rem;margin-bottom:.5rem}
+.nmeta{display:flex;gap:.5rem;align-items:center;font-size:10px;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--mu);font-weight:700;margin-bottom:.25rem}
+.nkind{color:var(--o)}
+.ntext{font-size:14.5px;white-space:pre-wrap;word-wrap:break-word}
+.nstat{margin-left:auto;font-size:9.5px;letter-spacing:.08em}
+.q{color:var(--mu)}
+.d{color:var(--gd)}
+.empty{color:var(--mu);font-size:13.5px;padding:.6rem 0}
+.how{background:linear-gradient(100deg,rgba(255,106,0,.12),transparent);
+ border-left:3px solid var(--o);padding:.8rem 1rem;margin:1.6rem 0 0;font-size:.92rem;
+ color:var(--mu);border-radius:0 8px 8px 0}
+.how b{color:var(--tx)}
+</style></head><body><div class="w">
+<a class="back" href="/">&larr; Dashboard</a>
+<div class="kick">Velocity.X &middot; the loop</div>
+<h1>Add what you know</h1>
+<p class="lede">Pick a car and tell it what you know. Anything &mdash; a detail, something that
+looks wrong, something you were told at a meet. Every note becomes a thing to go and find out,
+and the car gets deeper because of it.</p>
+
+<h2>Which car</h2>
+<div class="cars"><button class="car" data-slug="senna-gtr" data-name="McLaren Senna GTR"><span class="cy">2019</span><span class="cm">McLaren</span><span class="cn">Senna GTR</span><span class="cc" data-count="senna-gtr"></span></button><button class="car" data-slug="r34-gtr" data-name="Nissan Skyline GT-R R34"><span class="cy">1999</span><span class="cm">Nissan</span><span class="cn">Skyline GT-R R34</span><span class="cc" data-count="r34-gtr"></span></button><button class="car" data-slug="wrx-sti" data-name="Subaru Impreza WRX STI"><span class="cy">2005</span><span class="cm">Subaru</span><span class="cn">Impreza WRX STI</span><span class="cc" data-count="wrx-sti"></span></button><button class="car" data-slug="supra-mk4" data-name="Toyota Supra MK4 (A80)"><span class="cy">1997</span><span class="cm">Toyota</span><span class="cn">Supra MK4 (A80)</span><span class="cc" data-count="supra-mk4"></span></button><button class="car" data-slug="countach" data-name="Lamborghini Countach LP5000 QV"><span class="cy">1985</span><span class="cm">Lamborghini</span><span class="cn">Countach LP5000 QV</span><span class="cc" data-count="countach"></span></button><button class="car" data-slug="aventador" data-name="Lamborghini Aventador SVJ"><span class="cy">2018</span><span class="cm">Lamborghini</span><span class="cn">Aventador SVJ</span><span class="cc" data-count="aventador"></span></button><button class="car" data-slug="huracan" data-name="Lamborghini Huracán STO"><span class="cy">2021</span><span class="cm">Lamborghini</span><span class="cn">Huracán STO</span><span class="cc" data-count="huracan"></span></button><button class="car" data-slug="918-spyder" data-name="Porsche 918 Spyder"><span class="cy">2014</span><span class="cm">Porsche</span><span class="cn">918 Spyder</span><span class="cc" data-count="918-spyder"></span></button><button class="car" data-slug="zonda-r" data-name="Pagani Zonda R"><span class="cy">2009</span><span class="cm">Pagani</span><span class="cn">Zonda R</span><span class="cc" data-count="zonda-r"></span></button><button class="car" data-slug="laferrari" data-name="Ferrari LaFerrari"><span class="cy">2015</span><span class="cm">Ferrari</span><span class="cn">LaFerrari</span><span class="cc" data-count="laferrari"></span></button></div>
+
+<div class="panel hide" id="panel">
+  <div class="for" id="for"></div>
+  <div class="kinds"><button class="kind on" data-k="know">Something I know</button><button class="kind" data-k="wrong">Something looks wrong</button><button class="kind" data-k="heard">Something I heard</button><button class="kind" data-k="find">Go find out…</button></div>
+  <textarea id="txt" placeholder="The tender lead isn't in the frunk on the GTR &mdash; it's behind the left access panel&hellip;"></textarea>
+  <div class="row"><button class="save" id="save">Save note</button>
+    <span class="state" id="state"></span></div>
+  <div class="notes" id="notes"></div>
+</div>
+
+<div class="how"><b>What happens next.</b> Notes are picked up by a research pass that runs on
+Colton's machine &mdash; every night, and again midday if you've left something. It goes looking
+specifically where you pointed, and what it finds gets added to the car. You'll see it marked as
+yours.</div>
+
+<script>
+(function(){
+const DOC='/api/velocity/doc/carnotes';
+let slug=null, name=null, kind='know', store={};
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+// Server-side, keyed to whoever Access says is asking. Nothing is kept in the browser: a note
+// that exists only on the phone he wasn't holding is a note that quietly does not exist.
+// (The build refuses if any device-local store appears in this file, so the check can stay
+// blunt: it looks for the literal API names and this comment must not contain them.)
+async function load(){
+  try{ const r=await fetch(DOC,{cache:'no-store'}); const j=await r.json();
+        store=(j&&j.data)||{}; }
+  catch(e){ store={}; }
+  delete store._saved_at;
+  counts(); if(slug) render();
+}
+async function save(){
+  const r=await fetch(DOC,{method:'PUT',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({data:store})});
+  if(!r.ok) throw new Error('save failed '+r.status);
+}
+function counts(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const n=(store[el.dataset.count]||[]).length; el.textContent=n?n:''; });
+}
+function render(){
+  const list=(store[slug]||[]).slice().reverse();
+  $('notes').innerHTML = list.length ? list.map(n=>
+    '<div class="note"><div class="nmeta"><span class="nkind">'+esc(n.kind||'note')+'</span>'+
+    '<span>'+new Date(n.at).toLocaleDateString([],{month:'short',day:'numeric'})+'</span>'+
+    '<span class="nstat '+(n.done?'d':'q')+'">'+(n.done?'&#9679; looked into':'&#9675; queued')+
+    '</span></div><div class="ntext">'+esc(n.text)+'</div></div>').join('')
+    : '<div class="empty">Nothing on this car yet. You know something about it &mdash; that is the point.</div>';
+}
+document.querySelectorAll('.car').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.car').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); slug=b.dataset.slug; name=b.dataset.name;
+  $('for').textContent=name; $('panel').classList.remove('hide'); $('state').textContent='';
+  render(); $('txt').focus();
+});
+document.querySelectorAll('.kind').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.kind').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); kind=b.dataset.k;
+});
+$('save').onclick=async()=>{
+  const t=$('txt').value.trim();
+  if(!t||!slug) return;
+  $('save').disabled=true; $('state').className='state'; $('state').textContent='Saving\u2026';
+  // Re-read before writing. The doc is one object per person and he may have left a note on
+  // another device since this page loaded; a blind PUT would drop it.
+  const mine={id:Date.now().toString(36),text:t,kind:kind,at:Date.now(),done:false};
+  try{
+    await load();
+    (store[slug]=store[slug]||[]).push(mine);
+    await save();
+    $('txt').value=''; $('state').className='state ok'; $('state').textContent='Saved';
+    counts(); render();
+  }catch(e){
+    $('state').className='state err';
+    $('state').textContent='Did not save \u2014 try again';
+  }
+  $('save').disabled=false;
+};
+load();
+})();
+</script>
+</div></body></html>

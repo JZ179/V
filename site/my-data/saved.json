@@ -1,0 +1,940 @@
+{
+ "saved": "from velocity.debelloai.com",
+ "docs": {
+  "blind-lap": {
+   "v": 1,
+   "equity": 10000,
+   "refills": 0,
+   "setups": [],
+   "trades": [],
+   "laps": [
+    {
+     "n": 1,
+     "ticker": "XOM",
+     "from": "2014-07-21",
+     "to": "2014-09-15",
+     "hold": -5.6,
+     "pnl": 0,
+     "count": 0
+    },
+    {
+     "n": 2,
+     "ticker": "GOOGL",
+     "from": "2024-05-17",
+     "to": "2024-07-16",
+     "hold": 5.71,
+     "pnl": 0,
+     "count": 0
+    },
+    {
+     "n": 3,
+     "ticker": "HMC",
+     "from": "2018-10-22",
+     "to": "2018-12-18",
+     "hold": -1.07,
+     "pnl": 0,
+     "count": 0
+    },
+    {
+     "n": 4,
+     "ticker": "TM",
+     "from": "2019-12-06",
+     "to": "2020-02-04",
+     "hold": -1.31,
+     "pnl": 0,
+     "count": 0
+    }
+   ],
+   "cur": {
+    "chart": 22,
+    "d0": 2498,
+    "day": 40,
+    "scale": 1.454885965589601,
+    "lines": [],
+    "open": null,
+    "pending": null,
+    "closing": false,
+    "here": [],
+    "reveal": {
+     "ticker": "TM",
+     "name": "Toyota",
+     "from": "2019-12-06",
+     "to": "2020-02-04",
+     "hold": -1.3142636258214095,
+     "pnl": 0,
+     "count": 0,
+     "pctOf": 0
+    },
+    "n": 4
+   },
+   "seen": [
+    31,
+    10,
+    14,
+    22
+   ],
+   "at": 1796098204043,
+   "_saved_at": 1796098220882
+  },
+  "carnotes": {
+   "senna-gtr": [
+    {
+     "id": "muorxf02",
+     "text": "both street legal and non street legal. depending on country and regulations as well as specific model of Senna GTR.",
+     "kind": "know",
+     "at": 1790813177138,
+     "done": false
+    }
+   ],
+   "laferrari": [
+    {
+     "id": "muorz67y",
+     "text": "2 versions of he car as well as a few limited 1/1 spec cars. 1 example the lewis Hamilton la Ferrari. as well as the base models having 2 distinct versions the apperta and the coupe.",
+     "kind": "know",
+     "at": 1790813259070,
+     "done": false
+    }
+   ],
+   "zonda-r": [
+    {
+     "id": "muos1gri",
+     "text": "the zonda R is by no means sweet legal in fact its so loud that standing 30 meters away could still make you go deaf from the noise it makes from its naturally asperaited V12. its banned on most race tracks in the world.",
+     "kind": "know",
+     "at": 1790813366046,
+     "done": false
+    }
+   ],
+   "aventador": [
+    {
+     "id": "muos5wz3",
+     "text": "800 roadsters and 900 coupes and 63 svj63 special additions svj stands for super veloce jota. total number of unites produced 1763.",
+     "kind": "know",
+     "at": 1790813573679,
+     "done": false
+    }
+   ],
+   "_saved_at": 1790813573921
+  },
+  "finder": {
+   "lane": "jdm",
+   "laneName": "JDM",
+   "ts": 1793680453440,
+   "_saved_at": 1793683851100
+  },
+  "garage": {
+   "items": [
+    {
+     "id": "xmuilr492m52",
+     "title": "meclaren senna ( 2X )",
+     "svc": "Photo shoot",
+     "date": "2026-09-04",
+     "price": "",
+     "notes": "scottsdale Arizona, did pretty well for a first video just getting used to my style of filming",
+     "ts": 1790440008518
+    },
+    {
+     "id": "xmuin7nxj54f",
+     "title": "lexsus LFA, Bugatti Chrion super sport, Meclaren senna 2X,",
+     "svc": "Photo shoot",
+     "date": "2026-09-14",
+     "price": "",
+     "notes": "was slightly longer didn't perform as well and was a larger variety of cars in the video.",
+     "ts": 1790442460135
+    }
+   ],
+   "_saved_at": 1790442461019
+  },
+  "playbook": {
+   "answers": {
+    "01": {
+     "text": "\"I help teens figure out what kind of car culture they're into.\"",
+     "done": true
+    },
+    "02": {
+     "text": "short form videos 3-5 times a week ",
+     "done": true
+    },
+    "04": {
+     "text": "I think a good song to match with the car and style in which I'm editing. as well as keeping the footage sharper and as clear as possible ",
+     "done": true
+    },
+    "05": {
+     "text": "cleaner angles, wider angles, and clearer footage ",
+     "done": true
+    }
+   },
+   "_saved_at": 1790743676985
+  },
+  "profile": {
+   "name": "Jax",
+   "address": "none",
+   "tone": "formal",
+   "_saved_at": 1791008629986
+  },
+  "studio-ship": {
+   "queue": [
+    {
+     "build": "zero-sixty",
+     "name": "0–60 Calculator",
+     "at": "2026-10-03T05:59:17.509Z",
+     "python": "car('2018 Lamborghini Aventador SVJ')\nshow('lb per hp', (3362 / 759))\ncar('2019 McLaren Senna GTR')\nshow('lb per hp', (2619 / 814))\ncar('1999 Nissan Skyline GT-R R34')\nshow('lb per hp', (3395 / 315))\ncar('2005 Subaru Impreza WRX STI')\nshow('lb per hp', (3300 / 300))\ncar('2005 Subaru Impreza WRX STI')\nshow('lb per hp', (3415 / 320))\ncar('1985 Lamborghini Countach LP5000 QV')\nshow('lb per hp', (3285 / 450))\ncar('2021 Lamborghini Huracán STO')\nshow('lb per hp', (3000 / 631))\ncar('2014 Porsche 918 Spyder')\nshow('lb per hp', (3691 / 887))\ncar('2009 Pagani Zonda R')\nshow('lb per hp', (2359 / 750))\ncar('2015 Ferrari LaFerrari')\nshow('lb per hp', (2976 / 963))\n"
+    }
+   ],
+   "_saved_at": 1791007157575
+  },
+  "studio-spec-card": {
+   "workspace": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "spec_title",
+       "id": ")%_.B%p,9-$OdA`k_0Ci",
+       "x": 65,
+       "y": -117,
+       "fields": {
+        "CAR": "2019 McLaren Senna GTR"
+       },
+       "next": {
+        "block": {
+         "type": "spec_accent",
+         "id": "OSYoGp[mKE8A|Q[6.DMo",
+         "fields": {
+          "COL": "#eceef2"
+         },
+         "next": {
+          "block": {
+           "type": "spec_big",
+           "id": "q_$4?,^p(ylW%)-,*Dvl",
+           "fields": {
+            "LABEL": "0-60"
+           },
+           "inputs": {
+            "VALUE": {
+             "block": {
+              "type": "text",
+              "id": "CX,KFlquUr*@VQf9b^ph",
+              "fields": {
+               "TEXT": "2.5 - 2.8"
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "spec_row",
+             "id": "Su3_TZQY68HTpq[r7:Uj",
+             "fields": {
+              "LABEL": "Engine"
+             },
+             "inputs": {
+              "VALUE": {
+               "block": {
+                "type": "text",
+                "id": "h8N_gPnUQ?-$Q[9|h)9K",
+                "fields": {
+                 "TEXT": "4.0-liter twin turbocharged V8 "
+                }
+               }
+              }
+             },
+             "next": {
+              "block": {
+               "type": "spec_note",
+               "id": "TK$D9GAetOkhW7,l|.L/",
+               "fields": {
+                "TEXT": "Code: M840TR "
+               },
+               "next": {
+                "block": {
+                 "type": "spec_note",
+                 "id": "I)9HKzB/%1x*QPpaEcRf",
+                 "fields": {
+                  "TEXT": "Power: 825 PS / 814HP "
+                 },
+                 "next": {
+                  "block": {
+                   "type": "spec_note",
+                   "id": "U.g{7i^tXK+hp4PlsjM!",
+                   "fields": {
+                    "TEXT": "Torque: 800nm / 590 LB-FT "
+                   },
+                   "next": {
+                    "block": {
+                     "type": "spec_note",
+                     "id": "kr+X;ZEswoj+_*~iZf+x",
+                     "fields": {
+                      "TEXT": "Redline: approximately 8,400 RPM"
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "spec_title",
+       "id": "|MOM]EYy-rLUcVX13-MY",
+       "x": 65,
+       "y": 351,
+       "fields": {
+        "CAR": "2018 Lamborghini Aventador SVJ"
+       },
+       "next": {
+        "block": {
+         "type": "spec_accent",
+         "id": "wOkiyCp]A`+M=W2CA%zm",
+         "fields": {
+          "COL": "#e05555"
+         },
+         "next": {
+          "block": {
+           "type": "spec_big",
+           "id": "iPI-TqXz1.--F!nC#JDN",
+           "fields": {
+            "LABEL": "0-60"
+           },
+           "inputs": {
+            "VALUE": {
+             "block": {
+              "type": "text",
+              "id": "J91rL:o`wYtqHZ[B#pV]",
+              "fields": {
+               "TEXT": "2.8"
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "spec_row",
+             "id": "Vg/P552pP/n@T3404(oK",
+             "fields": {
+              "LABEL": "Engine"
+             },
+             "inputs": {
+              "VALUE": {
+               "block": {
+                "type": "text",
+                "id": "XwqT+Ovyzm?nuj]s#No=",
+                "fields": {
+                 "TEXT": "6.5-liter naturally aspirated V12 "
+                }
+               }
+              }
+             },
+             "next": {
+              "block": {
+               "type": "spec_note",
+               "id": "[OF#f=diY)t?.nsJL[$O",
+               "fields": {
+                "TEXT": "power: 770 PS / HP ( SAE ) at 8500 RPM "
+               },
+               "next": {
+                "block": {
+                 "type": "spec_note",
+                 "id": "aUjnJg6~pZ{H6TE_hC+d",
+                 "fields": {
+                  "TEXT": "Torque: 720 Nm / 531 LB-FT at 6750 RPM "
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "savedAt": "2026-10-03T06:20:59.498Z",
+   "_saved_at": 1791008459617
+  },
+  "studio-zero-sixty": {
+   "workspace": {
+    "blocks": {
+     "languageVersion": 0,
+     "blocks": [
+      {
+       "type": "velocity_car",
+       "id": ":(jISICuT.SR*@1$:=Ip",
+       "x": -2015,
+       "y": -897,
+       "fields": {
+        "CAR": "2018 Lamborghini Aventador SVJ"
+       },
+       "next": {
+        "block": {
+         "type": "velocity_show",
+         "id": "WeH$3(feN!U5gT9|gduz",
+         "fields": {
+          "LABEL": "lb per hp"
+         },
+         "inputs": {
+          "VALUE": {
+           "block": {
+            "type": "math_arithmetic",
+            "id": "R(jZ$Wf+{}b$?Ln8Abo?",
+            "fields": {
+             "OP": "DIVIDE"
+            },
+            "inputs": {
+             "A": {
+              "block": {
+               "type": "math_number",
+               "id": "(C:p(F{|(;TihI:z@Cu4",
+               "fields": {
+                "NUM": 3362
+               }
+              }
+             },
+             "B": {
+              "block": {
+               "type": "math_number",
+               "id": "x1l`/kP1N]q:u2.#4:3w",
+               "fields": {
+                "NUM": 759
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "next": {
+          "block": {
+           "type": "velocity_car",
+           "id": "Q8;kn(_Ck0U1~}wrerxh",
+           "fields": {
+            "CAR": "2019 McLaren Senna GTR"
+           },
+           "next": {
+            "block": {
+             "type": "velocity_show",
+             "id": "`(@2I|t*;w#XW|[C=}vo",
+             "fields": {
+              "LABEL": "lb per hp"
+             },
+             "inputs": {
+              "VALUE": {
+               "block": {
+                "type": "math_arithmetic",
+                "id": "veu}V}YKT7/m=CF4SE1B",
+                "fields": {
+                 "OP": "DIVIDE"
+                },
+                "inputs": {
+                 "A": {
+                  "block": {
+                   "type": "math_number",
+                   "id": "]%]4pqS3sg0Blp-!!Y)E",
+                   "fields": {
+                    "NUM": 2619
+                   }
+                  }
+                 },
+                 "B": {
+                  "block": {
+                   "type": "math_number",
+                   "id": "8cRKNW_]^ZpxxPE{f!~c",
+                   "fields": {
+                    "NUM": 814
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             },
+             "next": {
+              "block": {
+               "type": "velocity_car",
+               "id": "K@#$pv+UQYtfySdaLs3k",
+               "fields": {
+                "CAR": "1999 Nissan Skyline GT-R R34"
+               },
+               "next": {
+                "block": {
+                 "type": "velocity_show",
+                 "id": "vo,7eyFX/Mb_h_+i3~I4",
+                 "fields": {
+                  "LABEL": "lb per hp"
+                 },
+                 "inputs": {
+                  "VALUE": {
+                   "block": {
+                    "type": "math_arithmetic",
+                    "id": "9|hr4#YT%@k+Cz7SHpjd",
+                    "fields": {
+                     "OP": "DIVIDE"
+                    },
+                    "inputs": {
+                     "A": {
+                      "block": {
+                       "type": "math_number",
+                       "id": "ekOvGSz|r|l=6%S!=;@3",
+                       "fields": {
+                        "NUM": 3395
+                       }
+                      }
+                     },
+                     "B": {
+                      "block": {
+                       "type": "math_number",
+                       "id": "Nxa9NtHL%e0-p5}^Me*-",
+                       "fields": {
+                        "NUM": 315
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 },
+                 "next": {
+                  "block": {
+                   "type": "velocity_car",
+                   "id": "]5t8h5Y+F]tuqO;Sl9dU",
+                   "fields": {
+                    "CAR": "2005 Subaru Impreza WRX STI"
+                   },
+                   "next": {
+                    "block": {
+                     "type": "velocity_show",
+                     "id": "/_g8ra+.!CBn-/E%rv1E",
+                     "fields": {
+                      "LABEL": "lb per hp"
+                     },
+                     "inputs": {
+                      "VALUE": {
+                       "block": {
+                        "type": "math_arithmetic",
+                        "id": "qI@dhNVU~[xtO!)g`zKe",
+                        "fields": {
+                         "OP": "DIVIDE"
+                        },
+                        "inputs": {
+                         "A": {
+                          "block": {
+                           "type": "math_number",
+                           "id": "KWy`m#0uhq7#MSJIlM.I",
+                           "fields": {
+                            "NUM": 3300
+                           }
+                          }
+                         },
+                         "B": {
+                          "block": {
+                           "type": "math_number",
+                           "id": "e6#khx+WEcNHE-z+o=pW",
+                           "fields": {
+                            "NUM": 300
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     },
+                     "next": {
+                      "block": {
+                       "type": "velocity_car",
+                       "id": "i(GT=Fo6;2bLrYXv0_]5",
+                       "fields": {
+                        "CAR": "2005 Subaru Impreza WRX STI"
+                       },
+                       "next": {
+                        "block": {
+                         "type": "velocity_show",
+                         "id": "amXI$S0?.#H;Zn+(Ad#X",
+                         "fields": {
+                          "LABEL": "lb per hp"
+                         },
+                         "inputs": {
+                          "VALUE": {
+                           "block": {
+                            "type": "math_arithmetic",
+                            "id": "nO0pB2Z7t,lBf(~6w*fW",
+                            "fields": {
+                             "OP": "DIVIDE"
+                            },
+                            "inputs": {
+                             "A": {
+                              "block": {
+                               "type": "math_number",
+                               "id": "g~XanG=GorvvCW}`{__A",
+                               "fields": {
+                                "NUM": 3415
+                               }
+                              }
+                             },
+                             "B": {
+                              "block": {
+                               "type": "math_number",
+                               "id": "]$!-1%RMx`JcU,bvvDc[",
+                               "fields": {
+                                "NUM": 320
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         },
+                         "next": {
+                          "block": {
+                           "type": "velocity_car",
+                           "id": "Q3n8bqkEuI1|EkWZ_YSB",
+                           "fields": {
+                            "CAR": "1985 Lamborghini Countach LP5000 QV"
+                           },
+                           "next": {
+                            "block": {
+                             "type": "velocity_show",
+                             "id": "zUlT^JY-bVpFlZUg1E9@",
+                             "fields": {
+                              "LABEL": "lb per hp"
+                             },
+                             "inputs": {
+                              "VALUE": {
+                               "block": {
+                                "type": "math_arithmetic",
+                                "id": "!xGa}Vc.ii(vL*XV]WZL",
+                                "fields": {
+                                 "OP": "DIVIDE"
+                                },
+                                "inputs": {
+                                 "A": {
+                                  "block": {
+                                   "type": "math_number",
+                                   "id": "ArdP}_}P(ip%!`Sg^Cr?",
+                                   "fields": {
+                                    "NUM": 3285
+                                   }
+                                  }
+                                 },
+                                 "B": {
+                                  "block": {
+                                   "type": "math_number",
+                                   "id": "CoBX~-Iz0.nM*aBjsF_Q",
+                                   "fields": {
+                                    "NUM": 450
+                                   }
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             },
+                             "next": {
+                              "block": {
+                               "type": "velocity_car",
+                               "id": "a;{I?!tFA~U.qs(z.zeo",
+                               "fields": {
+                                "CAR": "2021 Lamborghini Huracán STO"
+                               },
+                               "next": {
+                                "block": {
+                                 "type": "velocity_show",
+                                 "id": "3?(90r]`q+HK`XhzgK`G",
+                                 "fields": {
+                                  "LABEL": "lb per hp"
+                                 },
+                                 "inputs": {
+                                  "VALUE": {
+                                   "block": {
+                                    "type": "math_arithmetic",
+                                    "id": "9hN,(|,bTuckuc@k9ZiW",
+                                    "fields": {
+                                     "OP": "DIVIDE"
+                                    },
+                                    "inputs": {
+                                     "A": {
+                                      "block": {
+                                       "type": "math_number",
+                                       "id": "10(F$MD8#1}Qjw$157z*",
+                                       "fields": {
+                                        "NUM": 3000
+                                       }
+                                      }
+                                     },
+                                     "B": {
+                                      "block": {
+                                       "type": "math_number",
+                                       "id": "9k%zP%7sFSBv:`^38/O!",
+                                       "fields": {
+                                        "NUM": 631
+                                       }
+                                      }
+                                     }
+                                    }
+                                   }
+                                  }
+                                 },
+                                 "next": {
+                                  "block": {
+                                   "type": "velocity_car",
+                                   "id": "S`L,mX50arnsM06TMmCe",
+                                   "fields": {
+                                    "CAR": "2014 Porsche 918 Spyder"
+                                   },
+                                   "next": {
+                                    "block": {
+                                     "type": "velocity_show",
+                                     "id": "y5uT$1(*eSE%XA0v?v5O",
+                                     "fields": {
+                                      "LABEL": "lb per hp"
+                                     },
+                                     "inputs": {
+                                      "VALUE": {
+                                       "block": {
+                                        "type": "math_arithmetic",
+                                        "id": "1PEu_WA`~uR#Pp%0zKL_",
+                                        "fields": {
+                                         "OP": "DIVIDE"
+                                        },
+                                        "inputs": {
+                                         "A": {
+                                          "block": {
+                                           "type": "math_number",
+                                           "id": "BGC)4T{~zm:gU|^ss~Yk",
+                                           "fields": {
+                                            "NUM": 3691
+                                           }
+                                          }
+                                         },
+                                         "B": {
+                                          "block": {
+                                           "type": "math_number",
+                                           "id": "*XxuNy6%Fo:r~f4jX4Nq",
+                                           "fields": {
+                                            "NUM": 887
+                                           }
+                                          }
+                                         }
+                                        }
+                                       }
+                                      }
+                                     },
+                                     "next": {
+                                      "block": {
+                                       "type": "velocity_car",
+                                       "id": "N.:kUAK^isq!y[,z?#tH",
+                                       "fields": {
+                                        "CAR": "2009 Pagani Zonda R"
+                                       },
+                                       "next": {
+                                        "block": {
+                                         "type": "velocity_show",
+                                         "id": "_@Er/LiqM+M)hbj(]7*_",
+                                         "fields": {
+                                          "LABEL": "lb per hp"
+                                         },
+                                         "inputs": {
+                                          "VALUE": {
+                                           "block": {
+                                            "type": "math_arithmetic",
+                                            "id": "%dq~1;aER+*;}U2@nK|g",
+                                            "fields": {
+                                             "OP": "DIVIDE"
+                                            },
+                                            "inputs": {
+                                             "A": {
+                                              "block": {
+                                               "type": "math_number",
+                                               "id": ",$QUCiUh6u2:U@_6Y5cu",
+                                               "fields": {
+                                                "NUM": 2359
+                                               }
+                                              }
+                                             },
+                                             "B": {
+                                              "block": {
+                                               "type": "math_number",
+                                               "id": "^ToFZMK3o])gw2?M8{C_",
+                                               "fields": {
+                                                "NUM": 750
+                                               }
+                                              }
+                                             }
+                                            }
+                                           }
+                                          }
+                                         },
+                                         "next": {
+                                          "block": {
+                                           "type": "velocity_car",
+                                           "id": "e,tJnPd~R-XiM$0M,i`6",
+                                           "fields": {
+                                            "CAR": "2015 Ferrari LaFerrari"
+                                           },
+                                           "next": {
+                                            "block": {
+                                             "type": "velocity_show",
+                                             "id": "NnC[@/x[neW_Rl/6!1=_",
+                                             "fields": {
+                                              "LABEL": "lb per hp"
+                                             },
+                                             "inputs": {
+                                              "VALUE": {
+                                               "block": {
+                                                "type": "math_arithmetic",
+                                                "id": "ecx4Sv^l:GdegTE[j-mB",
+                                                "fields": {
+                                                 "OP": "DIVIDE"
+                                                },
+                                                "inputs": {
+                                                 "A": {
+                                                  "block": {
+                                                   "type": "math_number",
+                                                   "id": "xQUZ,Xqs=?{dy:(WpkCP",
+                                                   "fields": {
+                                                    "NUM": 2976
+                                                   }
+                                                  }
+                                                 },
+                                                 "B": {
+                                                  "block": {
+                                                   "type": "math_number",
+                                                   "id": "a?6gNrp1+y/[`GmM*!(l",
+                                                   "fields": {
+                                                    "NUM": 963
+                                                   }
+                                                  }
+                                                 }
+                                                }
+                                               }
+                                              }
+                                             }
+                                            }
+                                           }
+                                          }
+                                         }
+                                        }
+                                       }
+                                      }
+                                     }
+                                    }
+                                   }
+                                  }
+                                 }
+                                }
+                               }
+                              }
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "savedAt": "2026-10-03T06:29:52.146Z",
+   "_saved_at": 1791008992226
+  },
+  "trading-rulebook": {
+   "missions": {},
+   "tried": [],
+   "settings": {
+    "mode": "pf",
+    "tk": "SPY",
+    "rule": {
+     "kind": "dip",
+     "drop": 10,
+     "rise": 40
+    },
+    "mem": {
+     "ma": {
+      "n": 100
+     },
+     "cross": {
+      "fast": 50,
+      "slow": 100
+     },
+     "dip": {
+      "drop": 10,
+      "rise": 40
+     }
+    },
+    "fee": 1,
+    "from": 2020,
+    "to": 2026,
+    "pfFrom": 2015,
+    "pfTo": 2019,
+    "log": false,
+    "locked": {
+     "sig": "SPY|d10-40|1|2015|2019",
+     "rule": {
+      "kind": "dip",
+      "drop": 10,
+      "rise": 40
+     },
+     "pastRank": 1,
+     "futRank": 1
+    },
+    "tuned": null
+   },
+   "locks": {
+    "SPY2019": 2
+   },
+   "_saved_at": 1793683617296
+  },
+  "xstate": {
+   "senna-gtr": 1790653623082,
+   "r34-gtr": 1790653630660,
+   "zonda-r": 1790813761859,
+   "918-spyder": 1791154516715,
+   "_saved_at": 1791166641078
+  },
+  "tracker": {
+   "items": [
+    {
+     "id": "tmveljdm8of2",
+     "text": "get the live market tracker for cars working",
+     "done": false,
+     "ts": 1792374565040
+    },
+    {
+     "id": "tmvelkl9zt9f",
+     "text": "form 2 ideas or bring 2 ideas to life",
+     "done": false,
+     "ts": 1792374621623
+    }
+   ],
+   "_saved_at": 1794015873715
+  }
+ },
+ "cases": []
+}

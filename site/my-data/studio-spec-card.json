@@ -1,0 +1,181 @@
+{
+ "workspace": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "spec_title",
+     "id": ")%_.B%p,9-$OdA`k_0Ci",
+     "x": 65,
+     "y": -117,
+     "fields": {
+      "CAR": "2019 McLaren Senna GTR"
+     },
+     "next": {
+      "block": {
+       "type": "spec_accent",
+       "id": "OSYoGp[mKE8A|Q[6.DMo",
+       "fields": {
+        "COL": "#eceef2"
+       },
+       "next": {
+        "block": {
+         "type": "spec_big",
+         "id": "q_$4?,^p(ylW%)-,*Dvl",
+         "fields": {
+          "LABEL": "0-60"
+         },
+         "inputs": {
+          "VALUE": {
+           "block": {
+            "type": "text",
+            "id": "CX,KFlquUr*@VQf9b^ph",
+            "fields": {
+             "TEXT": "2.5 - 2.8"
+            }
+           }
+          }
+         },
+         "next": {
+          "block": {
+           "type": "spec_row",
+           "id": "Su3_TZQY68HTpq[r7:Uj",
+           "fields": {
+            "LABEL": "Engine"
+           },
+           "inputs": {
+            "VALUE": {
+             "block": {
+              "type": "text",
+              "id": "h8N_gPnUQ?-$Q[9|h)9K",
+              "fields": {
+               "TEXT": "4.0-liter twin turbocharged V8 "
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "spec_note",
+             "id": "TK$D9GAetOkhW7,l|.L/",
+             "fields": {
+              "TEXT": "Code: M840TR "
+             },
+             "next": {
+              "block": {
+               "type": "spec_note",
+               "id": "I)9HKzB/%1x*QPpaEcRf",
+               "fields": {
+                "TEXT": "Power: 825 PS / 814HP "
+               },
+               "next": {
+                "block": {
+                 "type": "spec_note",
+                 "id": "U.g{7i^tXK+hp4PlsjM!",
+                 "fields": {
+                  "TEXT": "Torque: 800nm / 590 LB-FT "
+                 },
+                 "next": {
+                  "block": {
+                   "type": "spec_note",
+                   "id": "kr+X;ZEswoj+_*~iZf+x",
+                   "fields": {
+                    "TEXT": "Redline: approximately 8,400 RPM"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "spec_title",
+     "id": "|MOM]EYy-rLUcVX13-MY",
+     "x": 65,
+     "y": 351,
+     "fields": {
+      "CAR": "2018 Lamborghini Aventador SVJ"
+     },
+     "next": {
+      "block": {
+       "type": "spec_accent",
+       "id": "wOkiyCp]A`+M=W2CA%zm",
+       "fields": {
+        "COL": "#e05555"
+       },
+       "next": {
+        "block": {
+         "type": "spec_big",
+         "id": "iPI-TqXz1.--F!nC#JDN",
+         "fields": {
+          "LABEL": "0-60"
+         },
+         "inputs": {
+          "VALUE": {
+           "block": {
+            "type": "text",
+            "id": "J91rL:o`wYtqHZ[B#pV]",
+            "fields": {
+             "TEXT": "2.8"
+            }
+           }
+          }
+         },
+         "next": {
+          "block": {
+           "type": "spec_row",
+           "id": "Vg/P552pP/n@T3404(oK",
+           "fields": {
+            "LABEL": "Engine"
+           },
+           "inputs": {
+            "VALUE": {
+             "block": {
+              "type": "text",
+              "id": "XwqT+Ovyzm?nuj]s#No=",
+              "fields": {
+               "TEXT": "6.5-liter naturally aspirated V12 "
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "spec_note",
+             "id": "[OF#f=diY)t?.nsJL[$O",
+             "fields": {
+              "TEXT": "power: 770 PS / HP ( SAE ) at 8500 RPM "
+             },
+             "next": {
+              "block": {
+               "type": "spec_note",
+               "id": "aUjnJg6~pZ{H6TE_hC+d",
+               "fields": {
+                "TEXT": "Torque: 720 Nm / 531 LB-FT at 6750 RPM "
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "savedAt": "2026-10-03T06:20:59.498Z",
+ "_saved_at": 1791008459617
+}

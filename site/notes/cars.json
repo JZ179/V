@@ -1,0 +1,82 @@
+{
+ "cars": [
+  {
+   "slug": "senna-gtr",
+   "year": "2019",
+   "make": "McLaren",
+   "model": "Senna GTR"
+  },
+  {
+   "slug": "r34-gtr",
+   "year": "1999",
+   "make": "Nissan",
+   "model": "Skyline GT-R R34"
+  },
+  {
+   "slug": "wrx-sti",
+   "year": "2005",
+   "make": "Subaru",
+   "model": "Impreza WRX STI"
+  },
+  {
+   "slug": "supra-mk4",
+   "year": "1997",
+   "make": "Toyota",
+   "model": "Supra MK4 (A80)"
+  },
+  {
+   "slug": "countach",
+   "year": "1985",
+   "make": "Lamborghini",
+   "model": "Countach LP5000 QV"
+  },
+  {
+   "slug": "aventador",
+   "year": "2018",
+   "make": "Lamborghini",
+   "model": "Aventador SVJ"
+  },
+  {
+   "slug": "huracan",
+   "year": "2021",
+   "make": "Lamborghini",
+   "model": "Huracán STO"
+  },
+  {
+   "slug": "918-spyder",
+   "year": "2014",
+   "make": "Porsche",
+   "model": "918 Spyder"
+  },
+  {
+   "slug": "zonda-r",
+   "year": "2009",
+   "make": "Pagani",
+   "model": "Zonda R"
+  },
+  {
+   "slug": "laferrari",
+   "year": "2015",
+   "make": "Ferrari",
+   "model": "LaFerrari"
+  }
+ ],
+ "kinds": [
+  {
+   "k": "know",
+   "label": "Something I know"
+  },
+  {
+   "k": "wrong",
+   "label": "Something looks wrong"
+  },
+  {
+   "k": "heard",
+   "label": "Something I heard"
+  },
+  {
+   "k": "find",
+   "label": "Go find out…"
+  }
+ ]
+}

@@ -1,0 +1,1206 @@
+<!doctype html><html lang="en"><head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<link rel="apple-touch-icon" href="/investor-pack/brand/velocity-mark-icon.svg">
+<link rel="icon" href="/investor-pack/brand/velocity-mark-icon.svg">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<title>Studio</title>
+<style>
+:root{--o:#FF6A00;--bg:#07080b;--pnl:#101218;--ln:#1e2129;--tx:#eceef2;--mu:#8e94a3;--gd:#3fb984}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0}
+
+/* ── the shelf ───────────────────────────────────────────────────────────────────────────── */
+.shelf{max-width:1100px;margin:0 auto;padding:46px 24px 80px}
+.mast{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.mast img{width:38px;height:38px}
+.mast h1{font-family:Orbitron,system-ui,sans-serif;font-size:clamp(28px,5vw,42px);
+  font-weight:800;letter-spacing:.01em;margin:0;text-transform:uppercase}
+.mast .whose{font-family:Orbitron,system-ui,sans-serif;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mu);padding:5px 11px;border:1px solid var(--ln);
+  border-radius:999px;align-self:center}
+@media(max-width:560px){.mast .home{margin-left:0}}
+.mast .home{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mu);padding:8px 12px;border:1px solid var(--ln);
+  border-radius:9px}
+.mast .home:hover{color:var(--o);border-color:var(--o)}
+.sub{color:var(--mu);font-size:15px;margin:0 0 36px;max-width:60ch;line-height:1.55}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--pnl);border:1px solid var(--ln);border-radius:14px;padding:20px;
+  display:flex;flex-direction:column;gap:9px;transition:border-color .18s,transform .18s}
+.card.on:hover{border-color:var(--o);transform:translateY(-2px)}
+.card .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:700}
+.card h2{font-family:Orbitron,system-ui,sans-serif;font-size:19px;margin:0;font-weight:700}
+.card p{margin:0;color:var(--mu);font-size:13.5px;line-height:1.5}
+.card .makes{color:#c3c9d4;font-size:13px;line-height:1.5}
+.card .go{margin-top:auto;padding-top:12px;font-size:12px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--o)}
+.card.off{opacity:.5}
+.card.off .go{color:var(--mu)}
+
+/* ── what he built, published ──────────────────────────────────────────────────────────── */
+.built{display:none}
+.built.on{display:block}
+.builtlink{display:block;margin-top:22px;font-size:13px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--o)}
+.builtlink:hover{text-decoration:underline}
+.bcard{background:var(--pnl);border:1px solid var(--ln);border-radius:14px;padding:20px;
+  margin-bottom:16px}
+.bhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.bhead h3{font-family:Orbitron,system-ui,sans-serif;font-size:17px;margin:0;font-weight:700}
+.bmeta{margin:5px 0 0;color:var(--mu);font-size:12px}
+.bout{min-height:40px}
+.bcode{margin-top:16px;border-top:1px solid var(--ln);padding-top:12px}
+.bcode summary{color:var(--mu);font-size:12px;cursor:pointer;letter-spacing:.06em}
+.bcode summary:hover{color:var(--tx)}
+.bcode pre{font-family:"DM Mono",ui-monospace,monospace;font-size:12px;line-height:1.6;
+  color:#cfd5e0;white-space:pre-wrap;margin:10px 0 0}
+
+/* ── the bench ───────────────────────────────────────────────────────────────────────────── */
+.bench{display:none;height:100%;grid-template-rows:auto 1fr}
+.bench.on{display:grid}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln);
+  background:var(--pnl)}
+.bar .nm{font-family:Orbitron,system-ui,sans-serif;font-weight:700;font-size:15px;margin-right:auto}
+.bar .back{color:var(--mu);font-size:13px;padding:7px 10px;border-radius:8px;background:transparent}
+.bar .back:hover{color:var(--tx)}
+.btn{padding:8px 15px;border-radius:9px;font-size:12.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;background:#1b1f28;color:var(--tx)}
+.btn:hover{background:#232834}
+.btn.run{background:var(--o);color:#1a0d00}
+.btn.run:hover{filter:brightness(1.1)}
+.btn.ship{background:transparent;border:1px solid var(--ln);color:var(--mu)}
+.btn.ship:hover{border-color:var(--o);color:var(--o)}
+.btn[disabled]{opacity:.45;cursor:default}
+.said{font-size:12px;color:var(--gd);min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;max-width:230px}
+
+.panes{display:grid;grid-template-columns:1fr 390px;min-height:0}
+#ws{min-height:0;background:var(--bg)}
+.side{border-left:1px solid var(--ln);display:grid;grid-template-rows:1fr 1fr;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0}
+.pane h3{margin:0;padding:9px 14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mu);border-bottom:1px solid var(--ln);font-weight:700;display:flex;gap:8px;
+  align-items:center}
+.pane h3 b{color:var(--o);font-weight:700}
+.pane .body{flex:1;overflow:auto;padding:12px 14px;min-height:0}
+#py{font-family:"DM Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.65;
+  white-space:pre;color:#cfd5e0;margin:0}
+.side .pane+.pane{border-top:1px solid var(--ln)}
+.row{display:flex;justify-content:space-between;gap:14px;padding:9px 11px;border-radius:9px;
+  background:#15181f;border:1px solid var(--ln);margin-bottom:8px}
+.row .l{color:var(--mu);font-size:13px}
+.row .v{font-family:Orbitron,system-ui,sans-serif;font-weight:700;font-size:15px;color:var(--o)}
+.gap{height:14px}
+.carname{font-family:Orbitron,system-ui,sans-serif;font-size:13px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--tx);margin:0 0 11px}
+.hint{color:var(--mu);font-size:13px;line-height:1.55}
+.err{color:#ff7a6b;font-family:"DM Mono",ui-monospace,monospace;font-size:12.5px;
+  white-space:pre-wrap;line-height:1.55}
+/* the spec card he builds — the artifact itself, not chrome around it */
+.card2{border:1px solid var(--ln);border-radius:14px;background:#15181f;overflow:hidden;
+  padding:18px 18px 16px;position:relative}
+.card2::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--ac)}
+.c2-k{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ac);font-weight:800}
+.c2-t{font-family:Orbitron,system-ui,sans-serif;font-size:17px;font-weight:700;margin:7px 0 14px;
+  line-height:1.25;color:var(--tx)}
+.c2-big{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:11px 0 13px;border-bottom:1px solid var(--ln);margin-bottom:11px}
+.c2-big span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);font-weight:700}
+.c2-big b{font-family:Orbitron,system-ui,sans-serif;font-size:30px;line-height:1;color:var(--ac)}
+.c2-r{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:13.5px}
+.c2-r+.c2-r{border-top:1px solid #1a1d25}
+.c2-r span{color:var(--mu)}
+.c2-r b{color:var(--tx);font-weight:600;text-align:right}
+.c2-n{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);
+  font-size:12.5px;font-style:italic;line-height:1.5}
+/* the dyno plot — recessive grid and axes, one 2px line, markers ringed in the panel colour
+   so overlapping readings stay countable. Text wears text tokens, never the series colour. */
+.chart{position:relative;margin-top:2px;padding-top:26px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .gl{stroke:#1e2129;stroke-width:1}
+.chart .ax{fill:var(--mu);font-size:10px;font-family:Inter,system-ui,sans-serif;letter-spacing:.06em}
+.chart .ln{fill:none;stroke:var(--o);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .pt{fill:var(--o);stroke:var(--pnl);stroke-width:2}
+.chart .pk{fill:none;stroke:var(--o);stroke-width:2;opacity:.55}
+.chart .pl{fill:var(--tx);font-size:11px;font-weight:700;font-family:Inter,system-ui,sans-serif}
+.chart .cross{stroke:#39404e;stroke-width:1;stroke-dasharray:3 3}
+.chart .cap{margin:8px 0 0;color:var(--mu);font-size:11.5px;text-align:center}
+.chart .tip{position:absolute;top:0;transform:translateX(-50%);padding:4px 9px;border-radius:7px;
+  background:#1b1f28;border:1px solid var(--ln);color:var(--tx);font-size:11.5px;white-space:nowrap;
+  pointer-events:none}
+/* the livery he paints */
+.livery{margin-top:2px}
+.livery svg{width:100%;height:auto;display:block}
+.livery .lvn{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:86px;
+  letter-spacing:-.03em}
+.livery .rl{stroke:#2a303c;stroke-width:2}
+.livery .rt{fill:var(--mu);font-size:19px;font-family:Inter,system-ui,sans-serif}
+.livery .cap{margin:8px 0 0;color:var(--mu);font-size:11.5px;text-align:center}
+/* the drag strip */
+.race{margin-top:2px}
+.race svg{width:100%;height:auto;display:block}
+.race .rd{stroke:#242a35;stroke-width:2}
+.race .fin{stroke:#4a515f;stroke-width:3;stroke-dasharray:7 7}
+.race .ln{font-family:Orbitron,system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:.12em}
+.race .lr{fill:var(--mu);font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600}
+.race .verdict{margin:12px 0 0;text-align:center;color:var(--tx);font-family:Orbitron,system-ui,sans-serif;
+  font-size:14px;font-weight:700;min-height:1.2em}
+.race .replay{display:block;margin:10px auto 0;padding:8px 16px;border-radius:9px;background:#1b1f28;
+  color:var(--tx);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.race .replay:hover{background:#232834}
+.printed{color:#8e94a3;font-family:"DM Mono",ui-monospace,monospace;font-size:12.5px;
+  white-space:pre-wrap;line-height:1.6;margin-top:10px}
+
+/* ── the phone ───────────────────────────────────────────────────────────────────────────── */
+/* Not a broken bench and not an apology — it tells him where the bench is and why, and the
+   shelf behind it still reads fine, so the trip was not wasted. */
+.small{display:none;position:fixed;inset:0;z-index:9999;background:rgba(7,8,11,.93);
+  padding:28px;place-items:center;text-align:center;backdrop-filter:blur(3px)}
+.small .in{max-width:380px}
+.small img{width:52px;margin-bottom:18px}
+.small h2{font-family:Orbitron,system-ui,sans-serif;font-size:21px;margin:0 0 12px}
+.small p{color:var(--mu);font-size:14.5px;line-height:1.6;margin:0 0 20px}
+.small button{padding:11px 18px;border-radius:10px;background:#1b1f28;color:var(--tx);
+  font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:900px){ .small.ask{display:grid} }
+.blocklyToolboxDiv{border-right:1px solid var(--ln)}
+</style></head><body>
+
+<div class="shelf" id="shelf">
+  <div class="mast">
+    <img src="/investor-pack/brand/velocity-mark-icon.svg" alt="" width="38" height="38">
+    <h1>Studio</h1>
+    <span class="whose" id="whose"></span>
+    <a class="home" href="/">Velocity →</a>
+  </div>
+  <p class="sub">Pick something to build. Every one of these is real code — you drag the blocks,
+    and the actual Python shows up next to them as you go.</p>
+  <div class="cards" id="cards"></div>
+  <a class="builtlink" id="builtlink" href="#/built"></a>
+</div>
+
+<div class="built" id="built">
+  <div class="shelf">
+    <div class="mast">
+      <img src="/investor-pack/brand/velocity-mark-icon.svg" alt="" width="38" height="38">
+      <h1>Built</h1>
+      <a class="home" href="#/">← Studio</a>
+    </div>
+    <p class="sub">Everything you made and sent over. These run the same code you wrote —
+      the page is just pressing Run for you.</p>
+    <div id="builtlist"></div>
+  </div>
+</div>
+
+<div class="bench" id="bench">
+  <div class="bar">
+    <button class="back" id="back">← Studio</button>
+    <span class="nm" id="bname"></span>
+    <span class="said" id="said"></span>
+    <button class="btn" id="save">Save</button>
+    <button class="btn ship" id="ship">Send to Colton</button>
+    <button class="btn run" id="run">Run</button>
+  </div>
+  <div class="panes">
+    <div id="ws"></div>
+    <div class="side">
+      <div class="pane">
+        <h3>Python <b>— this is what your blocks say</b></h3>
+        <div class="body"><pre id="py"></pre></div>
+      </div>
+      <div class="pane">
+        <h3>Result</h3>
+        <div class="body" id="out"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="small" id="small">
+  <div class="in">
+    <img src="/investor-pack/brand/velocity-mark-icon.svg" alt="" width="52" height="52">
+    <h2>Grab a laptop</h2>
+    <p>Nothing's broken — the bench just needs a bigger screen than this. Blocks are hard to
+      drag on a phone, so Studio opens on a desktop. Everything you've saved will be waiting.</p>
+    <button id="smallok">Back to the shelf</button>
+  </div>
+</div>
+
+<script src="vendor/blockly.min.js"></script>
+<script src="vendor/python_compressed.js"></script>
+<script src="vendor/skulpt.min.js"></script>
+<script src="vendor/skulpt-stdlib.js"></script>
+<script>
+const BUILDS = [{"id": "zero-sixty", "name": "0–60 Calculator", "kicker": "Numbers", "blurb": "Work out how quick a car is from its power and its weight.", "makes": "A spec readout you can point at any car in your garage.", "ready": true}, {"id": "spec-card", "name": "Spec Card", "kicker": "Layout", "blurb": "Lay out a car's numbers so they actually look like something.", "makes": "A card for one of your cars, built out of your own code.", "ready": true}, {"id": "livery", "name": "Livery Designer", "kicker": "Paint", "blurb": "Paint a body, add stripes, put a number on the door.", "makes": "A livery you drew with code instead of a mouse.", "ready": true}, {"id": "race", "name": "Drag Race", "kicker": "Motion", "blurb": "Code how two cars pull away, then race them.", "makes": "A race you can run again with different numbers.", "ready": true}, {"id": "dyno", "name": "Dyno Graph", "kicker": "Data", "blurb": "Turn a list of numbers into a power curve.", "makes": "A graph of an engine from the numbers up.", "ready": true}];
+const CARS   = ["2019 McLaren Senna GTR", "1999 Nissan Skyline GT-R R34", "2005 Subaru Impreza WRX STI", "1997 Toyota Supra MK4 (A80)", "1985 Lamborghini Countach LP5000 QV", "2018 Lamborghini Aventador SVJ", "2021 Lamborghini Huracán STO", "2014 Porsche 918 Spyder", "2009 Pagani Zonda R", "2015 Ferrari LaFerrari"];
+const SEEDCAR = "1997 Toyota Supra MK4 (A80)";
+const ART = {"coupe": {"viewBox": "0 0 1000 288", "paths": [{"cls": "body", "d": "M 554.6 0.0 C 565.2 0.0 596.2 -0.4 616.9 1.2 C 637.7 2.7 666.5 6.1 679.2 9.4 C 691.9 12.7 680.2 14.7 693.3 21.2 C 706.4 27.6 738.9 40.5 757.9 48.2 C 776.9 55.8 792.6 62.5 807.3 67.0 C 822.0 71.5 832.7 74.2 846.1 75.2 C 859.4 76.2 880.3 74.0 887.2 72.9 C 894.0 71.7 880.9 73.4 887.2 68.2 C 893.5 62.9 916.8 46.4 924.8 41.1 C 932.8 35.8 926.0 37.4 935.4 36.4 C 944.8 35.4 973.4 35.1 981.2 35.3 C 989.0 35.4 983.7 34.7 982.4 37.6 C 981.0 40.5 975.5 47.0 973.0 52.9 C 970.4 58.8 967.9 67.4 967.1 72.9 C 966.3 78.3 966.9 82.5 968.3 85.8 C 969.6 89.1 973.2 88.7 975.3 92.8 C 977.5 96.9 985.1 107.5 981.2 110.5 C 977.3 113.4 957.3 109.9 951.8 110.5 C 946.3 111.0 948.9 110.8 948.3 114.0 C 947.7 117.1 947.9 126.3 948.3 129.3 C 948.7 132.2 944.4 131.2 950.6 131.6 C 956.9 132.0 977.7 129.7 985.9 131.6 C 994.1 133.6 997.6 136.1 1000.0 143.4 C 1002.4 150.6 1002.0 166.1 1000.0 175.1 C 998.0 184.1 989.6 192.3 988.2 197.4 C 986.9 202.5 991.4 202.7 991.8 205.6 C 992.2 208.6 991.4 212.9 990.6 215.0 C 989.8 217.2 992.0 217.2 987.1 218.6 C 982.2 219.9 982.0 220.3 961.2 223.3 C 940.5 226.2 879.4 234.4 862.5 236.2 C 845.7 238.0 860.6 237.4 860.2 233.8 C 859.8 230.3 860.9 222.5 860.2 215.0 C 859.4 207.6 859.4 198.8 855.5 189.2 C 851.5 179.6 842.3 164.9 836.7 157.5 C 831.0 150.0 827.1 148.3 821.4 144.5 C 815.7 140.8 808.1 137.3 802.6 135.1 C 797.1 133.0 795.5 132.2 788.5 131.6 C 781.4 131.0 770.5 129.5 760.3 131.6 C 750.1 133.8 736.0 139.6 727.4 144.5 C 718.8 149.4 713.1 156.3 708.6 161.0 C 704.1 165.7 703.7 164.7 700.4 172.7 C 697.0 180.8 690.8 197.6 688.6 209.2 C 686.4 220.7 754.4 236.6 687.4 242.1 C 620.4 247.6 354.1 249.5 286.7 242.1 C 219.3 234.6 284.6 207.4 283.2 197.4 C 281.8 187.4 281.8 188.8 278.5 182.1 C 275.2 175.5 268.3 163.7 263.2 157.5 C 258.1 151.2 253.0 148.1 247.9 144.5 C 242.9 141.0 238.2 138.5 232.7 136.3 C 227.2 134.2 222.5 132.4 215.0 131.6 C 207.6 130.8 198.2 129.5 188.0 131.6 C 177.8 133.8 163.3 138.9 153.9 144.5 C 144.5 150.2 137.7 156.9 131.6 165.7 C 125.5 174.5 120.4 183.7 117.5 197.4 C 114.6 211.1 127.9 239.7 114.0 247.9 C 100.1 256.2 52.1 247.7 34.1 246.8 C 16.1 245.8 11.0 245.4 5.9 242.1 C 0.8 238.7 3.1 230.1 3.5 226.8 C 3.9 223.5 7.4 225.0 8.2 222.1 C 9.0 219.2 8.8 211.7 8.2 209.2 C 7.6 206.6 4.9 210.1 4.7 206.8 C 4.5 203.5 7.8 192.9 7.1 189.2 C 6.3 185.5 1.2 188.4 0.0 184.5 C -1.2 180.6 -4.5 172.3 0.0 165.7 C 4.5 159.0 16.5 151.4 27.0 144.5 C 37.6 137.7 45.4 131.2 63.5 124.6 C 81.5 117.9 105.4 110.5 135.1 104.6 C 164.9 98.7 210.7 92.6 242.1 89.3 C 273.4 86.0 309.0 84.8 323.1 84.6 C 337.3 84.4 319.8 87.0 326.7 88.1 C 333.5 89.3 347.2 98.1 364.3 91.7 C 381.3 85.2 409.3 61.1 428.9 49.4 C 448.5 37.6 472.0 26.8 481.8 21.2 C 491.6 15.5 487.1 17.0 487.7 15.3 C 488.2 13.5 480.2 12.5 485.3 10.6 C 490.4 8.6 506.9 5.1 518.2 3.5 C 529.6 2.0 547.4 1.8 553.5 1.2 C 559.5 0.6 544.1 0.0 554.6 0.0 Z"}, {"cls": "glass", "d": "M 547.6 14.1 C 556.0 14.1 580.3 13.5 596.9 15.3 C 613.6 17.0 629.3 19.0 647.5 24.7 C 665.7 30.4 692.9 42.7 706.2 49.4 C 719.5 56.0 723.7 60.5 727.4 64.6 C 731.1 68.7 729.5 71.7 728.6 74.0 C 727.6 76.4 728.8 77.4 721.5 78.7 C 714.3 80.1 731.9 80.3 685.1 82.3 C 638.3 84.2 481.0 91.1 440.7 90.5 C 400.3 89.9 443.2 82.3 443.0 78.7 C 442.8 75.2 443.4 71.3 439.5 69.3 C 435.6 67.4 422.4 67.8 419.5 67.0 C 416.6 66.2 409.7 71.7 421.9 64.6 C 434.0 57.6 477.1 32.5 492.4 24.7 C 507.6 16.8 504.5 19.2 513.5 17.6 C 522.5 16.1 540.7 15.9 546.4 15.3 C 552.1 14.7 539.2 14.1 547.6 14.1 Z"}, {"cls": "glass", "d": "M 685.1 11.8 C 692.3 13.3 717.8 18.0 729.7 21.2 C 741.7 24.3 751.7 29.2 756.8 30.6 C 761.8 31.9 747.2 25.7 760.3 29.4 C 773.4 33.1 821.2 48.0 835.5 52.9 C 849.8 57.8 842.1 57.4 846.1 58.8 C 850.0 60.1 856.4 60.1 859.0 61.1 C 861.5 62.1 857.0 63.1 861.3 64.6 C 865.6 66.2 883.9 68.9 884.8 70.5 C 885.8 72.1 875.8 73.8 867.2 74.0 C 858.6 74.2 842.9 73.1 833.1 71.7 C 823.3 70.3 830.4 73.8 808.5 65.8 C 786.5 57.8 721.5 31.7 701.5 23.5 C 681.6 15.3 691.1 18.4 688.6 16.5 C 686.1 14.5 686.8 12.5 686.3 11.8 C 685.7 11.0 677.8 10.2 685.1 11.8 Z"}, {"cls": "glass", "d": "M 481.8 11.8 C 482.6 11.8 485.1 11.8 485.3 12.9 C 485.5 14.1 494.7 11.6 483.0 18.8 C 471.2 26.0 434.8 44.5 414.8 56.4 C 394.8 68.4 376.2 85.2 363.1 90.5 C 350.0 95.8 342.0 89.1 336.1 88.1 C 330.2 87.2 314.3 93.0 327.8 84.6 C 341.4 76.2 391.7 49.5 417.2 37.6 C 442.6 25.7 469.8 17.2 480.6 12.9 C 491.4 8.6 481.0 11.8 481.8 11.8 Z"}, {"cls": "glass", "d": "M 191.5 132.8 C 194.9 132.6 203.7 132.0 210.3 132.8 C 217.0 133.6 225.6 135.5 231.5 137.5 C 237.4 139.4 240.3 140.8 245.6 144.5 C 250.9 148.3 257.9 153.3 263.2 159.8 C 268.5 166.3 274.2 176.7 277.3 183.3 C 280.5 190.0 281.0 190.4 282.0 199.8 C 283.0 209.2 284.8 233.1 283.2 239.7 C 281.6 246.4 273.6 243.4 272.6 239.7 C 271.6 236.0 276.7 224.2 277.3 217.4 C 277.9 210.5 277.9 206.0 276.1 198.6 C 274.4 191.1 269.5 178.6 266.7 172.7 C 264.0 166.9 264.4 168.0 259.7 163.3 C 255.0 158.6 244.2 148.6 238.5 144.5 C 232.9 140.4 230.1 140.2 225.6 138.7 C 221.1 137.1 217.8 135.7 211.5 135.1 C 205.2 134.5 197.2 133.0 188.0 135.1 C 178.8 137.3 163.9 143.8 156.3 148.1 C 148.6 152.4 146.3 156.3 142.2 161.0 C 138.1 165.7 134.7 169.6 131.6 176.3 C 128.5 182.9 124.8 192.9 123.4 200.9 C 122.0 209.0 122.2 217.0 123.4 224.4 C 124.6 231.9 131.6 242.1 130.4 245.6 C 129.3 249.1 118.3 253.2 116.3 245.6 C 114.4 238.0 117.9 209.2 118.7 199.8 C 119.5 190.4 118.7 194.7 121.0 189.2 C 123.4 183.7 126.9 174.3 132.8 166.9 C 138.7 159.4 149.2 149.6 156.3 144.5 C 163.3 139.4 169.4 138.1 175.1 136.3 C 180.8 134.5 187.6 134.5 190.4 134.0 C 193.1 133.4 188.2 133.0 191.5 132.8 Z"}, {"cls": "glass", "d": "M 763.8 132.8 C 767.3 132.6 776.9 132.0 783.8 132.8 C 790.6 133.6 798.5 135.1 804.9 137.5 C 811.4 139.8 817.3 143.2 822.6 146.9 C 827.8 150.6 832.7 155.5 836.7 159.8 C 840.6 164.1 843.1 167.5 846.1 172.7 C 849.0 178.0 852.1 181.7 854.3 191.5 C 856.4 201.3 859.8 224.8 859.0 231.5 C 858.2 238.2 851.2 237.2 849.6 231.5 C 848.0 225.8 851.9 208.4 849.6 197.4 C 847.2 186.4 841.0 173.9 835.5 165.7 C 830.0 157.5 822.4 152.4 816.7 148.1 C 811.0 143.8 806.7 142.0 801.4 139.8 C 796.1 137.7 791.2 135.9 785.0 135.1 C 778.7 134.4 770.5 134.4 763.8 135.1 C 757.1 135.9 750.7 137.7 745.0 139.8 C 739.3 142.0 735.8 143.0 729.7 148.1 C 723.7 153.2 713.5 163.9 708.6 170.4 C 703.7 176.9 702.3 181.2 700.4 186.8 C 698.4 192.5 696.8 195.7 696.8 204.5 C 696.8 213.3 701.3 233.8 700.4 239.7 C 699.4 245.6 692.3 246.4 691.0 239.7 C 689.6 233.1 689.8 211.7 692.1 199.8 C 694.5 187.8 701.5 175.1 705.1 168.0 C 708.6 161.0 709.2 161.4 713.3 157.5 C 717.4 153.5 723.9 148.1 729.7 144.5 C 735.6 141.0 743.0 138.1 748.5 136.3 C 754.0 134.5 760.1 134.5 762.6 134.0 C 765.2 133.4 760.3 133.0 763.8 132.8 Z"}, {"cls": "glass", "d": "M 238.5 208.0 C 238.9 208.2 238.5 210.3 239.7 210.3 C 240.9 210.3 244.6 206.4 245.6 208.0 C 246.6 209.6 246.6 215.4 245.6 219.7 C 244.6 224.1 241.5 231.5 239.7 233.8 C 238.0 236.2 235.2 233.5 235.0 233.8 C 234.8 234.2 238.2 235.4 238.5 236.2 C 238.9 237.0 238.5 238.2 237.4 238.5 C 236.2 238.9 233.3 240.9 231.5 238.5 C 229.7 236.2 228.2 227.0 226.8 224.4 C 225.4 221.9 223.7 224.6 223.3 223.3 C 222.9 221.9 222.1 218.6 224.4 216.2 C 226.8 213.9 235.0 210.5 237.4 209.2 C 239.7 207.8 238.2 207.8 238.5 208.0 Z"}, {"cls": "tyre", "d": "M 763.8 136.3 C 767.5 136.1 778.7 135.5 785.0 136.3 C 791.2 137.1 794.9 137.9 801.4 141.0 C 807.9 144.1 817.5 149.8 823.7 155.1 C 830.0 160.4 834.9 165.7 839.0 172.7 C 843.1 179.8 846.7 189.8 848.4 197.4 C 850.2 205.1 849.6 212.9 849.6 218.6 C 849.6 224.2 851.0 224.6 848.4 231.5 C 845.9 238.3 839.4 252.4 834.3 259.7 C 829.2 266.9 823.1 271.1 817.9 275.0 C 812.6 278.9 807.9 281.0 802.6 283.2 C 797.3 285.4 793.2 287.1 786.1 287.9 C 779.1 288.7 769.9 290.1 760.3 287.9 C 750.7 285.7 736.0 279.1 728.6 275.0 C 721.1 270.9 719.5 267.7 715.6 263.2 C 711.7 258.7 707.8 253.2 705.1 247.9 C 702.3 242.7 700.4 238.7 699.2 231.5 C 698.0 224.2 697.6 211.9 698.0 204.5 C 698.4 197.0 699.6 192.5 701.5 186.8 C 703.5 181.2 705.1 176.7 709.8 170.4 C 714.5 164.1 723.9 154.1 729.7 149.2 C 735.6 144.3 739.5 143.0 745.0 141.0 C 750.5 139.1 759.5 138.3 762.6 137.5 C 765.8 136.7 760.1 136.5 763.8 136.3 Z"}, {"cls": "tyre", "d": "M 188.0 136.3 C 193.3 136.3 210.1 135.9 218.6 137.5 C 227.0 139.1 230.7 139.8 238.5 145.7 C 246.4 151.6 259.7 164.9 265.6 172.7 C 271.4 180.6 272.0 185.3 273.8 192.7 C 275.6 200.2 276.1 210.5 276.1 217.4 C 276.1 224.2 276.1 227.0 273.8 233.8 C 271.4 240.7 266.9 251.7 262.0 258.5 C 257.1 265.4 249.9 270.9 244.4 275.0 C 238.9 279.1 234.4 281.0 229.1 283.2 C 223.9 285.4 219.5 287.1 212.7 287.9 C 205.8 288.7 196.2 289.3 188.0 287.9 C 179.8 286.5 169.2 282.2 163.3 279.7 C 157.5 277.1 156.5 275.6 152.8 272.6 C 149.0 269.7 144.5 266.4 141.0 262.0 C 137.5 257.7 135.7 249.3 131.6 246.8 C 127.5 244.2 116.3 247.0 116.3 246.8 C 116.3 246.6 130.2 249.3 131.6 245.6 C 133.0 241.9 125.7 231.9 124.6 224.4 C 123.4 217.0 123.2 209.0 124.6 200.9 C 125.9 192.9 129.7 182.9 132.8 176.3 C 135.9 169.6 139.4 165.5 143.4 161.0 C 147.3 156.5 151.6 152.6 156.3 149.2 C 161.0 145.9 166.5 143.0 171.6 141.0 C 176.7 139.1 184.1 138.3 186.8 137.5 C 189.6 136.7 182.7 136.3 188.0 136.3 Z"}, {"cls": "rim", "d": "M 191.5 156.3 C 194.7 156.1 203.5 155.5 209.2 156.3 C 214.8 157.1 220.9 158.8 225.6 161.0 C 230.3 163.1 233.3 165.1 237.4 169.2 C 241.5 173.3 247.4 181.0 250.3 185.7 C 253.2 190.4 254.0 191.9 255.0 197.4 C 256.0 202.9 256.4 213.1 256.2 218.6 C 256.0 224.1 256.0 225.4 253.8 230.3 C 251.7 235.2 248.3 242.5 243.2 247.9 C 238.2 253.4 230.7 259.9 223.3 263.2 C 215.8 266.5 207.0 268.3 198.6 267.9 C 190.2 267.5 180.8 265.8 172.7 260.9 C 164.7 256.0 155.3 246.6 150.4 238.5 C 145.5 230.5 143.8 220.9 143.4 212.7 C 143.0 204.5 144.1 197.0 148.1 189.2 C 152.0 181.4 160.8 171.0 166.9 165.7 C 172.9 160.4 180.6 158.8 184.5 157.5 C 188.4 156.1 189.2 157.7 190.4 157.5 C 191.5 157.3 188.4 156.5 191.5 156.3 Z"}, {"cls": "rim", "d": "M 765.0 156.3 C 768.1 156.1 777.1 155.5 782.6 156.3 C 788.1 157.1 793.2 158.8 797.9 161.0 C 802.6 163.1 806.7 165.5 810.8 169.2 C 814.9 172.9 819.6 178.6 822.6 183.3 C 825.5 188.0 827.3 191.5 828.4 197.4 C 829.6 203.3 829.8 213.1 829.6 218.6 C 829.4 224.1 829.2 225.6 827.3 230.3 C 825.3 235.0 823.0 241.3 817.9 246.8 C 812.8 252.3 804.3 259.7 796.7 263.2 C 789.1 266.7 777.9 267.3 772.0 267.9 C 766.2 268.5 766.4 268.3 761.5 266.7 C 756.6 265.2 747.4 261.1 742.7 258.5 C 738.0 256.0 736.4 254.8 733.3 251.5 C 730.1 248.1 726.6 244.8 723.9 238.5 C 721.1 232.3 717.2 222.1 716.8 213.9 C 716.4 205.6 718.0 196.8 721.5 189.2 C 725.0 181.6 733.3 172.7 738.0 168.0 C 742.7 163.3 745.4 162.7 749.7 161.0 C 754.0 159.2 761.3 158.2 763.8 157.5 C 766.4 156.7 761.8 156.5 765.0 156.3 Z"}]}, "sedan": {"viewBox": "0 0 1000 355", "paths": [{"cls": "body", "d": "M 586.2 0.0 C 607.0 0.4 684.0 1.7 709.8 3.5 C 735.6 5.2 735.0 8.7 741.3 10.5 C 747.5 12.2 746.9 12.6 747.1 14.0 C 747.3 15.3 742.6 17.1 742.4 18.6 C 742.2 20.2 729.2 9.9 745.9 23.3 C 762.6 36.7 824.6 86.4 842.7 99.1 C 860.7 111.7 850.6 99.8 854.3 99.1 C 858.0 98.3 859.9 95.0 864.8 94.4 C 869.7 93.8 871.6 106.8 883.4 95.6 C 895.3 84.3 926.0 38.7 935.9 26.8 C 945.8 15.0 932.8 25.1 942.9 24.5 C 953.0 23.9 987.8 21.2 996.5 23.3 C 1005.2 25.4 999.2 23.5 995.3 37.3 C 991.5 51.1 975.7 93.2 973.2 106.1 C 970.7 118.9 978.8 111.3 980.2 114.2 C 981.5 117.1 985.0 121.4 981.4 123.5 C 977.7 125.7 962.9 123.7 958.0 127.0 C 953.2 130.3 953.4 136.8 952.2 143.4 C 951.0 150.0 949.9 161.4 951.0 166.7 C 952.2 171.9 953.6 173.5 959.2 174.8 C 964.8 176.2 980.8 171.9 984.8 174.8 C 988.9 177.7 981.2 187.6 983.7 192.3 C 986.2 197.0 997.3 196.0 1000.0 202.8 C 1002.7 209.6 1001.7 224.2 1000.0 233.1 C 998.3 242.0 991.3 251.9 989.5 256.4 C 987.8 260.9 988.7 258.9 989.5 259.9 C 990.3 260.9 992.4 258.0 994.2 262.2 C 995.9 266.5 1017.5 278.2 1000.0 285.5 C 982.5 292.9 908.1 309.6 889.3 306.5 C 870.4 303.4 888.1 277.6 886.9 266.9 C 885.8 256.2 884.4 249.8 882.3 242.4 C 880.1 235.0 877.4 228.6 874.1 222.6 C 870.8 216.6 867.3 211.3 862.5 206.3 C 857.6 201.2 851.0 195.8 845.0 192.3 C 839.0 188.8 836.8 186.9 826.3 185.3 C 815.9 183.8 792.3 183.0 782.1 183.0 C 771.8 183.0 771.0 183.6 764.6 185.3 C 758.2 187.1 750.4 189.2 743.6 193.5 C 736.8 197.7 728.4 205.9 723.8 211.0 C 719.1 216.0 718.7 216.0 715.6 223.8 C 712.5 231.5 707.3 248.6 705.1 257.6 C 703.0 266.5 703.0 268.1 702.8 277.4 C 702.6 286.7 711.5 307.5 704.0 313.5 C 696.4 319.5 666.9 313.9 657.3 313.5 C 647.8 313.1 709.4 311.6 646.9 311.2 C 584.3 310.8 343.6 320.7 282.1 311.2 C 220.5 301.7 280.1 269.2 277.4 254.1 C 274.7 238.9 269.6 228.8 265.7 220.3 C 261.8 211.7 260.3 208.6 254.1 202.8 C 247.9 197.0 237.0 189.0 228.4 185.3 C 219.9 181.6 211.5 181.4 202.8 180.7 C 194.1 179.9 184.3 180.1 176.0 180.7 C 167.6 181.2 159.3 182.6 152.7 184.1 C 146.1 185.7 141.0 187.6 136.4 190.0 C 131.7 192.3 128.8 194.1 124.7 198.1 C 120.6 202.2 116.2 205.9 111.9 214.5 C 107.6 223.0 101.8 239.1 99.1 249.4 C 96.3 259.7 96.2 265.5 95.6 276.2 C 95.0 286.9 106.8 308.3 95.6 313.5 C 84.3 318.8 43.7 310.4 28.0 307.7 C 12.2 305.0 5.8 299.3 1.2 297.2 C -3.5 295.1 -1.4 297.6 0.0 294.9 C 1.4 292.2 8.2 291.8 9.3 280.9 C 10.5 270.0 8.0 238.5 7.0 229.6 C 6.0 220.7 4.1 229.6 3.5 227.3 C 2.9 224.9 1.6 218.9 3.5 215.6 C 5.4 212.3 12.8 211.0 15.2 207.5 C 17.5 204.0 15.3 200.5 17.5 194.6 C 19.6 188.8 23.3 178.3 28.0 172.5 C 32.6 166.7 35.9 163.9 45.5 159.7 C 55.0 155.4 76.0 151.1 85.1 146.9 C 94.2 142.6 90.5 137.9 100.2 134.0 C 109.9 130.1 121.8 127.2 143.4 123.5 C 164.9 119.9 208.2 112.3 229.6 111.9 C 251.0 111.5 261.1 119.5 271.6 121.2 C 282.1 123.0 276.6 131.9 292.5 122.4 C 308.5 112.9 346.7 79.3 367.1 64.1 C 387.5 49.0 403.8 38.5 414.9 31.5 C 426.0 24.5 430.5 24.3 433.6 22.1 C 436.7 20.0 435.7 19.8 433.6 18.6 C 431.4 17.5 413.6 17.5 420.7 15.2 C 427.9 12.8 449.3 7.0 476.7 4.7 C 504.1 2.3 566.8 1.9 585.1 1.2 C 603.3 0.4 565.5 -0.4 586.2 0.0 Z"}, {"cls": "glass", "d": "M 551.3 15.2 C 552.3 15.0 555.4 14.0 555.9 15.2 C 556.5 16.3 558.1 5.1 554.8 22.1 C 551.5 39.2 539.8 101.0 536.1 117.7 C 532.4 134.4 562.7 120.8 532.6 122.4 C 502.5 123.9 382.3 126.8 355.5 127.0 C 328.7 127.2 368.3 125.1 371.8 123.5 C 375.3 122.0 375.7 122.0 376.5 117.7 C 377.2 113.4 377.0 102.2 376.5 97.9 C 375.9 93.6 376.5 93.2 373.0 92.1 C 369.5 90.9 348.5 98.5 355.5 90.9 C 362.5 83.3 398.4 57.9 414.9 46.6 C 431.4 35.4 438.8 28.4 454.5 23.3 C 470.3 18.3 493.4 17.5 509.3 16.3 C 525.3 15.2 543.1 16.5 550.1 16.3 C 557.1 16.1 550.3 15.3 551.3 15.2 Z"}, {"cls": "glass", "d": "M 184.1 181.8 C 191.5 182.4 217.8 184.5 227.3 186.5 C 236.8 188.4 236.8 190.4 241.3 193.5 C 245.7 196.6 250.2 200.5 254.1 205.1 C 258.0 209.8 261.5 215.2 264.6 221.4 C 267.7 227.7 270.0 228.2 272.7 242.4 C 275.4 256.6 282.6 295.8 280.9 306.5 C 279.1 317.2 264.6 308.7 262.2 306.5 C 259.9 304.4 265.7 299.9 266.9 293.7 C 268.1 287.5 269.4 276.4 269.2 269.2 C 269.0 262.0 268.3 257.6 265.7 250.6 C 263.2 243.6 258.9 234.3 254.1 227.3 C 249.2 220.3 241.3 212.9 236.6 208.6 C 231.9 204.4 232.7 204.4 226.1 201.6 C 219.5 198.9 204.7 193.9 197.0 192.3 C 189.2 190.8 186.3 191.3 179.5 192.3 C 172.7 193.3 163.4 195.2 156.2 198.1 C 149.0 201.0 141.2 206.3 136.4 209.8 C 131.5 213.3 131.1 213.7 127.0 219.1 C 123.0 224.6 115.2 236.0 111.9 242.4 C 108.6 248.8 108.2 250.4 107.2 257.6 C 106.3 264.8 105.3 277.4 106.1 285.5 C 106.8 293.7 113.4 303.0 111.9 306.5 C 110.3 310.0 98.7 315.7 96.7 306.5 C 94.8 297.4 97.5 267.1 100.2 251.7 C 103.0 236.4 108.6 223.4 113.1 214.5 C 117.5 205.5 123.0 202.0 127.0 198.1 C 131.1 194.3 130.7 193.7 137.5 191.1 C 144.3 188.6 160.3 184.3 167.8 183.0 C 175.4 181.6 180.3 183.2 183.0 183.0 C 185.7 182.8 176.8 181.2 184.1 181.8 Z"}, {"cls": "glass", "d": "M 786.7 184.1 C 792.0 184.1 808.1 184.1 817.0 185.3 C 826.0 186.5 832.4 186.9 840.3 191.1 C 848.3 195.4 858.8 204.4 864.8 211.0 C 870.8 217.6 873.5 224.4 876.5 230.8 C 879.4 237.2 880.5 237.4 882.3 249.4 C 884.0 261.5 888.9 293.9 886.9 303.0 C 885.0 312.2 872.6 306.5 870.6 304.2 C 868.7 301.9 874.5 296.4 875.3 289.0 C 876.1 281.7 876.1 267.5 875.3 259.9 C 874.5 252.3 874.1 250.6 870.6 243.6 C 867.1 236.6 861.7 225.5 854.3 217.9 C 846.9 210.4 834.7 202.4 826.3 198.1 C 818.0 193.9 810.6 193.3 804.2 192.3 C 797.8 191.3 795.8 190.8 787.9 192.3 C 779.9 193.9 764.4 198.1 756.4 201.6 C 748.4 205.1 744.9 208.8 740.1 213.3 C 735.2 217.8 731.4 221.8 727.3 228.4 C 723.2 235.0 717.9 246.1 715.6 252.9 C 713.3 259.7 713.5 263.0 713.3 269.2 C 713.1 275.4 713.3 284.0 714.5 290.2 C 715.6 296.4 721.8 303.8 720.3 306.5 C 718.7 309.2 707.5 314.3 705.1 306.5 C 702.8 298.8 705.1 271.6 706.3 259.9 C 707.5 248.3 709.8 243.4 712.1 236.6 C 714.5 229.8 714.8 226.1 720.3 219.1 C 725.7 212.1 737.0 200.1 744.8 194.6 C 752.5 189.2 760.1 188.0 766.9 186.5 C 773.7 184.9 782.2 185.7 785.5 185.3 C 788.9 184.9 781.5 184.1 786.7 184.1 Z"}, {"cls": "glass", "d": "M 417.2 16.3 C 420.0 16.9 434.1 17.9 432.4 21.0 C 430.7 24.1 420.4 26.0 406.8 35.0 C 393.2 43.9 369.9 60.2 350.8 74.6 C 331.8 89.0 308.5 114.4 292.5 121.2 C 276.6 128.0 250.8 123.5 255.2 115.4 C 259.7 107.2 298.8 85.5 319.3 72.3 C 339.9 59.1 362.7 45.3 378.8 36.1 C 394.9 27.0 409.7 20.8 416.1 17.5 C 422.5 14.2 414.5 15.7 417.2 16.3 Z"}, {"cls": "tyre", "d": "M 179.5 193.5 C 184.0 193.5 197.4 193.1 205.1 194.6 C 212.9 196.2 220.9 200.3 226.1 202.8 C 231.4 205.3 231.4 204.5 236.6 209.8 C 241.8 215.0 252.9 227.5 257.6 234.3 C 262.2 241.1 262.8 242.8 264.6 250.6 C 266.3 258.4 268.6 271.4 268.1 280.9 C 267.5 290.4 264.4 299.9 261.1 307.7 C 257.8 315.5 252.3 322.3 248.3 327.5 C 244.2 332.8 242.2 335.3 236.6 339.2 C 231.0 343.0 221.4 348.1 214.5 350.8 C 207.5 353.5 200.3 354.7 194.6 355.5 C 189.0 356.3 186.7 356.3 180.7 355.5 C 174.6 354.7 164.5 352.8 158.5 350.8 C 152.5 348.9 150.2 347.9 144.5 343.8 C 138.9 339.7 130.0 332.4 124.7 326.3 C 119.5 320.3 116.0 314.5 113.1 307.7 C 110.1 300.9 108.2 292.7 107.2 285.5 C 106.3 278.4 106.3 271.8 107.2 264.6 C 108.2 257.4 110.9 248.3 113.1 242.4 C 115.2 236.6 114.8 235.8 120.0 229.6 C 125.3 223.4 137.3 210.6 144.5 205.1 C 151.7 199.7 157.5 198.7 163.2 197.0 C 168.8 195.2 175.6 195.2 178.3 194.6 C 181.0 194.1 175.0 193.5 179.5 193.5 Z"}, {"cls": "tyre", "d": "M 787.9 193.5 C 792.0 193.5 803.6 193.1 811.2 194.6 C 818.8 196.2 826.3 198.9 833.3 202.8 C 840.3 206.7 847.1 211.1 853.1 217.9 C 859.2 224.7 865.8 234.8 869.5 243.6 C 873.2 252.3 874.5 262.8 875.3 270.4 C 876.1 278.0 874.9 283.6 874.1 289.0 C 873.3 294.5 874.1 296.0 870.6 303.0 C 867.1 310.0 861.1 323.0 853.1 331.0 C 845.2 339.0 833.7 346.7 822.8 350.8 C 812.0 354.9 797.2 355.5 787.9 355.5 C 778.6 355.5 773.7 353.3 766.9 350.8 C 760.1 348.3 752.3 343.8 747.1 340.3 C 741.8 336.8 739.5 334.7 735.4 329.8 C 731.4 325.0 725.9 317.8 722.6 311.2 C 719.3 304.6 717.0 297.2 715.6 290.2 C 714.3 283.2 714.3 275.4 714.5 269.2 C 714.6 263.0 715.0 258.7 716.8 252.9 C 718.5 247.1 721.8 239.9 724.9 234.3 C 728.0 228.6 731.2 223.8 735.4 219.1 C 739.7 214.5 744.8 210.0 750.6 206.3 C 756.4 202.6 764.4 198.9 770.4 197.0 C 776.4 195.0 783.8 195.2 786.7 194.6 C 789.6 194.1 783.8 193.5 787.9 193.5 Z"}]}, "supercar": {"viewBox": "0 0 1000 278", "paths": [{"cls": "body", "d": "M 478.2 0.0 C 488.5 -0.2 516.4 -1.3 539.0 0.0 C 561.5 1.3 598.6 6.1 613.5 8.0 C 628.4 9.9 624.6 9.6 628.4 11.5 C 632.3 13.4 618.3 15.5 636.5 19.5 C 654.6 23.5 704.1 29.1 737.4 35.6 C 770.6 42.0 809.6 53.5 836.0 58.5 C 862.4 63.5 875.4 65.2 895.6 65.4 C 915.9 65.6 943.8 60.4 957.6 59.6 C 971.3 58.9 977.1 56.8 978.2 60.8 C 979.4 64.8 962.2 77.0 964.4 83.7 C 966.7 90.4 988.5 93.1 992.0 100.9 C 995.4 108.8 983.9 124.0 985.1 130.7 C 986.2 137.4 996.4 137.6 998.9 141.1 C 1001.3 144.5 1000.4 147.4 1000.0 151.4 C 999.6 155.4 1003.1 154.4 996.6 165.1 C 990.1 175.8 974.6 204.3 961.0 215.6 C 947.4 226.9 922.2 233.9 915.1 232.8 C 908.1 231.7 918.2 216.7 918.6 208.7 C 919.0 200.7 918.6 192.1 917.4 184.6 C 916.3 177.2 914.9 171.6 911.7 164.0 C 908.4 156.3 902.9 145.6 897.9 138.8 C 893.0 131.9 887.6 127.3 881.9 122.7 C 876.1 118.1 870.0 114.3 863.5 111.2 C 857.0 108.2 850.9 105.7 842.9 104.4 C 834.9 103.0 823.2 102.6 815.4 103.2 C 807.5 103.8 802.0 105.7 795.9 107.8 C 789.8 109.9 783.4 113.1 778.7 115.8 C 773.9 118.5 772.6 118.7 767.2 123.9 C 761.9 129.0 751.3 140.3 746.6 146.8 C 741.8 153.3 740.8 156.2 738.5 162.8 C 736.2 169.5 733.8 177.8 732.8 186.9 C 731.8 196.1 731.5 207.0 732.8 217.9 C 734.1 228.8 817.3 246.8 740.8 252.3 C 664.4 257.8 350.0 258.4 274.1 251.1 C 198.2 243.9 283.8 220.6 285.6 208.7 C 287.3 196.9 286.3 189.4 284.4 180.0 C 282.5 170.7 278.9 160.9 274.1 152.5 C 269.3 144.1 262.0 135.7 255.7 129.6 C 249.4 123.5 243.5 119.5 236.2 115.8 C 229.0 112.2 219.6 109.3 212.2 107.8 C 204.7 106.3 198.2 106.3 191.5 106.7 C 184.8 107.0 179.1 107.8 172.0 110.1 C 164.9 112.4 156.5 115.4 149.1 120.4 C 141.6 125.4 132.6 134.2 127.3 139.9 C 121.9 145.6 120.0 149.3 117.0 154.8 C 113.9 160.4 111.0 166.5 108.9 173.2 C 106.8 179.9 104.9 186.5 104.4 195.0 C 103.8 203.4 103.8 214.1 105.5 223.6 C 107.2 233.2 124.6 248.3 114.7 252.3 C 104.7 256.3 64.8 249.8 45.9 247.7 C 26.9 245.6 8.8 241.4 1.1 239.7 C -6.5 238.0 -5.2 238.0 0.0 237.4 C 5.2 236.8 29.4 242.2 32.1 236.2 C 34.8 230.3 20.1 207.8 16.1 201.8 C 12.0 195.9 10.5 205.7 8.0 200.7 C 5.5 195.7 -0.2 179.5 1.1 172.0 C 2.5 164.6 6.5 163.2 16.1 156.0 C 25.6 148.7 42.6 136.9 58.5 128.4 C 74.4 120.0 95.4 111.2 111.2 105.5 C 127.1 99.8 140.3 96.7 153.7 94.0 C 167.0 91.4 178.9 90.2 191.5 89.4 C 204.1 88.7 213.5 88.5 229.4 89.4 C 245.2 90.4 264.3 102.3 286.7 95.2 C 309.1 88.1 342.3 59.1 363.5 47.0 C 384.7 35.0 405.2 27.3 414.0 22.9 C 422.8 18.5 416.3 21.6 416.3 20.6 C 416.3 19.7 416.1 18.3 414.0 17.2 C 411.9 16.1 398.1 16.1 403.7 13.8 C 409.2 11.5 435.0 5.5 447.2 3.4 C 459.5 1.3 471.9 1.7 477.1 1.1 C 482.2 0.6 467.9 0.2 478.2 0.0 Z"}, {"cls": "glass", "d": "M 817.7 104.4 C 822.1 104.4 834.9 104.0 842.9 105.5 C 850.9 107.0 859.3 110.5 865.8 113.5 C 872.3 116.6 877.1 120.0 881.9 123.9 C 886.7 127.7 890.3 130.9 894.5 136.5 C 898.7 142.0 903.5 148.9 907.1 157.1 C 910.7 165.3 914.9 173.0 916.3 185.8 C 917.6 198.6 907.9 228.6 915.1 233.9 C 922.4 239.3 947.1 228.2 959.9 217.9 C 972.7 207.6 986.0 180.2 992.0 172.0 C 997.9 163.8 994.3 169.0 995.4 168.6 C 996.6 168.2 998.7 164.9 998.9 169.7 C 999.0 174.5 999.0 187.3 996.6 197.2 C 994.1 207.2 994.1 221.5 983.9 229.4 C 973.8 237.2 951.1 241.8 935.8 244.3 C 920.5 246.8 901.2 242.4 892.2 244.3 C 883.2 246.2 886.3 251.9 881.9 255.7 C 877.5 259.6 871.8 264.0 865.8 267.2 C 859.9 270.5 852.1 273.5 846.3 275.2 C 840.6 276.9 838.9 277.5 831.4 277.5 C 824.0 277.5 809.8 276.9 801.6 275.2 C 793.4 273.5 789.0 271.6 782.1 267.2 C 775.2 262.8 767.0 252.1 760.3 248.9 C 753.6 245.6 746.2 251.7 742.0 247.7 C 737.8 243.7 736.4 234.5 735.1 224.8 C 733.8 215.0 732.6 200.7 733.9 189.2 C 735.3 177.8 739.5 164.8 743.1 156.0 C 746.8 147.2 751.0 142.2 755.7 136.5 C 760.5 130.7 764.9 126.1 771.8 121.6 C 778.7 117.0 789.6 111.6 797.0 108.9 C 804.5 106.3 813.1 106.3 816.5 105.5 C 820.0 104.7 813.3 104.4 817.7 104.4 Z"}, {"cls": "glass", "d": "M 492.0 14.9 C 500.0 14.9 525.2 14.9 539.0 16.1 C 552.8 17.2 569.0 12.4 574.5 21.8 C 580.1 31.2 599.2 60.0 572.2 72.2 C 545.3 84.5 450.1 90.6 412.8 95.2 C 375.6 99.8 358.9 100.0 348.6 99.8 C 338.3 99.6 346.7 95.2 350.9 94.0 C 355.1 92.9 369.1 94.4 373.9 92.9 C 378.6 91.4 378.6 88.1 379.6 84.9 C 380.5 81.6 380.5 76.6 379.6 73.4 C 378.6 70.1 377.5 66.7 373.9 65.4 C 370.2 64.0 362.0 64.8 357.8 65.4 C 353.6 65.9 351.9 66.7 348.6 68.8 C 345.4 70.9 340.4 75.5 338.3 78.0 C 336.2 80.5 336.0 81.6 336.0 83.7 C 336.0 85.8 339.3 87.9 338.3 90.6 C 337.3 93.3 335.6 98.6 330.3 99.8 C 324.9 100.9 302.6 103.2 306.2 97.5 C 309.8 91.7 335.4 75.7 352.1 65.4 C 368.7 55.0 389.0 43.2 406.0 35.6 C 423.0 27.9 440.0 22.7 454.1 19.5 C 468.3 16.2 484.5 16.8 490.8 16.1 C 497.1 15.3 483.9 14.9 492.0 14.9 Z"}, {"cls": "glass", "d": "M 182.3 108.9 C 187.3 108.8 203.4 108.2 211.0 108.9 C 218.7 109.7 221.3 110.3 228.2 113.5 C 235.1 116.8 245.0 122.1 252.3 128.4 C 259.6 134.7 267.0 143.9 271.8 151.4 C 276.6 158.8 278.9 166.5 281.0 173.2 C 283.1 179.9 284.0 184.3 284.4 191.5 C 284.8 198.8 285.2 207.2 283.3 216.7 C 281.3 226.3 277.7 243.5 272.9 248.9 C 268.2 254.2 261.3 245.8 254.6 248.9 C 247.9 251.9 240.3 262.8 232.8 267.2 C 225.3 271.6 216.7 273.7 209.9 275.2 C 203.0 276.8 199.2 277.1 191.5 276.4 C 183.9 275.6 171.1 272.9 164.0 270.6 C 156.9 268.3 154.2 266.2 149.1 262.6 C 143.9 259.0 139.0 251.5 133.0 248.9 C 127.1 246.2 117.9 251.0 113.5 246.6 C 109.1 242.2 108.0 230.7 106.7 222.5 C 105.3 214.3 104.2 207.4 105.5 197.2 C 106.8 187.1 110.7 171.4 114.7 161.7 C 118.7 151.9 124.6 144.9 129.6 138.8 C 134.6 132.6 138.6 129.2 144.5 125.0 C 150.4 120.8 159.0 116.0 165.1 113.5 C 171.3 111.0 178.3 110.9 181.2 110.1 C 184.1 109.3 177.4 109.1 182.3 108.9 Z"}, {"cls": "glass", "d": "M 673.2 94.0 C 675.3 93.8 683.9 91.9 684.6 94.0 C 685.4 96.1 683.9 97.5 677.8 106.7 C 671.6 115.8 656.9 137.4 647.9 149.1 C 639.0 160.7 630.4 170.1 623.9 176.6 C 617.4 183.1 615.6 185.0 608.9 188.1 C 602.3 191.1 581.4 205.7 583.7 195.0 C 586.0 184.3 613.3 139.7 622.7 123.9 C 632.1 108.0 631.7 104.5 639.9 99.8 C 648.1 95.0 666.5 96.1 672.0 95.2 C 677.6 94.2 671.1 94.2 673.2 94.0 Z"}, {"cls": "rim", "d": "M 813.1 131.9 C 817.3 131.7 830.7 131.1 837.2 131.9 C 843.7 132.6 846.7 133.8 852.1 136.5 C 857.4 139.1 864.9 144.1 869.3 147.9 C 873.7 151.8 875.6 154.4 878.4 159.4 C 881.3 164.4 884.9 170.1 886.5 177.8 C 888.0 185.4 887.8 199.0 887.6 205.3 C 887.4 211.6 887.6 210.6 885.3 215.6 C 883.0 220.6 879.0 229.2 873.9 235.1 C 868.7 241.0 860.3 247.5 854.4 251.1 C 848.4 254.8 843.8 255.7 838.3 256.9 C 832.8 258.0 828.4 259.0 821.1 258.0 C 813.8 257.1 801.8 254.2 794.7 251.1 C 787.7 248.1 782.7 243.3 778.7 239.7 C 774.7 236.0 773.5 235.1 770.6 229.4 C 767.8 223.6 763.0 212.7 761.5 205.3 C 759.9 197.8 760.5 191.1 761.5 184.6 C 762.4 178.1 764.7 171.6 767.2 166.3 C 769.7 160.9 773.1 156.3 776.4 152.5 C 779.6 148.7 783.1 146.0 786.7 143.3 C 790.3 140.7 794.0 138.2 798.2 136.5 C 802.4 134.7 809.4 133.8 811.9 133.0 C 814.4 132.3 808.9 132.1 813.1 131.9 Z"}, {"cls": "rim", "d": "M 186.9 131.9 C 190.2 131.7 199.5 131.1 205.3 131.9 C 211.0 132.6 216.7 134.6 221.3 136.5 C 225.9 138.4 228.8 140.1 232.8 143.3 C 236.8 146.6 242.2 151.9 245.4 156.0 C 248.7 160.0 250.4 163.0 252.3 167.4 C 254.2 171.8 256.1 176.0 256.9 182.3 C 257.6 188.6 257.6 199.0 256.9 205.3 C 256.1 211.6 254.8 215.0 252.3 220.2 C 249.8 225.3 246.0 231.7 242.0 236.2 C 238.0 240.8 232.8 244.6 228.2 247.7 C 223.6 250.8 221.1 253.1 214.4 254.6 C 207.8 256.1 194.6 256.9 188.1 256.9 C 181.6 256.9 179.9 256.1 175.5 254.6 C 171.1 253.1 166.1 250.6 161.7 247.7 C 157.3 244.8 152.5 241.0 149.1 237.4 C 145.6 233.8 143.7 232.0 141.1 225.9 C 138.4 219.8 133.6 209.9 133.0 200.7 C 132.5 191.5 135.5 178.3 137.6 170.9 C 139.7 163.4 142.4 160.4 145.6 156.0 C 148.9 151.6 152.9 147.7 157.1 144.5 C 161.3 141.2 166.1 138.4 170.9 136.5 C 175.6 134.6 183.1 133.8 185.8 133.0 C 188.5 132.3 183.7 132.1 186.9 131.9 Z"}]}};
+const SHIPPED = [{"key": "jax|zero-sixty|2026-10-02T21:56:52.249Z", "build": "zero-sixty", "name": "0–60 Calculator", "at": "2026-10-02T21:56:52.249Z", "who": "Colton", "python": "car('1997 Toyota Supra MK4 (A80)')\nshow('lb per hp', (3400 / 320))\n"}, {"key": "jax|spec-card|2026-10-03T02:27:03.795Z", "build": "spec-card", "name": "Spec Card", "at": "2026-10-03T02:27:03.795Z", "who": "Colton", "python": "title('1997 Toyota Supra MK4 (A80)')\naccent('#FF6A00')\nbig('0-60', '4.6s')\nrow('Engine', '2JZ-GTE twin-turbo')\ntitle('2009 Pagani Zonda R')\naccent('#4aa3d8')\nbig('0-60', '5.1s')\nrow('Engine', '2JZ-GTE twin-turbo')\n"}, {"key": "jax|zero-sixty|2026-10-03T05:59:17.509Z", "build": "zero-sixty", "name": "0–60 Calculator", "at": "2026-10-03T05:59:17.509Z", "who": "", "python": "car('2018 Lamborghini Aventador SVJ')\nshow('lb per hp', (3362 / 759))\ncar('2019 McLaren Senna GTR')\nshow('lb per hp', (2619 / 814))\ncar('1999 Nissan Skyline GT-R R34')\nshow('lb per hp', (3395 / 315))\ncar('2005 Subaru Impreza WRX STI')\nshow('lb per hp', (3300 / 300))\ncar('2005 Subaru Impreza WRX STI')\nshow('lb per hp', (3415 / 320))\ncar('1985 Lamborghini Countach LP5000 QV')\nshow('lb per hp', (3285 / 450))\ncar('2021 Lamborghini Huracán STO')\nshow('lb per hp', (3000 / 631))\ncar('2014 Porsche 918 Spyder')\nshow('lb per hp', (3691 / 887))\ncar('2009 Pagani Zonda R')\nshow('lb per hp', (2359 / 750))\ncar('2015 Ferrari LaFerrari')\nshow('lb per hp', (2976 / 963))\n"}];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ── his own blocks ────────────────────────────────────────────────────────────────────────
+   The reason this is not a VEX clone. A block that says "show 0-60 = ..." is about his car;
+   a block that says "print" is about a programming course. Same engine, different instrument.
+   The generator registers on gen.forBlock — verified against 13.3.0 rather than assumed. */
+Blockly.common.defineBlocksWithJsonArray([
+  {
+    type: 'velocity_car',
+    message0: 'car %1',
+    args0: [{ type: 'field_dropdown', name: 'CAR', options: CARS.map((c) => [c, c]) }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'Which car this is about.',
+  },
+  {
+    type: 'velocity_show',
+    message0: 'show %1 = %2',
+    args0: [{ type: 'field_input', name: 'LABEL', text: 'lb per hp' },
+            { type: 'input_value', name: 'VALUE' }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'Put a number on the result card.',
+  },
+  {
+    type: 'spec_title',
+    message0: 'card for %1',
+    args0: [{ type: 'field_dropdown', name: 'CAR', options: CARS.map((c) => [c, c]) }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'Which car this card is about.',
+  },
+  {
+    /* A dropdown, not a colour picker. Blockly 13 moved the colour field out of core into a
+       separate plugin, so field_colour does not exist here — and a short list of the brand's
+       own colours is the better tool for him anyway. */
+    type: 'spec_accent',
+    message0: 'accent %1',
+    args0: [{ type: 'field_dropdown', name: 'COL', options: [
+      ['orange', '#FF6A00'], ['green', '#3fb984'], ['sky', '#4aa3d8'],
+      ['violet', '#9b6bd6'], ['red', '#e05555'], ['gold', '#e0a93f'], ['white', '#eceef2']] }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'The colour of the headline and the rules.',
+  },
+  {
+    type: 'spec_big',
+    message0: 'headline %1 = %2',
+    args0: [{ type: 'field_input', name: 'LABEL', text: '0-60' },
+            { type: 'input_value', name: 'VALUE' }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'The one number that gets the big type.',
+  },
+  {
+    type: 'spec_row',
+    message0: 'row %1 = %2',
+    args0: [{ type: 'field_input', name: 'LABEL', text: 'Engine' },
+            { type: 'input_value', name: 'VALUE' }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'One line of the spec list.',
+  },
+  {
+    type: 'livery_body',
+    message0: 'body %1',
+    args0: [{ type: 'field_dropdown', name: 'SHAPE', options: Object.keys(ART).map(
+      (k) => [k, k]) }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'Which shape you are painting.',
+  },
+  {
+    type: 'livery_paint',
+    message0: 'paint it %1',
+    args0: [{ type: 'field_dropdown', name: 'COL', options: [
+      ['orange', '#FF6A00'], ['red', '#e05555'], ['gold', '#e0a93f'], ['green', '#3fb984'],
+      ['sky', '#4aa3d8'], ['violet', '#9b6bd6'], ['white', '#eceef2'], ['black', '#15181f']] }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'The colour of the bodywork.',
+  },
+  {
+    type: 'livery_stripe',
+    message0: 'stripe at %1 wide %2 in %3',
+    args0: [{ type: 'input_value', name: 'X' }, { type: 'input_value', name: 'W' },
+            { type: 'field_dropdown', name: 'COL', options: [
+      ['orange', '#FF6A00'], ['red', '#e05555'], ['gold', '#e0a93f'], ['green', '#3fb984'],
+      ['sky', '#4aa3d8'], ['violet', '#9b6bd6'], ['white', '#eceef2'], ['black', '#15181f']] }],
+    inputsInline: true,
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'A vertical stripe. The car runs from 0 on the left to 1000 on the right.',
+  },
+  {
+    type: 'livery_number',
+    message0: 'number %1 in %2',
+    args0: [{ type: 'field_input', name: 'N', text: '7' },
+            { type: 'field_dropdown', name: 'COL', options: [
+      ['orange', '#FF6A00'], ['red', '#e05555'], ['gold', '#e0a93f'], ['green', '#3fb984'],
+      ['sky', '#4aa3d8'], ['violet', '#9b6bd6'], ['white', '#eceef2'], ['black', '#15181f']] }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'A race number on the door.',
+  },
+  {
+    type: 'race_lane',
+    message0: 'lane %1 is a %2 and adds %3 mph every second',
+    args0: [{ type: 'field_dropdown', name: 'LANE', options: [['1', '1'], ['2', '2']] },
+            { type: 'field_dropdown', name: 'SHAPE', options: Object.keys(ART).map((k) => [k, k]) },
+            { type: 'input_value', name: 'ACCEL' }],
+    inputsInline: true,
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'How hard this car pulls. More mph each second means it keeps gaining.',
+  },
+  {
+    type: 'race_go',
+    message0: 'run the race for %1 seconds',
+    args0: [{ type: 'input_value', name: 'SECS' }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'Work the whole race out, second by second.',
+  },
+  {
+    type: 'dyno_run',
+    message0: 'dyno for %1',
+    args0: [{ type: 'field_dropdown', name: 'CAR', options: CARS.map((c) => [c, c]) }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'Which car is on the rollers.',
+  },
+  {
+    type: 'dyno_point',
+    message0: 'at %1 rpm  %2 hp',
+    args0: [{ type: 'input_value', name: 'RPM' }, { type: 'input_value', name: 'HP' }],
+    inputsInline: true,
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'One reading: how much power at those revs.',
+  },
+  {
+    type: 'dyno_peak',
+    message0: 'mark the peak',
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'Label the highest reading on the graph.',
+  },
+  {
+    type: 'spec_note',
+    message0: 'note %1',
+    args0: [{ type: 'field_input', name: 'TEXT', text: 'Still the one.' }],
+    previousStatement: null, nextStatement: null, style: 'velocity_blocks',
+    tooltip: 'A line of your own at the bottom.',
+  },
+]);
+
+const PY = Blockly.Python;
+PY.forBlock['velocity_car'] = (b, g) =>
+  'car(' + g.quote_(b.getFieldValue('CAR')) + ')\n';
+PY.forBlock['velocity_show'] = (b, g) =>
+  'show(' + g.quote_(b.getFieldValue('LABEL')) + ', ' +
+  (g.valueToCode(b, 'VALUE', 0) || '0') + ')\n';
+PY.forBlock['spec_title']  = (b, g) => 'title('  + g.quote_(b.getFieldValue('CAR'))  + ')\n';
+PY.forBlock['spec_accent'] = (b, g) => 'accent(' + g.quote_(b.getFieldValue('COL'))  + ')\n';
+PY.forBlock['spec_note']   = (b, g) => 'note('   + g.quote_(b.getFieldValue('TEXT')) + ')\n';
+PY.forBlock['spec_big'] = (b, g) =>
+  'big(' + g.quote_(b.getFieldValue('LABEL')) + ', ' + (g.valueToCode(b, 'VALUE', 0) || "''") + ')\n';
+PY.forBlock['spec_row'] = (b, g) =>
+  'row(' + g.quote_(b.getFieldValue('LABEL')) + ', ' + (g.valueToCode(b, 'VALUE', 0) || "''") + ')\n';
+PY.forBlock['dyno_run']  = (b, g) => 'dyno(' + g.quote_(b.getFieldValue('CAR')) + ')\n';
+PY.forBlock['dyno_peak'] = () => 'peak()\n';
+PY.forBlock['dyno_point'] = (b, g) =>
+  'point(' + (g.valueToCode(b, 'RPM', 0) || '0') + ', ' + (g.valueToCode(b, 'HP', 0) || '0') + ')\n';
+PY.forBlock['livery_body']  = (b, g) => 'body('  + g.quote_(b.getFieldValue('SHAPE')) + ')\n';
+PY.forBlock['livery_paint'] = (b, g) => 'paint(' + g.quote_(b.getFieldValue('COL'))   + ')\n';
+PY.forBlock['livery_number'] = (b, g) =>
+  'number(' + g.quote_(b.getFieldValue('N')) + ', ' + g.quote_(b.getFieldValue('COL')) + ')\n';
+PY.forBlock['race_go'] = (b, g) => 'go(' + (g.valueToCode(b, 'SECS', 0) || '0') + ')\n';
+PY.forBlock['race_lane'] = (b, g) =>
+  'lane(' + g.quote_(b.getFieldValue('LANE')) + ', ' + g.quote_(b.getFieldValue('SHAPE'))
+  + ', ' + (g.valueToCode(b, 'ACCEL', 0) || '0') + ')\n';
+PY.forBlock['livery_stripe'] = (b, g) =>
+  'stripe(' + (g.valueToCode(b, 'X', 0) || '0') + ', ' + (g.valueToCode(b, 'W', 0) || '0')
+  + ', ' + g.quote_(b.getFieldValue('COL')) + ')\n';
+
+/* Blockly ships white. Left alone it reads as a demo bolted onto his site rather than part of
+   it, and the toolbox labels come out white on light grey. Theming is the supported way —
+   CSS overrides lose to the renderer, which is how the first build of this page got an
+   unreadable toolbox. */
+const VELOCITY = Blockly.Theme.defineTheme('velocity', {
+  base: Blockly.Themes.Zelos,
+  componentStyles: {
+    workspaceBackgroundColour: '#0b0d12',
+    toolboxBackgroundColour: '#0d0f14',
+    toolboxForegroundColour: '#c3c9d4',
+    flyoutBackgroundColour: '#141821',
+    flyoutForegroundColour: '#8e94a3',
+    flyoutOpacity: 1,
+    scrollbarColour: '#2a2f3a',
+    scrollbarOpacity: 0.6,
+    insertionMarkerColour: '#FF6A00',
+    insertionMarkerOpacity: 0.55,
+    markerColour: '#FF6A00',
+    cursorColour: '#FF6A00',
+    selectedGlowColour: '#FF6A00',
+  },
+  blockStyles: {
+    velocity_blocks: { colourPrimary: '#FF6A00', colourSecondary: '#c45400', colourTertiary: '#ff9a52' },
+    math_blocks:     { colourPrimary: '#3d6fd0', colourSecondary: '#2d55a3', colourTertiary: '#6b94e0' },
+    variable_blocks: { colourPrimary: '#b0559e', colourSecondary: '#8a3f7b', colourTertiary: '#cc7cbc' },
+    logic_blocks:    { colourPrimary: '#3f93b5', colourSecondary: '#2f7391', colourTertiary: '#6fb4d0' },
+    loop_blocks:     { colourPrimary: '#3fb984', colourSecondary: '#2f8f66', colourTertiary: '#6fd3a6' },
+    text_blocks:     { colourPrimary: '#e0a93f', colourSecondary: '#b3832c', colourTertiary: '#f0c978' },
+  },
+  categoryStyles: {
+    velocity_category: { colour: '#FF6A00' },
+    math_category:     { colour: '#3d6fd0' },
+    variable_category: { colour: '#b0559e' },
+    logic_category:    { colour: '#3f93b5' },
+    loop_category:     { colour: '#3fb984' },
+    text_category:     { colour: '#e0a93f' },
+  },
+});
+
+/* Shared toolbox categories. Every bench gets numbers and variables; the first category is
+   always the one that speaks Velocity, because that is the one he should reach for. */
+const CAT = {
+  numbers: { kind: 'category', name: 'Numbers', categorystyle: 'math_category', contents: [
+    { kind: 'block', type: 'math_number' },
+    { kind: 'block', type: 'math_arithmetic' },
+    { kind: 'block', type: 'math_round' },
+  ] },
+  words: { kind: 'category', name: 'Words', categorystyle: 'text_category', contents: [
+    { kind: 'block', type: 'text' },
+    { kind: 'block', type: 'text_join' },
+  ] },
+  vars: { kind: 'category', name: 'Variables', categorystyle: 'variable_category', custom: 'VARIABLE' },
+  logic: { kind: 'category', name: 'Logic', categorystyle: 'logic_category', contents: [
+    { kind: 'block', type: 'controls_if' },
+    { kind: 'block', type: 'logic_compare' },
+  ] },
+  repeat: { kind: 'category', name: 'Repeat', categorystyle: 'loop_category', contents: [
+    { kind: 'block', type: 'controls_repeat_ext' },
+  ] },
+};
+
+/* Seeding helpers. A block made this way needs initSvg+render before it can be connected,
+   and forgetting that fails silently rather than throwing. */
+function mk(ws, type, fields) {
+  const b = ws.newBlock(type);
+  b.initSvg(); b.render();
+  for (const k in (fields || {})) b.setFieldValue(fields[k], k);
+  return b;
+}
+const num = (ws, n) => mk(ws, 'math_number', { NUM: String(n) });
+const str = (ws, t) => mk(ws, 'text', { TEXT: t });
+function stack(blocks) {
+  for (let i = 0; i < blocks.length - 1; i++) {
+    blocks[i].nextConnection.connect(blocks[i + 1].previousConnection);
+  }
+  blocks[0].moveBy(40, 34);
+}
+const jsf = (f) => new Sk.builtin.func(f);
+const js = (v) => Sk.ffi.remapToJs(v);
+const NONE = () => Sk.builtin.none.none$;
+const fmt = (v) => (typeof v === 'number' ? String(Math.round(v * 100) / 100) : String(v));
+
+/* ── the benches ──────────────────────────────────────────────────────────────────────────
+   Each owns its toolbox, the blocks it opens with, the Python functions it hands to Skulpt,
+   and how it draws what came back. Adding a bench is adding an entry here — which is the
+   whole reason this got pulled apart once there were two of them. */
+const KITS = {
+  'zero-sixty': {
+    toolbox: { kind: 'categoryToolbox', contents: [
+      { kind: 'category', name: 'Velocity', categorystyle: 'velocity_category', contents: [
+        { kind: 'block', type: 'velocity_car' },
+        { kind: 'block', type: 'velocity_show' },
+      ] },
+      CAT.numbers, CAT.vars, CAT.logic, CAT.repeat,
+    ] },
+    seed(ws) {
+      const car = mk(ws, 'velocity_car', { CAR: SEEDCAR });
+      const show = mk(ws, 'velocity_show', { LABEL: 'lb per hp' });
+      const div = mk(ws, 'math_arithmetic', { OP: 'DIVIDE' });
+      div.getInput('A').connection.connect(num(ws, 3400).outputConnection);
+      div.getInput('B').connection.connect(num(ws, 320).outputConnection);
+      show.getInput('VALUE').connection.connect(div.outputConnection);
+      stack([car, show]);
+    },
+    builtins(sink) {
+      /* GROUPS, not one car. Jax's first real build called car() ten times — once per car,
+         with a show() under each — which is exactly what the blocks look like they do. The
+         first version kept a single car name and piled every row under the last one, so ten
+         cars came out as one Ferrari with ten unexplained numbers. car() opens a group. */
+      sink.groups = [];
+      const current = () => {
+        if (!sink.groups.length) sink.groups.push({ car: null, rows: [] });
+        return sink.groups[sink.groups.length - 1];
+      };
+      Sk.builtins['car'] = jsf((n) => { sink.groups.push({ car: js(n), rows: [] }); return NONE(); });
+      Sk.builtins['show'] = jsf((l, v) => { current().rows.push([js(l), js(v)]); return NONE(); });
+    },
+    render(sink) {
+      const gs = (sink.groups || []).filter((g) => g.car || g.rows.length);
+      if (!gs.length) return '';
+      return gs.map((g) =>
+        (g.car ? `<p class="carname">${esc(g.car)}</p>` : '')
+        + g.rows.map(([l, v]) =>
+          `<div class="row"><span class="l">${esc(l)}</span><span class="v">${esc(fmt(v))}</span></div>`).join('')
+      ).join('<div class="gap"></div>');
+    },
+    empty: 'It ran, but nothing was shown. Add a <b>show</b> block to put a number on the card.',
+  },
+
+  'spec-card': {
+    toolbox: { kind: 'categoryToolbox', contents: [
+      { kind: 'category', name: 'Card', categorystyle: 'velocity_category', contents: [
+        { kind: 'block', type: 'spec_title' },
+        { kind: 'block', type: 'spec_accent' },
+        { kind: 'block', type: 'spec_big' },
+        { kind: 'block', type: 'spec_row' },
+        { kind: 'block', type: 'spec_note' },
+      ] },
+      CAT.words, CAT.numbers, CAT.vars, CAT.repeat,
+    ] },
+    seed(ws) {
+      const t = mk(ws, 'spec_title', { CAR: SEEDCAR });
+      const a = mk(ws, 'spec_accent', { COL: '#FF6A00' });
+      const b = mk(ws, 'spec_big', { LABEL: '0-60' });
+      b.getInput('VALUE').connection.connect(str(ws, '4.6s').outputConnection);
+      const r = mk(ws, 'spec_row', { LABEL: 'Engine' });
+      r.getInput('VALUE').connection.connect(str(ws, '2JZ-GTE twin-turbo').outputConnection);
+      stack([t, a, b, r]);
+    },
+    builtins(sink) {
+      sink.rows = []; sink.title = null; sink.accent = '#FF6A00'; sink.big = null; sink.note = null;
+      Sk.builtins['title']  = jsf((v) => { sink.title = js(v); return NONE(); });
+      Sk.builtins['accent'] = jsf((v) => { sink.accent = js(v); return NONE(); });
+      Sk.builtins['note']   = jsf((v) => { sink.note = js(v); return NONE(); });
+      Sk.builtins['big']    = jsf((l, v) => { sink.big = [js(l), js(v)]; return NONE(); });
+      Sk.builtins['row']    = jsf((l, v) => { sink.rows.push([js(l), js(v)]); return NONE(); });
+    },
+    render(sink) {
+      if (!sink.title && !sink.rows.length && !sink.big) return '';
+      // Only a literal colour reaches a style attribute — he can type into a variable too.
+      const ac = /^#[0-9a-f]{3,8}$/i.test(String(sink.accent || '')) ? sink.accent : '#FF6A00';
+      let h = `<div class="card2" style="--ac:${ac}">`;
+      h += '<div class="c2-k">Velocity</div>';
+      if (sink.title) h += `<h4 class="c2-t">${esc(sink.title)}</h4>`;
+      if (sink.big) h += `<div class="c2-big"><span>${esc(sink.big[0])}</span><b>${esc(fmt(sink.big[1]))}</b></div>`;
+      h += sink.rows.map(([l, v]) =>
+        `<div class="c2-r"><span>${esc(l)}</span><b>${esc(fmt(v))}</b></div>`).join('');
+      if (sink.note) h += `<p class="c2-n">${esc(sink.note)}</p>`;
+      return h + '</div>';
+    },
+    empty: 'It ran, but the card is empty. Add a <b>card for</b> block to start it off.',
+  },
+
+  /* ── dyno ───────────────────────────────────────────────────────────────────────────────
+     The first bench that draws rather than lists, and the one where the coordinate plane is
+     unhidden: he types (rpm, hp) pairs and watches them become positions. The hover crosshair
+     exists for that reason — it names the pair under the cursor, so the point and its numbers
+     are the same thing on screen.
+
+     ONE SERIES, so there is no legend; the title names it. The line keeps the brand orange
+     even though it sits a little above the dark-mode lightness band, because that band is
+     there to keep SEVERAL categorical hues mutually distinguishable and there is only one
+     curve here. Contrast against the panel passes. If a second car is ever plotted against
+     the first, that is the moment to pick a proper pair and re-check. */
+  dyno: {
+    toolbox: { kind: 'categoryToolbox', contents: [
+      { kind: 'category', name: 'Dyno', categorystyle: 'velocity_category', contents: [
+        { kind: 'block', type: 'dyno_run' },
+        { kind: 'block', type: 'dyno_point' },
+        { kind: 'block', type: 'dyno_peak' },
+      ] },
+      CAT.numbers, CAT.vars, CAT.repeat, CAT.logic,
+    ] },
+    seed(ws) {
+      const run = mk(ws, 'dyno_run', { CAR: SEEDCAR });
+      const rows = [[2000, 120], [3000, 195], [4000, 262], [5000, 308], [6000, 320], [7000, 288]];
+      const pts = rows.map(([r, h]) => {
+        const b = mk(ws, 'dyno_point');
+        b.getInput('RPM').connection.connect(num(ws, r).outputConnection);
+        b.getInput('HP').connection.connect(num(ws, h).outputConnection);
+        return b;
+      });
+      stack([run, ...pts, mk(ws, 'dyno_peak')]);
+    },
+    builtins(sink) {
+      sink.pts = []; sink.car = null; sink.peak = false;
+      Sk.builtins['dyno'] = jsf((n) => { sink.car = js(n); return NONE(); });
+      Sk.builtins['peak'] = jsf(() => { sink.peak = true; return NONE(); });
+      Sk.builtins['point'] = jsf((r, h) => {
+        const x = Number(js(r)), y = Number(js(h));
+        if (isFinite(x) && isFinite(y)) sink.pts.push([x, y]);
+        return NONE();
+      });
+    },
+    render(sink) {
+      const pts = sink.pts.slice().sort((a, b) => a[0] - b[0]);
+      if (pts.length < 2) {
+        return pts.length
+          ? '<p class="hint">One reading is a dot, not a curve. Add more <b>at … rpm … hp</b> blocks.</p>'
+          : '';
+      }
+      const W = 520, H = 300, ML = 50, MR = 16, MT = 30, MB = 36;
+      const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs) || 1;
+      const y1 = (Math.max(...ys) || 1) * 1.1;
+      const px = (v) => ML + (x1 === x0 ? 0.5 : (v - x0) / (x1 - x0)) * (W - ML - MR);
+      const py = (v) => H - MB - (v / y1) * (H - MT - MB);
+
+      // Recessive grid, four steps, labelled on the left only.
+      let g = '';
+      for (let i = 0; i <= 4; i++) {
+        const v = (y1 / 4) * i, y = py(v);
+        g += `<line x1="${ML}" x2="${W - MR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="gl"/>`
+           + `<text x="${ML - 9}" y="${(y + 4).toFixed(1)}" class="ax" text-anchor="end">${Math.round(v)}</text>`;
+      }
+      for (let i = 0; i <= 3; i++) {
+        const v = x0 + ((x1 - x0) / 3) * i;
+        g += `<text x="${px(v).toFixed(1)}" y="${H - MB + 20}" class="ax" text-anchor="middle">`
+           + `${Math.round(v / 100) / 10}k</text>`;
+      }
+
+      const d = pts.map((p, i) => `${i ? 'L' : 'M'} ${px(p[0]).toFixed(1)} ${py(p[1]).toFixed(1)}`).join(' ');
+      // 2px surface ring on each marker so overlapping points stay countable.
+      const dots = pts.map(([x, y]) =>
+        `<circle cx="${px(x).toFixed(1)}" cy="${py(y).toFixed(1)}" r="4" class="pt"/>`).join('');
+
+      let lab = '';
+      if (sink.peak) {
+        const pk = pts.reduce((a, b) => (b[1] > a[1] ? b : a));
+        const lx = px(pk[0]), ly = py(pk[1]);
+        // Selective direct label — the peak only. A number on every point is noise.
+        lab = `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="7" class="pk"/>`
+            + `<text x="${lx.toFixed(1)}" y="${(ly - 15).toFixed(1)}" class="pl" `
+            + `text-anchor="${lx > W * 0.72 ? 'end' : 'middle'}">${Math.round(pk[1])} hp @ ${Math.round(pk[0])}</text>`;
+      }
+
+      const head = sink.car ? `<p class="carname">${esc(sink.car)}</p>` : '';
+      return head
+        + '<div class="chart">'
+        + `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Power against engine speed">`
+        + g
+        + `<line class="cross" x1="0" x2="0" y1="${MT}" y2="${H - MB}" style="display:none"/>`
+        + `<path d="${d}" class="ln"/>${dots}${lab}</svg>`
+        + '<p class="cap">Power (hp) against engine speed (rpm)</p>'
+        + '<div class="tip" style="display:none"></div></div>';
+    },
+    /* An HTML chart is interactive by default. The crosshair is not decoration here — it says
+       the pair out loud, which is the whole lesson. */
+    after(sink, root) {
+      const svg = root.querySelector('.chart svg');
+      const tip = root.querySelector('.chart .tip');
+      if (!svg || !tip) return;
+      const pts = sink.pts.slice().sort((a, b) => a[0] - b[0]);
+      if (pts.length < 2) return;
+      const cross = svg.querySelector('.cross');
+      const W = 520, ML = 50, MR = 16;
+      const x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0]));
+      const show = (ev) => {
+        const r = svg.getBoundingClientRect();
+        const vx = ((ev.clientX - r.left) / r.width) * W;
+        const val = x0 + ((vx - ML) / (W - ML - MR)) * (x1 - x0);
+        const near = pts.reduce((a, b) => (Math.abs(b[0] - val) < Math.abs(a[0] - val) ? b : a));
+        const sx = ML + (x1 === x0 ? 0.5 : (near[0] - x0) / (x1 - x0)) * (W - ML - MR);
+        cross.setAttribute('x1', sx); cross.setAttribute('x2', sx);
+        cross.style.display = '';
+        tip.style.display = '';
+        tip.textContent = `${Math.round(near[0])} rpm · ${Math.round(near[1])} hp`;
+        tip.style.left = `${(sx / W) * 100}%`;
+      };
+      svg.addEventListener('mousemove', show);
+      svg.addEventListener('mouseleave', () => {
+        cross.style.display = 'none'; tip.style.display = 'none';
+      });
+    },
+    empty: 'It ran, but there is nothing to plot. Add some <b>at … rpm … hp</b> blocks.',
+  },
+
+  /* ── livery ─────────────────────────────────────────────────────────────────────────────
+     The bench where the coordinate plane stops being a graph and becomes a paint job. A
+     stripe is an x and a width, so he is placing things on a number line and seeing it;
+     the ruler under the car exists so that line is visible rather than guessed at.
+
+     Stripes are CLIPPED to the body path, which is why the art had to be vector. Paint is a
+     fill on one path. Both would be impossible with a picture of a car. */
+  livery: {
+    toolbox: { kind: 'categoryToolbox', contents: [
+      { kind: 'category', name: 'Livery', categorystyle: 'velocity_category', contents: [
+        { kind: 'block', type: 'livery_body' },
+        { kind: 'block', type: 'livery_paint' },
+        { kind: 'block', type: 'livery_stripe' },
+        { kind: 'block', type: 'livery_number' },
+      ] },
+      CAT.numbers, CAT.vars, CAT.repeat, CAT.logic,
+    ] },
+    seed(ws) {
+      const b = mk(ws, 'livery_body', { SHAPE: Object.keys(ART)[0] });
+      const p = mk(ws, 'livery_paint', { COL: '#eceef2' });
+      const s1 = mk(ws, 'livery_stripe', { COL: '#FF6A00' });
+      s1.getInput('X').connection.connect(num(ws, 400).outputConnection);
+      s1.getInput('W').connection.connect(num(ws, 70).outputConnection);
+      const s2 = mk(ws, 'livery_stripe', { COL: '#15181f' });
+      s2.getInput('X').connection.connect(num(ws, 486).outputConnection);
+      s2.getInput('W').connection.connect(num(ws, 26).outputConnection);
+      stack([b, p, s1, s2, mk(ws, 'livery_number', { N: '7', COL: '#15181f' })]);
+    },
+    builtins(sink) {
+      sink.shape = Object.keys(ART)[0]; sink.paint = '#FF6A00';
+      sink.stripes = []; sink.number = null;
+      const ok = (c) => (/^#[0-9a-f]{3,8}$/i.test(String(c)) ? String(c) : '#FF6A00');
+      Sk.builtins['body']  = jsf((v) => { const k = js(v); if (ART[k]) sink.shape = k; return NONE(); });
+      Sk.builtins['paint'] = jsf((v) => { sink.paint = ok(js(v)); return NONE(); });
+      Sk.builtins['number'] = jsf((n, c) => { sink.number = [String(js(n)), ok(js(c))]; return NONE(); });
+      Sk.builtins['stripe'] = jsf((x, w, c) => {
+        const X = Number(js(x)), W = Number(js(w));
+        // A runaway loop could otherwise queue thousands of rects and lock the pane.
+        if (isFinite(X) && isFinite(W) && W > 0 && sink.stripes.length < 200) {
+          sink.stripes.push([X, W, ok(js(c))]);
+        }
+        return NONE();
+      });
+    },
+    render(sink) {
+      const art = ART[sink.shape];
+      if (!art) return '';
+      const [, , vw, vh] = art.viewBox.split(/\s+/).map(Number);
+      const body = art.paths.filter((p) => p.cls === 'body');
+      const over = art.paths.filter((p) => p.cls !== 'body');
+      const FILL = { glass: '#0d1017', tyre: '#15181f', rim: '#8c93a1' };
+      const uid = 'lv' + Math.random().toString(36).slice(2, 8);
+
+      const clip = `<clipPath id="${uid}">${body.map((p) => `<path d="${p.d}"/>`).join('')}</clipPath>`;
+      const shell = body.map((p) => `<path d="${p.d}" fill="${sink.paint}"/>`).join('');
+      const stripes = sink.stripes.map(([x, w, c]) =>
+        `<rect x="${x}" y="-20" width="${w}" height="${vh + 40}" fill="${c}"/>`).join('');
+      const top = over.map((p) => `<path d="${p.d}" fill="${FILL[p.cls] || '#15181f'}"/>`).join('');
+
+      let numb = '';
+      if (sink.number) {
+        /* Stroked in its own colour. Orbitron is a variable face and its weight axis does not
+           engage for SVG text here, so font-weight:900 renders as thin as 400 — a race number
+           that looks drawn with a pencil. The stroke fattens the glyph deterministically. */
+        const nc = sink.number[1];
+        numb = `<text x="${vw * 0.60}" y="${vh * 0.72}" fill="${nc}" stroke="${nc}" `
+             + `stroke-width="7" paint-order="stroke" stroke-linejoin="round" `
+             + `class="lvn" text-anchor="middle">${esc(sink.number[0])}</text>`;
+      }
+      // The ruler is the lesson: it makes the number line the stripes sit on visible.
+      let ruler = `<line x1="0" x2="${vw}" y1="${vh + 16}" y2="${vh + 16}" class="rl"/>`;
+      for (let i = 0; i <= 4; i++) {
+        const x = (vw / 4) * i;
+        ruler += `<line x1="${x}" x2="${x}" y1="${vh + 11}" y2="${vh + 21}" class="rl"/>`
+               + `<text x="${x}" y="${vh + 38}" class="rt" text-anchor="${
+                   i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}">${Math.round(x)}</text>`;
+      }
+
+      return '<div class="livery">'
+        + `<svg viewBox="0 -10 ${vw} ${vh + 58}" role="img" aria-label="A car in your livery">`
+        + `<defs>${clip}</defs>${shell}`
+        + `<g clip-path="url(#${uid})">${stripes}</g>${top}`
+        + `<g clip-path="url(#${uid})">${numb}</g>${ruler}</svg>`
+        + '<p class="cap">The car runs from 0 on the left to ' + vw + ' on the right</p></div>';
+    },
+    empty: 'It ran, but there is no car. Add a <b>body</b> block to pick a shape.',
+  },
+
+  /* ── drag race ──────────────────────────────────────────────────────────────────────────
+     The one with the real maths in it. Acceleration adds to speed and speed adds to distance,
+     so he builds a rate of change by hand and then watches it turn into motion — and because
+     the gap widens rather than staying constant, the screen argues for him that adding to a
+     thing that is already adding is different from adding once.
+
+     HIS PROGRAM COMPUTES THE RACE; THE PAGE PLAYS IT BACK. Skulpt runs a program start to
+     finish and cannot yield a frame at a time, so animating from inside his code would mean
+     fighting the interpreter. go() does the whole simulation and records a position per
+     second; the playback is just reading that list. It also means a silly number of seconds
+     cannot hang the browser.
+
+     Two series here, unlike the dyno, so the categorical rules actually bite — #E65E00 with
+     #1e88e5 passes the validator on every check, and the lanes are separated and labelled on
+     top of that. This is the proper pair the dyno's note said to pick when a second arrived. */
+  race: {
+    toolbox: { kind: 'categoryToolbox', contents: [
+      { kind: 'category', name: 'Race', categorystyle: 'velocity_category', contents: [
+        { kind: 'block', type: 'race_lane' },
+        { kind: 'block', type: 'race_go' },
+      ] },
+      CAT.numbers, CAT.vars, CAT.repeat, CAT.logic,
+    ] },
+    seed(ws) {
+      const shapes = Object.keys(ART);
+      const a = mk(ws, 'race_lane', { LANE: '1', SHAPE: shapes[0] });
+      a.getInput('ACCEL').connection.connect(num(ws, 7).outputConnection);
+      const b = mk(ws, 'race_lane', { LANE: '2', SHAPE: shapes[1] || shapes[0] });
+      b.getInput('ACCEL').connection.connect(num(ws, 6).outputConnection);
+      const g = mk(ws, 'race_go');
+      g.getInput('SECS').connection.connect(num(ws, 8).outputConnection);
+      stack([a, b, g]);
+    },
+    builtins(sink) {
+      sink.lanes = {}; sink.secs = 0; sink.tracks = null;
+      Sk.builtins['lane'] = jsf((n, shape, accel) => {
+        const k = String(js(n)), sh = js(shape), ac = Number(js(accel));
+        if ((k === '1' || k === '2') && ART[sh] && isFinite(ac)) sink.lanes[k] = { shape: sh, accel: ac };
+        return NONE();
+      });
+      Sk.builtins['go'] = jsf((secs) => {
+        // Clamped, because the seconds come from a block he can type anything into.
+        const n = Math.max(1, Math.min(120, Math.round(Number(js(secs)) || 0)));
+        sink.secs = n;
+        sink.tracks = {};
+        for (const k of Object.keys(sink.lanes)) {
+          let speed = 0, dist = 0;
+          const path = [{ t: 0, speed: 0, dist: 0 }];
+          for (let t = 1; t <= n; t++) {
+            speed += sink.lanes[k].accel;      // acceleration adds to speed
+            dist += speed;                      // speed adds to distance
+            path.push({ t, speed, dist });
+          }
+          sink.tracks[k] = path;
+        }
+        return NONE();
+      });
+    },
+    render(sink) {
+      const keys = Object.keys(sink.tracks || {}).sort();
+      if (!keys.length) return '';
+      const COL = { '1': '#E65E00', '2': '#1e88e5' };
+      const W = 900, LH = 104, PAD = 14, CARW = 150;
+      const H = keys.length * LH + 30;
+      const far = Math.max(...keys.map((k) => sink.tracks[k].at(-1).dist)) || 1;
+
+      let lanes = '';
+      keys.forEach((k, i) => {
+        const y = i * LH + 10;
+        const art = ART[sink.lanes[k].shape];
+        const [, , vw, vh] = art.viewBox.split(/\s+/).map(Number);
+        const sc = CARW / vw;
+        const body = art.paths.filter((p) => p.cls === 'body')
+          .map((p) => `<path d="${p.d}" fill="${COL[k]}"/>`).join('');
+        lanes += `<line x1="${PAD}" x2="${W - PAD}" y1="${y + LH - 26}" y2="${y + LH - 26}" class="rd"/>`
+          + `<text x="${PAD}" y="${y + 16}" class="ln" fill="${COL[k]}">LANE ${k}</text>`
+          // Beside the lane label, not at the finish: the cars end up over on the right and
+          // were driving straight through their own readout.
+          + `<text x="${PAD + 92}" y="${y + 16}" class="lr" data-read="${k}"></text>`
+          // Mirrored, because the traced profiles face LEFT and the race runs left to right —
+          // unflipped, both cars reverse down the strip at speed.
+          + `<g class="car" data-lane="${k}" transform="translate(${PAD}, ${y + LH - 26 - vh * sc})">`
+          + `<g transform="scale(${(-sc).toFixed(4)} ${sc.toFixed(4)}) translate(${-vw} 0)">`
+          + `${body}</g></g>`;
+      });
+      const fin = `<line x1="${W - PAD - 2}" x2="${W - PAD - 2}" y1="4" y2="${keys.length * LH + 4}" class="fin"/>`;
+
+      return '<div class="race" data-far="' + far + '" data-travel="' + (W - PAD * 2 - CARW) + '">'
+        + `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Two cars accelerating away from a line">`
+        + lanes + fin + '</svg>'
+        + '<p class="verdict"></p>'
+        + '<button class="replay" type="button">Run it again</button></div>';
+    },
+    after(sink, root) {
+      const box = root.querySelector('.race');
+      if (!box) return;
+      const keys = Object.keys(sink.tracks || {}).sort();
+      const far = Number(box.dataset.far) || 1;
+      const travel = Number(box.dataset.travel) || 1;
+      const verdict = box.querySelector('.verdict');
+      const cars = {}, reads = {};
+      keys.forEach((k) => {
+        cars[k] = box.querySelector(`.car[data-lane="${k}"]`);
+        reads[k] = box.querySelector(`[data-read="${k}"]`);
+      });
+      const base = {};
+      keys.forEach((k) => { base[k] = cars[k].getAttribute('transform'); });
+
+      const play = () => {
+        verdict.textContent = '';
+        const DUR = 2600, t0 = performance.now();
+        const step = (now) => {
+          /* Clamped at BOTH ends. requestAnimationFrame hands you the timestamp of the frame's
+             start, which can be fractionally EARLIER than the performance.now() taken inside
+             that same frame — so this went negative, the index became -1, and the first frame
+             read off the front of the array. It failed on roughly every other run, which is
+             the worst kind of bug to ship to a kid. */
+          const p = Math.max(0, Math.min(1, (now - t0) / DUR));
+          const n = sink.tracks[keys[0]].length - 1;
+          const at = p * n;
+          const i = Math.max(0, Math.min(n, Math.floor(at)));
+          const f = Math.max(0, at - i);
+          keys.forEach((k) => {
+            const tr = sink.tracks[k];
+            const a = tr[Math.min(i, n)], b = tr[Math.min(i + 1, n)];
+            const dist = a.dist + (b.dist - a.dist) * f;
+            const speed = a.speed + (b.speed - a.speed) * f;
+            cars[k].setAttribute('transform',
+              base[k].replace(/translate\(([-\d.]+)/, (m, x) =>
+                `translate(${(Number(x) + (dist / far) * travel).toFixed(1)}`));
+            reads[k].textContent = `${Math.round(speed)} mph · ${Math.round(dist)} m`;
+          });
+          if (p < 1) requestAnimationFrame(step);
+          else {
+            const fin = keys.map((k) => [k, sink.tracks[k].at(-1).dist]).sort((a, b) => b[1] - a[1]);
+            verdict.textContent = fin.length > 1 && fin[0][1] !== fin[1][1]
+              ? `Lane ${fin[0][0]} wins by ${Math.round(fin[0][1] - fin[1][1])} m`
+              : 'Dead heat';
+          }
+        };
+        requestAnimationFrame(step);
+      };
+      box.querySelector('.replay').addEventListener('click', play);
+      play();
+    },
+    empty: 'It ran, but nobody raced. Set up a lane or two, then add <b>run the race</b>.',
+  },
+};
+
+let ws = null, build = null, dirty = false, running = false;
+const tooSmall = () => window.innerWidth < 900;
+
+function say(msg, good) {
+  const el = $('said'); el.textContent = msg || '';
+  el.style.color = good === false ? '#ff7a6b' : 'var(--gd)';
+  if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 4000);
+}
+
+/* ── the shelf ─────────────────────────────────────────────────────────────────────────── */
+function drawShelf() {
+  $('cards').innerHTML = BUILDS.map((b) => `
+    <a class="card ${b.ready ? 'on' : 'off'}" ${b.ready ? `href="#/b/${b.id}"` : ''}>
+      <span class="k">${esc(b.kicker)}</span>
+      <h2>${esc(b.name)}</h2>
+      <p>${esc(b.blurb)}</p>
+      <p class="makes">${esc(b.makes)}</p>
+      <span class="go">${b.ready ? 'Open the bench →' : 'Not open yet'}</span>
+    </a>`).join('');
+}
+
+/* ── saving ────────────────────────────────────────────────────────────────────────────────
+   His own account's doc store, the same one his greeting profile uses, so a build started on
+   the laptop opens on anything else he signs into. Nothing here touches the site. */
+const docUrl = (id) => '/api/velocity/doc/studio-' + id;
+
+async function load(id) {
+  try {
+    const r = await fetch(docUrl(id), { cache: 'no-store' });
+    if (!r.ok) return null;
+    const d = ((await r.json()) || {}).data || {};
+    return d.workspace || null;
+  } catch (e) { return null; }
+}
+async function save() {
+  if (!ws || !build) return;
+  const state = Blockly.serialization.workspaces.save(ws);
+  try {
+    const r = await fetch(docUrl(build.id), {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: { workspace: state, savedAt: new Date().toISOString() } }),
+    });
+    if (!r.ok) throw new Error('save ' + r.status);
+    dirty = false; say('Saved');
+  } catch (e) { say('Could not save — ' + e.message, false); }
+}
+
+/* Ship is a request, not a deploy. He builds it, it goes to Colton, Colton pushes it. That is
+   how real software works, and it is the reason the restriction is worth having. */
+async function ship() {
+  if (!ws || !build) return;
+  await save();
+  try {
+    const r = await fetch('/api/velocity/doc/studio-ship', { cache: 'no-store' });
+    const prev = r.ok ? (((await r.json()) || {}).data || {}) : {};
+    const queue = Array.isArray(prev.queue) ? prev.queue : [];
+    queue.push({ build: build.id, name: build.name, at: new Date().toISOString(),
+                 python: PY.workspaceToCode(ws) });
+    const w = await fetch('/api/velocity/doc/studio-ship', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: { queue } }),
+    });
+    if (!w.ok) throw new Error('ship ' + w.status);
+    say('Sent to Colton');
+  } catch (e) { say('Could not send — ' + e.message, false); }
+}
+
+/* ── running ───────────────────────────────────────────────────────────────────────────────
+   Skulpt runs the exact text in the Python pane. show() and car() are JS-backed builtins, so
+   his program draws on the page instead of only printing — verified against Skulpt 1.2.0. */
+function refreshPython() {
+  if (!ws) return;
+  $('py').textContent = PY.workspaceToCode(ws) || '# drag a block to start';
+}
+
+async function run() {
+  if (!ws || running) return;
+  const kit = KITS[build.id];
+  running = true; $('run').disabled = true;
+  const code = PY.workspaceToCode(ws);
+  const out = $('out');
+  const sink = {}; let printed = '';
+  try {
+    Sk.configure({
+      output: (t) => { printed += t; },
+      read: (f) => {
+        if (Sk.builtinFiles === undefined || Sk.builtinFiles['files'][f] === undefined) {
+          throw new Error("No module named '" + f + "'");
+        }
+        return Sk.builtinFiles['files'][f];
+      },
+      __future__: Sk.python3,
+    });
+    kit.builtins(sink);
+    await Sk.misceval.asyncToPromise(() =>
+      Sk.importMainWithBody('<stdin>', false, code, true));
+    let h = kit.render(sink);
+    if (!h) h = `<p class="hint">${kit.empty}</p>`;
+    if (printed) h += `<div class="printed">${esc(printed)}</div>`;
+    out.innerHTML = h;
+    if (kit.after) kit.after(sink, out);
+  } catch (e) {
+    // Skulpt's own message is more useful to him than anything I would write over it.
+    out.innerHTML = `<div class="err">${esc((e && e.message) || e)}</div>`;
+  }
+  running = false; $('run').disabled = false;
+}
+
+async function openBench(id) {
+  build = BUILDS.find((b) => b.id === id && b.ready && KITS[b.id]);
+  if (!build) { location.hash = '#/'; return; }
+  $('shelf').style.display = 'none';
+  $('bench').classList.add('on');
+  $('bname').textContent = build.name;
+
+  /* Do not inject the editor on a phone at all. Booting it and then covering it was the first
+     attempt, and Blockly's toolbox paints straight through the overlay — but the real reason
+     is simpler: there is no point loading 1.8MB of editor onto a screen it cannot be used on. */
+  if (tooSmall()) { $('small').classList.add('ask'); return; }
+  $('small').classList.remove('ask');
+
+  if (ws) { ws.dispose(); ws = null; }
+  ws = Blockly.inject('ws', {
+    media: 'vendor/media/',
+    toolbox: KITS[build.id].toolbox,
+    renderer: 'zelos',
+    theme: VELOCITY,
+    grid: { spacing: 26, length: 3, colour: '#20252f', snap: true },
+    zoom: { controls: true, wheel: true, startScale: 0.95 },
+    trashcan: true,
+  });
+
+  const saved = await load(build.id);
+  if (saved) {
+    try { Blockly.serialization.workspaces.load(saved, ws); }
+    catch (e) { KITS[build.id].seed(ws); }
+  } else { KITS[build.id].seed(ws); }
+
+  ws.addChangeListener((ev) => {
+    if (ev.isUiEvent) return;
+    dirty = true; refreshPython();
+  });
+  refreshPython();
+  $('out').innerHTML = '<p class="hint">Press <b>Run</b> and whatever you show lands here.</p>';
+}
+
+/* ── what he has built ─────────────────────────────────────────────────────────────────
+   Each published build is RUN, not described: the same kit builtins and the same render
+   the bench uses, driven by the Python he actually wrote. That is deliberate — a second
+   renderer for the published page would drift from the bench, and the first time it did,
+   the thing on his site would stop being the thing he made. Skulpt keeps global state, so
+   they run one after another rather than at once. */
+async function showBuilt() {
+  const list = $('builtlist');
+  if (!SHIPPED.length) {
+    list.innerHTML = '<p class="hint">Nothing pushed yet. Build something on a bench and '
+      + 'press <b>Send to Colton</b>.</p>';
+    return;
+  }
+  list.innerHTML = SHIPPED.slice().reverse().map((b, i) => {
+    const when = b.at ? new Date(b.at).toLocaleDateString(undefined,
+      { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+    return `<section class="bcard">
+      <div class="bhead">
+        <div><h3>${esc(b.name || b.build)}</h3>
+          <p class="bmeta">${esc(b.who || '')}${b.who && when ? ' \u00b7 ' : ''}${esc(when)}</p></div>
+      </div>
+      <div class="bout" id="bout${i}"><p class="hint">Running\u2026</p></div>
+      <details class="bcode"><summary>The code behind it</summary><pre>${esc(b.python || '')}</pre></details>
+    </section>`;
+  }).join('');
+
+  const order = SHIPPED.slice().reverse();
+  for (let i = 0; i < order.length; i++) {
+    const b = order[i];
+    const kit = KITS[b.build];
+    const host = $('bout' + i);
+    if (!kit) { host.innerHTML = '<p class="hint">This bench is no longer on the shelf.</p>'; continue; }
+    const sink = {};
+    try {
+      Sk.configure({
+        output: () => {},
+        read: (f) => {
+          if (Sk.builtinFiles === undefined || Sk.builtinFiles['files'][f] === undefined) {
+            throw new Error("No module named '" + f + "'");
+          }
+          return Sk.builtinFiles['files'][f];
+        },
+        __future__: Sk.python3,
+      });
+      kit.builtins(sink);
+      await Sk.misceval.asyncToPromise(() =>
+        Sk.importMainWithBody('<stdin>', false, b.python || '', true));
+      host.innerHTML = kit.render(sink) || '<p class="hint">This one produced nothing.</p>';
+      if (kit.after) kit.after(sink, host);
+    } catch (e) {
+      host.innerHTML = `<div class="err">${esc((e && e.message) || e)}</div>`;
+    }
+  }
+}
+
+function closeBench() {
+  if (ws) { ws.dispose(); ws = null; }
+  build = null;
+  $('bench').classList.remove('on');
+  $('small').classList.remove('ask');
+  $('shelf').style.display = '';
+}
+
+function route() {
+  const h = location.hash || '#/';
+  const m = h.match(/^#\/b\/([a-z0-9-]+)/i);
+  if (m) { $('built').classList.remove('on'); openBench(m[1]); return; }
+  closeBench();
+  if (/^#\/built/.test(h)) {
+    $('shelf').style.display = 'none';
+    $('built').classList.add('on');
+    showBuilt();
+  } else {
+    $('built').classList.remove('on');
+    $('shelf').style.display = '';
+  }
+}
+
+$('back').onclick = () => { location.hash = '#/'; };
+$('run').onclick = run;
+$('save').onclick = save;
+$('ship').onclick = ship;
+$('smallok').onclick = () => { location.hash = '#/'; };
+addEventListener('hashchange', route);
+let wasSmall = tooSmall();
+addEventListener('resize', () => {
+  const now = tooSmall();
+  if (now !== wasSmall) { wasSmall = now; if (build) { const id = build.id; closeBench(); openBench(id); } }
+});
+addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+(async () => {
+  try {
+    const r = await fetch('/api/velocity/me', { cache: 'no-store' });
+    if (!r.ok) return;                       // 401 or not deployed yet — say nothing
+    const me = await r.json();
+    if (me && me.name) $('whose').textContent = me.name + "'s bench";
+  } catch (e) { /* never costs anyone the page */ }
+})();
+drawShelf();
+(() => {
+  const el = $('builtlink');
+  el.textContent = SHIPPED.length
+    ? `You've built ${SHIPPED.length} thing${SHIPPED.length === 1 ? '' : 's'} \u2014 see them \u2192`
+    : '';
+  el.style.display = SHIPPED.length ? '' : 'none';
+})();
+route();
+</script>
+</body></html>

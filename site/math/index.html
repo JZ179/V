@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pit Lane · Equations</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+/* Pit Lane — solving linear equations, for Jaxson (2026-10-19). Velocity's own palette, plus ONE colour
+   code used for every symbol on the page, because he mixes up letters and numbers:
+     letters  blue, slanted serif        numbers  gold, upright
+     =        green, with air around it  a minus  red, and it travels with the term after it
+   Colour is never the only signal: letters and numbers also differ in typeface and slant. */
+:root{
+  color-scheme:dark;
+  --bg:#07080b; --pnl:#101218; --pnl2:#151821; --ln:#1e2129; --ln2:#2a2e39; --tx:#eceef2; --mu:#8e94a3;
+  --o:#FF6A00; --gd:#3fb984;
+  --var:#5ab0ff; --num:#ffc24b; --eq:#3fd18e; --neg:#ff5c6c; --op:#9aa3b5;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Inter",system-ui,sans-serif}
+a{color:var(--tx)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--ln)}
+.top a{text-decoration:none;color:var(--mu);font-size:14px}
+.top b{font-weight:800;letter-spacing:.14em;font-size:14px}
+.top b i{font-style:normal;color:var(--o)}
+
+/* the colour code */
+.m{font-size:1em;white-space:nowrap}
+.m .v{color:var(--var);font-family:"Georgia","Times New Roman",serif;font-style:italic;font-weight:700;padding:0 .04em}
+.m .n{color:var(--num);font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:600}
+.m .ng{color:var(--neg);font-weight:800}
+.m .op{color:var(--op);margin:0 .28em}
+.m .eq{color:var(--eq);font-weight:800;margin:0 .55em;font-size:1.08em}
+.m .dot{color:var(--op);margin:0 .12em}
+.m .par{color:var(--op);font-weight:400}
+.m .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .08em;font-size:.82em}
+.m .fr>span:first-child{border-bottom:2px solid var(--num);padding:0 .15em}
+.m .fr>span:last-child{padding:0 .15em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,rgba(7,8,11,.55) 70%,rgba(7,8,11,.25)),linear-gradient(transparent 60%,var(--bg))}
+.hero .wrap{position:relative;z-index:1;padding:54px 20px 46px}
+.kick{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--o)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.03em;margin:12px 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--o)}
+.sub{color:#c6cad4;max-width:34em;font-size:17px;margin:0}
+
+/* key */
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0;max-width:820px}
+.key div{background:rgba(16,18,24,.85);border:1px solid var(--ln2);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mu)}
+.key b{display:block;font-size:24px;line-height:1.2;margin-bottom:2px}
+.keybtn{margin-top:14px;background:transparent;border:1px solid var(--ln2);border-radius:10px;padding:8px 14px;font-size:14px;color:var(--tx)}
+.keybtn:hover{border-color:var(--o)}
+
+/* levels */
+.sec{padding:34px 0 10px}
+.sec h2{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}
+.sec p.lead{color:var(--mu);margin:0 0 18px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.lv{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--pnl);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;padding:0;transition:border-color .2s,transform .2s}
+.lv:hover{border-color:var(--o);transform:translateY(-2px)}
+.lv .art{aspect-ratio:16/10;background:linear-gradient(135deg,#191c25,#0c0d12);overflow:hidden}
+.lv .art img{width:100%;height:100%;object-fit:cover;display:block}
+.lv .t{padding:12px 14px 14px}
+.lv .no{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;color:var(--o)}
+.lv h3{margin:4px 0 6px;font-size:17px}
+.lv .ex{font-size:15px}
+.lv .stars{position:absolute;top:10px;right:10px;background:rgba(7,8,11,.75);border-radius:8px;padding:2px 8px;font-size:13px;letter-spacing:.1em;color:var(--num)}
+.group{margin:26px 0 10px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+
+/* the drill */
+.drill{display:none}
+body.in-drill .home{display:none}
+body.in-drill .drill{display:block}
+.dhead{display:flex;align-items:center;gap:14px;padding:18px 0 6px;flex-wrap:wrap}
+.dhead .back{background:transparent;border:1px solid var(--ln2);border-radius:10px;padding:6px 12px;font-size:14px}
+.dhead h2{margin:0;font-size:20px;flex:1}
+.prog{display:flex;gap:5px}
+.prog i{width:22px;height:6px;border-radius:3px;background:var(--ln2)}
+.prog i.ok{background:var(--gd)}.prog i.miss{background:var(--neg)}.prog i.now{background:var(--o)}
+.mistake{background:var(--pnl);border:1px solid var(--ln);border-left:3px solid var(--neg);border-radius:10px;padding:10px 14px;font-size:14px;color:#cfd4de;margin:8px 0 0}
+.mistake b{color:var(--neg);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:2px}
+.card{background:var(--pnl);border:1px solid var(--ln);border-radius:18px;padding:26px 24px;margin-top:16px}
+.prompt{color:var(--mu);font-size:15px;margin-bottom:12px}
+.story{font-size:18px;line-height:1.55;margin-bottom:18px;color:#dde1e9}
+.story b{color:var(--num);font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:600}   /* numbers stay gold even in words */
+.big{font-size:clamp(26px,4.4vw,44px);text-align:center;padding:14px 0 22px;overflow-x:auto}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ch{background:var(--pnl2);border:1px solid var(--ln2);border-radius:12px;padding:14px 16px;font-size:20px;text-align:center;transition:border-color .15s,background .15s}
+.ch:hover:not(:disabled){border-color:var(--o)}
+.ch.right{border-color:var(--gd);background:rgba(63,185,132,.12)}
+.ch.wrong{border-color:var(--neg);background:rgba(255,92,108,.08)}
+.ch:disabled{cursor:default}
+.ch.word{font-size:16px;font-family:inherit}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:15.5px;display:none}
+.fb.show{display:block}
+.fb.good{background:rgba(63,185,132,.1);border:1px solid rgba(63,185,132,.45)}
+.fb.bad{background:rgba(255,92,108,.07);border:1px solid rgba(255,92,108,.4)}
+.fb b{display:block;margin-bottom:4px}
+.fb .check{margin-top:8px;font-size:17px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:11px 18px;font-weight:700;font-size:15px}
+.btn.go{background:var(--o);color:#140700}
+.btn.ghost{background:transparent;border:1px solid var(--ln2);color:var(--tx)}
+.steps{margin-top:16px;border-top:1px solid var(--ln);padding-top:14px;display:none}
+.steps.show{display:block}
+.st{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}
+.st .what{font-size:13.5px;color:var(--mu);text-align:right;max-width:20em}
+.st .what em{font-style:normal;color:var(--o);font-weight:600}
+.st .m{font-size:22px}
+.done{text-align:center;padding:30px 10px}
+.done .bigstars{font-size:42px;letter-spacing:.15em;color:var(--num)}
+.done h3{font-size:26px;margin:8px 0}
+.done p{color:var(--mu)}
+
+/* the printable key */
+.print{display:none}
+@media print{
+  body *{visibility:hidden}
+  .print,.print *{visibility:visible}
+  .print{display:block;position:absolute;inset:0;background:#fff;color:#000;padding:30px;font-size:15pt}
+}
+@media (max-width:720px){
+  .key{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choices{grid-template-columns:1fr}
+  .st{grid-template-columns:1fr}.st .what{text-align:left}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top"><b>VEL<i>O</i>CITY</b><a href="/">← Dashboard</a></header>
+
+<div class="home">
+  <section class="hero">
+    <img src="art/hero.jpg" alt="" onerror="this.remove()">
+    <div class="wrap">
+      <div class="kick">Pit Lane · linear equations</div>
+      <h1>Get <span class="m" style="font-size:1em"><span class="v">x</span></span> alone.<br>That's the whole job.</h1>
+      <p class="sub">Every equation here is a car on a lift: whatever you do to one side, you do to the other, and it stays level.
+        Eleven laps, from one step to real-life problems.</p>
+      <div class="key">
+        <div><b class="m"><span class="v">x</span></b>Letters are <span style="color:var(--var)">blue</span> and slanted</div>
+        <div><b class="m"><span class="n">7</span></b>Numbers are <span style="color:var(--num)">gold</span> and straight</div>
+        <div><b class="m"><span class="eq">=</span></b>The equals sign is <span style="color:var(--eq)">green</span>: two sides</div>
+        <div><b class="m"><span class="ng">−</span><span class="n">3</span></b>A minus is <span style="color:var(--neg)">red</span> and goes with the number after it</div>
+      </div>
+      <button class="keybtn" id="printKey">Print the colour key for your workbook</button>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sec">
+      <div id="levels"></div>
+    </section>
+  </div>
+</div>
+
+<div class="drill wrap" id="drill"></div>
+
+<div class="print" id="printKeySheet">
+  <h1 style="font-size:28pt;margin:0 0 6pt">Colour key: equations</h1>
+  <p>Use these colours in your workbook. Highlight first, then solve.</p>
+  <table style="border-collapse:collapse;font-size:15pt;margin-top:14pt">
+    <tr><td style="padding:8pt;border:1px solid #999"><b style="color:#1663c7;font-family:Georgia,serif;font-style:italic;font-size:22pt">x</b></td><td style="padding:8pt;border:1px solid #999"><b>Blue</b> highlighter on every <b>letter</b>. Letters are unknowns.</td></tr>
+    <tr><td style="padding:8pt;border:1px solid #999"><b style="color:#b07a00;font-size:22pt">7</b></td><td style="padding:8pt;border:1px solid #999"><b>Yellow</b> highlighter on every <b>number</b>.</td></tr>
+    <tr><td style="padding:8pt;border:1px solid #999"><b style="color:#16864f;font-size:22pt">=</b></td><td style="padding:8pt;border:1px solid #999"><b>Green</b> box around the <b>equals sign</b>. Whatever you do on one side, do on the other.</td></tr>
+    <tr><td style="padding:8pt;border:1px solid #999"><b style="color:#c4122f;font-size:22pt">−</b></td><td style="padding:8pt;border:1px solid #999"><b>Red</b> circle on every <b>minus</b>. It belongs to the number after it — move them together.</td></tr>
+  </table>
+  <p style="margin-top:16pt"><b>Steps:</b> 1. Clear fractions (multiply every term). 2. Distribute. 3. Combine like terms on each side. 4. Letters to one side, numbers to the other. 5. Divide. 6. Check by putting your answer back in.</p>
+</div>
+
+<script>
+/* ══════════════ exact fractions ══════════════ */
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+class F {
+  constructor(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); this.n = n / g; this.d = d / g; }
+  static of(x) { return x instanceof F ? x : new F(x, 1); }
+  add(o) { o = F.of(o); return new F(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { o = F.of(o); return new F(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { o = F.of(o); return new F(this.n * o.n, this.d * o.d); }
+  div(o) { o = F.of(o); return new F(this.n * o.d, this.d * o.n); }
+  neg() { return new F(-this.n, this.d); }
+  eq(o) { o = F.of(o); return this.n === o.n && this.d === o.d; }
+  get zero() { return this.n === 0; }
+  get isInt() { return this.d === 1; }
+  abs() { return new F(Math.abs(this.n), this.d); }
+  key() { return this.n + '/' + this.d; }
+  val() { return this.n / this.d; }
+}
+const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+const R = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+const nz = (lo, hi) => { let v; do v = R(lo, hi); while (v === 0); return v; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ══════════════ rendering in the colour code ══════════════ */
+// A side is a list of terms {c: F, v: bool}. A group is {k: F, inner: [terms]} for k(…).
+let DEC = false;   // decimals level renders fractions as decimals
+// Exact decimals: a fraction shows as a decimal only if it terminates, with exactly the places it needs.
+function decimal(a) {
+  for (let k = 0; k <= 4; k++) { const p = 10 ** k; if ((a.n * p) % a.d === 0) return ((a.n * p / a.d) / p).toFixed(k); }
+  return null;
+}
+const num = (f, withSign = true) => {
+  const s = f.n < 0 && withSign ? '<span class="ng">−</span>' : '';
+  const a = f.abs();
+  if (a.isInt) return s + `<span class="n">${a.n}</span>`;
+  const dec = DEC ? decimal(a) : null;
+  if (dec) return s + `<span class="n">${dec}</span>`;
+  return s + `<span class="fr"><span class="n">${a.n}</span><span class="n">${a.d}</span></span>`;
+};
+// The sign belongs to the term after it: a minus is red wherever it sits, a plus is a quiet operator.
+const signOf = (neg, first) => first ? (neg ? '<span class="ng">−</span>' : '') : (neg ? '<span class="ng" style="margin:0 .28em">−</span>' : '<span class="op">+</span>');
+function term(t, first) {
+  const a = t.c.abs();
+  const body = t.v ? (a.eq(1) ? '' : num(a, false)) + '<span class="v">x</span>' : num(a, false);
+  return signOf(t.c.n < 0, first) + body;
+}
+function side(s) {
+  if (!s.length) return '<span class="n">0</span>';
+  return s.map((t, i) => t.k ? group(t, i === 0) : term(t, i === 0)).join('');
+}
+function group(g, first) {
+  const a = g.k.abs();
+  return signOf(g.k.n < 0, first) + (a.eq(1) ? '' : num(a, false)) + '<span class="par">(</span>' + side(g.inner) + '<span class="par">)</span>';
+}
+const eqn = (L, Rt) => `<span class="m">${side(L)}<span class="eq">=</span>${side(Rt)}</span>`;
+const xis = f => `<span class="m"><span class="v">x</span><span class="eq">=</span>${num(f)}</span>`;
+const N = f => `<span class="m">${num(F.of(f))}</span>`;
+const T = (c, v = false) => ({ c: F.of(c), v });
+
+/* ══════════════ the solver: every step, in order, labelled ══════════════ */
+const expand = s => s.flatMap(t => t.k ? t.inner.map(u => ({ c: u.c.mul(t.k), v: u.v })) : [t]);
+const collect = s => { let a = new F(0), b = new F(0); for (const t of expand(s)) t.v ? a = a.add(t.c) : b = b.add(t.c); return { a, b }; };
+const tidy = (a, b) => [...(a.zero ? [] : [T(a, true)]), ...(b.zero && !a.zero ? [] : [T(b)])];
+const word = (f, op) => `<em>${op} ${f.abs().isInt ? f.abs().n : f.abs().n + '/' + f.abs().d}</em>`;
+
+function solve(L, Rt) {
+  const steps = [{ m: eqn(L, Rt), w: 'Start' }];
+  // 1. clear fractions: multiply every term by the LCD of all denominators
+  const dens = [...expand(L), ...expand(Rt)].map(t => t.c.d).concat([L, Rt].flat().filter(t => t.k).map(t => t.k.d));
+  const D = dens.reduce(lcm, 1);
+  if (D > 1) {
+    const sc = s => s.map(t => t.k ? { k: t.k.mul(D), inner: t.inner } : { c: t.c.mul(D), v: t.v });
+    L = sc(L); Rt = sc(Rt);
+    steps.push({ m: eqn(L, Rt), w: `Clear the ${DEC ? 'decimals' : 'fractions'}: ${word(new F(D), 'multiply every term by')}` });
+  }
+  // 2. distribute
+  if ([L, Rt].flat().some(t => t.k)) { L = expand(L); Rt = expand(Rt); steps.push({ m: eqn(L, Rt), w: '<em>Distribute</em> — multiply into every term in the brackets' }); }
+  // 3. combine like terms on each side
+  let l = collect(L), r = collect(Rt);
+  const cl = tidy(l.a, l.b), cr = tidy(r.a, r.b);
+  if (cl.length < L.length || cr.length < Rt.length) steps.push({ m: eqn(cl, cr), w: '<em>Combine like terms</em> on each side' });
+  // 4. letters left
+  if (!r.a.zero) {
+    const na = l.a.sub(r.a);
+    steps.push({ m: eqn(tidy(na, l.b), tidy(new F(0), r.b)), w: r.a.n > 0 ? word(r.a, 'subtract') + '<span class="v" style="font-family:Georgia,serif;font-style:italic;color:var(--var)">x</span> from both sides' : word(r.a, 'add') + '<span style="font-family:Georgia,serif;font-style:italic;color:var(--var)">x</span> to both sides' });
+    l = { a: na, b: l.b }; r = { a: new F(0), b: r.b };
+  }
+  if (l.a.zero) {
+    const same = l.b.eq(r.b);
+    steps.push({ m: `<span class="m">${num(l.b)}<span class="eq">=</span>${num(r.b)}</span>`, w: same ? 'Always true — <em>every</em> number works' : 'Never true — <em>no</em> number works' });
+    return { steps, kind: same ? 'all' : 'none' };
+  }
+  // 5. numbers right
+  if (!l.b.zero) {
+    const nb = r.b.sub(l.b);
+    steps.push({ m: eqn([T(l.a, true)], [T(nb)]), w: l.b.n > 0 ? word(l.b, 'subtract') + ' from both sides' : word(l.b, 'add') + ' to both sides' });
+    r = { a: r.a, b: nb };
+  }
+  // 6. divide
+  const x = r.b.div(l.a);
+  if (!l.a.eq(1)) steps.push({ m: xis(x), w: l.a.eq(-1) ? '<em>Multiply both sides by −1</em>' : word(l.a, 'divide both sides by') });
+  return { steps, kind: 'one', x };
+}
+const evalSide = (s, x) => expand(s).reduce((acc, t) => acc.add(t.v ? t.c.mul(x) : t.c), new F(0));
+const checkLine = (L, Rt, x) => {
+  const l = evalSide(L, x), r = evalSide(Rt, x);
+  return `Check: put ${N(x)} in for <span class="m"><span class="v">x</span></span> — left side ${N(l)}, right side ${N(r)}. ${l.eq(r) ? 'Same. It balances.' : ''}`;
+};
+
+/* ══════════════ the levels ══════════════ */
+// Each generator returns { L, R } with a clean answer. Distractors come from named mistakes.
+const cleanX = () => nz(-9, 12);
+const LEVELS = [
+  { id: 'one', group: 'Laps 1–5 · solving', title: 'One step', ex: () => eqn([T(1, true), T(5)], [T(12)]),
+    gen() { const x = cleanX(), k = pick(['add', 'sub', 'mul', 'div']);
+      if (k === 'add') { const a = nz(-9, 9); return { L: [T(1, true), T(a)], R: [T(x + a)] }; }
+      if (k === 'sub') { const a = R(2, 9); return { L: [T(1, true), T(-a)], R: [T(x - a)] }; }
+      if (k === 'mul') { const a = nz(-6, 9); if (Math.abs(a) === 1) return this.gen(); return { L: [T(a, true)], R: [T(a * x)] }; }
+      const a = R(2, 6); return { L: [T(new F(1, a), true)], R: [T(nz(-6, 8))] }; } },   // answer is a·b, kept under 50
+  { id: 'two', group: '', title: 'Two steps', ex: () => eqn([T(3, true), T(-4)], [T(11)]),
+    gen() { const x = cleanX(), a = nz(-6, 7), b = nz(-12, 12); if (Math.abs(a) === 1) return this.gen(); return { L: [T(a, true), T(b)], R: [T(a * x + b)] }; } },
+  { id: 'dist', group: '', title: 'Distribute', ex: () => eqn([{ k: F.of(4), inner: [T(1, true), T(-2)] }], [T(20)]),
+    gen() { const x = cleanX(), k = nz(-5, 6), b = nz(-8, 8); if (Math.abs(k) === 1) return this.gen(); const extra = Math.random() < .4 ? nz(-9, 9) : 0;
+      return { L: [{ k: F.of(k), inner: [T(1, true), T(b)] }, ...(extra ? [T(extra)] : [])], R: [T(k * (x + b) + extra)] }; } },
+  { id: 'combine', group: '', title: 'Combine like terms', ex: () => eqn([T(2, true), T(5), T(3, true)], [T(30)]),
+    gen() { const x = cleanX(), a = nz(-5, 7), c = nz(-5, 7), b = nz(-9, 9), e = nz(-9, 9); if (a + c === 0) return this.gen();
+      return { L: shuffle([T(a, true), T(b), T(c, true), T(e)]), R: [T((a + c) * x + b + e)] }; } },
+  { id: 'both', group: '', title: 'Letters on both sides', ex: () => eqn([T(5, true), T(3)], [T(2, true), T(18)]),
+    gen() { const x = cleanX(), a = nz(-6, 9), c = nz(-6, 9), b = nz(-12, 12); if (a === c) return this.gen(); const d = (a - c) * x + b; return { L: [T(a, true), T(b)], R: [T(c, true), T(d)] }; } },
+  { id: 'frac', group: 'Laps 6–8 · rational coefficients', title: 'Fractions', ex: () => eqn([T(new F(2, 3), true), T(-1)], [T(5)]),
+    gen() { const q = pick([2, 3, 4, 5, 6]), p = nz(-5, 5); if (gcd(p, q) !== 1) return this.gen(); const x = q * nz(-4, 5);
+      const b = pick([F.of(nz(-9, 9)), new F(nz(-7, 7), pick([2, 3, 4]))]); const c = new F(p * x, q).add(b);
+      return Math.random() < .5 ? { L: [T(new F(p, q), true), T(b)], R: [T(c)] } : { L: [T(c)], R: [T(new F(p, q), true), T(b)] }; } },
+  { id: 'dec', group: '', title: 'Decimals', dec: true, ex: () => (DEC = true, (s => (DEC = false, s))(eqn([T(new F(1, 2), true), T(new F(6, 5))], [T(new F(37, 10))]))),
+    gen() { const x = nz(-8, 12), a = pick([new F(1, 2), new F(3, 2), new F(1, 4), new F(3, 4), new F(2, 5), new F(6, 5), new F(1, 5), new F(7, 10), new F(13, 10)]);
+      const b = new F(nz(-60, 60), 10); if (b.zero) return this.gen(); return { L: [T(a, true), T(b)], R: [T(a.mul(x).add(b))] }; } },
+  { id: 'class', group: '', title: 'One, none, or infinite', ex: () => eqn([{ k: F.of(3), inner: [T(1, true), T(2)] }], [T(3, true), T(6)]),
+    gen() { const k = pick(['all', 'none', 'one']), a = nz(-5, 6), b = nz(-9, 9);
+      if (k === 'all') { const m = nz(2, 4); return { L: [{ k: F.of(m), inner: [T(a, true), T(b)] }], R: [T(m * a, true), T(m * b)] }; }
+      if (k === 'none') { let e; do e = nz(-9, 9); while (e === b); return { L: [T(a, true), T(b)], R: [T(a, true), T(e)] }; }
+      const x = cleanX(), c = a + nz(1, 3); return { L: [T(a, true), T(b)], R: [T(c, true), T((a - c) * x + b)] }; } },
+];
+
+/* ══════════════ mistakes: each wrong choice is a real one ══════════════ */
+function mistakes(L, Rt, x) {
+  const out = [];
+  const l = collect(L), r = collect(Rt);
+  const A = l.a.sub(r.a), B = r.b.sub(l.b);
+  if (!A.zero) {
+    out.push({ x: r.b.add(l.b).div(A), why: 'You moved a number across the equals sign <b>without changing its sign</b>. Moving it means doing the opposite to both sides.' });
+    out.push({ x: B.mul(A), why: 'You <b>multiplied</b> instead of dividing. To undo times, divide both sides.' });
+    if (!r.a.zero) out.push({ x: B.div(l.a.add(r.a)), why: 'You <b>added</b> the letter term to the other side instead of subtracting it.' });
+    out.push({ x: B.div(A).neg(), why: 'The <b>sign</b> went missing. Watch the red minus — it stays with its number.' });
+    const g = [L, Rt].flat().find(t => t.k);
+    if (g) {   // distributed to the first term only
+      const half = s => s.flatMap(t => t.k ? t.inner.map((u, i) => ({ c: i === 0 ? u.c.mul(t.k) : u.c, v: u.v })) : [t]);
+      const hl = collect(half(L)), hr = collect(half(Rt)); const a2 = hl.a.sub(hr.a);
+      if (!a2.zero) out.push({ x: hr.b.sub(hl.b).div(a2), why: 'You multiplied <b>only the first term</b> in the brackets. The number outside multiplies every term inside.' });
+    }
+    const fr = expand([L, Rt].flat()).find(t => !t.c.isInt && t.v);
+    if (fr) out.push({ x: B.mul(fr.c), why: 'You multiplied by the fraction instead of <b>dividing by it</b> — to undo times ⅔, multiply by its flip, 3⁄2.' });
+  }
+  const seen = new Set([x.key()]); const res = [];
+  for (const m of out) { if (!m.x || seen.has(m.x.key()) || !isFinite(m.x.val())) continue; seen.add(m.x.key()); res.push(m); }
+  for (const d of [1, -1, 2, -2]) { if (res.length >= 3) break; const v = x.add(d); if (!seen.has(v.key())) { seen.add(v.key()); res.push({ x: v, why: 'Close — an <b>arithmetic slip</b> somewhere. Put your answer back in and see which side is off.' }); } }
+  return res.slice(0, 3);
+}
+
+/* ══════════════ applications: write it, then solve it ══════════════ */
+const money = v => '$' + v;
+const STORIES = [
+  () => { const r = pick([25, 30, 35, 40]), f = pick([10, 15, 20]), n = R(2, 7);
+    return { t: `Jax charges <b>${money(r)}</b> per car to detail, plus a <b>${money(f)}</b> supply fee for the whole job. One job came to <b>${money(r * n + f)}</b>. How many cars did he detail?`,
+      L: [T(r, true), T(f)], R: [T(r * n + f)], ans: n, unit: 'cars',
+      wrongEq: [[[T(f, true), T(r)], [T(r * n + f)], 'The <b>fee and the price got swapped</b>. The price is per car, so it goes with the letter.'],
+                [[T(r, true), T(-f)], [T(r * n + f)], 'The fee is <b>added</b> to the bill, not taken off.'],
+                [[{ k: F.of(r), inner: [T(1, true), T(f)] }], [T(r * n + f)], 'Brackets would charge the fee <b>on every car</b>. It is charged once.']] }; },
+  () => { const s = pick([40, 60, 80, 120]), w = pick([15, 20, 25, 30]), n = R(3, 12);
+    return { t: `You have <b>${money(s)}</b> saved toward a set of wheels and put away <b>${money(w)}</b> every week. How many weeks until you have <b>${money(s + w * n)}</b>?`,
+      L: [T(w, true), T(s)], R: [T(s + w * n)], ans: n, unit: 'weeks',
+      wrongEq: [[[T(s, true), T(w)], [T(s + w * n)], 'The weekly amount is what repeats, so <b>it goes with the letter</b>.'],
+                [[T(w, true), T(-s)], [T(s + w * n)], 'What you already have is <b>added</b> to what you save.'],
+                [[T(w + s, true)], [T(s + w * n)], 'You can\'t <b>combine</b> a number with a letter term — they are different kinds of thing.']] }; },
+  () => { const n = R(5, 40);
+    return { t: `Three cars in a row have consecutive lot numbers. Their numbers add up to <b>${3 * n + 3}</b>. What is the smallest lot number?`,
+      L: [T(1, true), T(1, true), T(1), T(1, true), T(2)], R: [T(3 * n + 3)], ans: n, unit: '',
+      wrongEq: [[[T(3, true)], [T(3 * n + 3)], 'Consecutive means <b>one apart</b>: <i>x</i>, <i>x</i> + 1, <i>x</i> + 2.'],
+                [[T(1, true), T(1, true), T(2), T(1, true), T(4)], [T(3 * n + 3)], 'That is consecutive <b>even</b> numbers — these go up by one.'],
+                [[T(1, true), T(3)], [T(3 * n + 3)], 'There are <b>three</b> numbers to add, not one.']] }; },
+  () => { const k = pick([4, 6, 8, 10]), w = R(8, 25), P = 2 * w + 2 * (w + k);
+    return { t: `A rectangular car mat is <b>${k} inches longer</b> than it is wide. All the way around, it measures <b>${P} inches</b>. How wide is it?`,
+      L: [T(2, true), { k: F.of(2), inner: [T(1, true), T(k)] }], R: [T(P)], ans: w, unit: 'inches',
+      wrongEq: [[[T(1, true), T(1, true), T(k)], [T(P)], 'Perimeter goes <b>all the way around</b> — two widths and two lengths.'],
+                [[T(2, true), T(2, true), T(k)], [T(P)], 'Both lengths are longer — so it is <b>2(x + ' + k + ')</b>, not + ' + k + ' once.'],
+                [[T(4, true)], [T(P)], 'The four sides are <b>not all the same</b> — two of them are ' + k + ' longer.']] }; },
+  () => { const a = pick([20, 30, 40]), ra = pick([8, 10, 12]), rb = ra + pick([4, 5, 6]), h = R(3, 9), b = a + (ra - rb) * h;
+    if (b <= 0) return null;
+    return { t: `Shop A charges <b>${money(a)}</b> plus <b>${money(ra)}</b> an hour. Shop B charges <b>${money(b)}</b> plus <b>${money(rb)}</b> an hour. After how many hours do they cost the same?`,
+      L: [T(ra, true), T(a)], R: [T(rb, true), T(b)], ans: h, unit: 'hours',
+      wrongEq: [[[T(ra, true), T(a)], [T(rb + b)], 'Shop B\'s hourly rate <b>goes with the letter</b> too.'],
+                [[T(a, true), T(ra)], [T(b, true), T(rb)], 'The <b>hourly</b> rate is what multiplies the hours.'],
+                [[T(ra + rb, true)], [T(a + b)], 'Same cost means the two shops are on <b>opposite sides</b> of the equals sign.']] }; },
+];
+const story = () => { let s; do s = pick(STORIES)(); while (!s); return s; };
+LEVELS.push(
+  { id: 'write', group: 'Laps 9–11 · applications', title: 'Write the equation', ex: () => '<span style="color:var(--mu);font-size:15px">Words → equation</span>', kind: 'write' },
+  { id: 'apply', group: '', title: 'Solve the word problem', ex: () => '<span style="color:var(--mu);font-size:15px">Words → equation → answer</span>', kind: 'apply' },
+  { id: 'final', group: '', title: 'The final lap', ex: () => '<span style="color:var(--mu);font-size:15px">Everything, mixed</span>', kind: 'final' },
+);
+const NAMED = { one: 'One step', two: 'Two steps', dist: 'Distribute', combine: 'Combine like terms', both: 'Letters on both sides', frac: 'Fractions', dec: 'Decimals', class: 'One, none, or infinite', write: 'Write the equation', apply: 'Solve the word problem', final: 'The final lap' };
+const MISTAKE = {
+  one: 'Doing the operation you see instead of its opposite. To undo + 5, subtract 5.',
+  two: 'Dividing before subtracting. Peel off the number that is added first, then divide.',
+  dist: 'Multiplying only the first term in the brackets.',
+  combine: 'Combining a letter term with a plain number. Only like terms combine.',
+  both: 'Adding the letter term to the other side when it should be subtracted.',
+  frac: 'Multiplying only the letter term by the denominator. Clearing fractions means every term on both sides.',
+  dec: 'Shifting the decimal in one term but not the others.',
+  class: 'Writing "x = 0" when the letters cancel. If they cancel, the answer is no number or every number.',
+  write: 'Putting the fixed fee with the letter, or the per-each rate on its own.',
+  apply: 'Solving right but answering the wrong question — check what was asked.',
+  final: 'Rushing. One step at a time, the same thing to both sides.',
+};
+
+/* ══════════════ progress, saved to his account ══════════════ */
+const DOC = '/api/velocity/doc/math-equations';
+let P = {};
+async function loadP() {
+  try { const r = await fetch(DOC, { cache: 'no-store' }); if (r.ok) { const j = await r.json(); P = (j && (j.doc || j.data || j)) || {}; } } catch {}
+  try { if (!Object.keys(P).length) P = JSON.parse(localStorage.getItem('pitlane') || '{}'); } catch {}
+}
+async function saveP() {
+  try { localStorage.setItem('pitlane', JSON.stringify(P)); } catch {}
+  try { await fetch(DOC, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: P }) }); } catch {}  // the doc route takes {data: {...}}; a bare object is a 422
+}
+
+/* ══════════════ home ══════════════ */
+function home() {
+  document.body.classList.remove('in-drill');
+  let html = '', i = 0;
+  for (const L of LEVELS) {
+    i++;
+    if (L.group) html += (i > 1 ? '</div>' : '') + `<div class="group">${L.group}</div><div class="levels">`;
+    const st = P[L.id]?.stars || 0;
+    DEC = !!L.dec; const ex = L.ex(); DEC = false;
+    html += `<button class="lv" data-id="${L.id}"><div class="art"><img src="art/${L.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      ${st ? `<span class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span>` : ''}
+      <div class="t"><div class="no">LAP ${i}</div><h3>${L.title}</h3><div class="ex">${ex}</div></div></button>`;
+  }
+  document.getElementById('levels').innerHTML = html + '</div>';
+}
+document.getElementById('levels').addEventListener('click', e => { const b = e.target.closest('.lv'); if (b) start(b.dataset.id); });
+document.getElementById('printKey').addEventListener('click', () => window.print());
+
+/* ══════════════ a drill: eight problems ══════════════ */
+const PER = 8;
+let D = null;
+function makeProblem(id) {
+  if (id === 'final') id = pick(['two', 'dist', 'combine', 'both', 'frac', 'dec', 'class', 'apply']);
+  const lv = LEVELS.find(l => l.id === id);
+  DEC = !!lv.dec;
+  if (id === 'write' || id === 'apply') {
+    const s = story();
+    const sol = solve(s.L, s.R);
+    if (id === 'write') {
+      const opts = shuffle([{ html: eqn(s.L, s.R), ok: true }, ...s.wrongEq.map(([a, b, why]) => ({ html: eqn(a, b), why }))]);
+      return { lvl: id, dec: false, story: s.t, prompt: 'Which equation matches the story? (<span class="m"><span class="v">x</span></span> is the unknown)', opts, steps: sol.steps, after: `Then it solves to ${xis(new F(s.ans))}${s.unit ? ' — ' + s.ans + ' ' + s.unit : ''}.` };
+    }
+    const x = new F(s.ans);
+    // In a story an answer has to be a believable count: whole, positive, and not absurdly far off.
+    // Real mistakes that survive that are kept; near misses top it up to three wrong choices.
+    const ms = mistakes(s.L, s.R, x).filter(m => m.x.isInt && m.x.n > 0 && m.x.n <= 4 * s.ans + 10);
+    const have = new Set([x.key(), ...ms.map(m => m.x.key())]);
+    for (const d of [1, -1, 2, -2, 3]) {
+      if (ms.length >= 3) break;
+      const v = x.add(d); if (v.n > 0 && !have.has(v.key())) { have.add(v.key()); ms.push({ x: v, why: 'Close — an <b>arithmetic slip</b>. Put your answer back into the story and see if the numbers come out.' }); }
+    }
+    const opts = shuffle([{ html: N(x) + (s.unit ? ' ' + s.unit : ''), ok: true }, ...ms.map(m => ({ html: N(m.x) + (s.unit ? ' ' + s.unit : ''), why: m.why }))]);
+    return { lvl: id, story: s.t, prompt: 'The equation is ' + eqn(s.L, s.R) + '. What is the answer?', opts, steps: sol.steps, check: checkLine(s.L, s.R, x) };
+  }
+  const { L: l, R: r } = lv.gen();
+  const sol = solve(l, r);
+  if (sol.kind !== 'one') {
+    const right = sol.kind === 'all' ? 'Infinitely many solutions' : 'No solution';
+    const opts = shuffle([{ html: right, ok: true, word: true },
+      { html: sol.kind === 'all' ? 'No solution' : 'Infinitely many solutions', word: true, why: sol.kind === 'all' ? 'The two sides are the <b>same expression</b> — so every number works, not none.' : 'The letters cancel and the numbers <b>don\'t</b> match — so nothing works.' },
+      { html: xis(new F(0)), why: 'When the letters cancel there is no <b>x</b> left to equal anything. Look at what remains.' },
+      { html: 'One solution', word: true, why: 'The letter terms <b>cancel out</b> — that rules out exactly one answer.' }]);
+    return { lvl: id, dec: DEC, prompt: 'How many numbers make this true?', eq: eqn(l, r), opts, steps: sol.steps };
+  }
+  const ms = mistakes(l, r, sol.x);
+  const opts = shuffle([{ html: xis(sol.x), ok: true }, ...ms.map(m => ({ html: xis(m.x), why: m.why }))]);
+  if (id === 'class') opts.push({ html: 'No solution', word: true, why: 'The letters don\'t cancel here — there is exactly <b>one</b> answer.' });
+  return { lvl: id, dec: DEC, prompt: 'Get <span class="m"><span class="v">x</span></span> alone. Which is right?', eq: eqn(l, r), opts, steps: sol.steps, check: checkLine(l, r, sol.x) };
+}
+function start(id) {
+  D = { id, i: 0, res: [], miss: 0 };
+  document.body.classList.add('in-drill'); scrollTo(0, 0); show();
+}
+function show() {
+  const lv = LEVELS.find(l => l.id === D.id);
+  if (D.i >= PER) return finish();
+  const p = makeProblem(D.id); D.p = p; D.answered = false; DEC = !!p.dec;
+  const el = document.getElementById('drill');
+  el.innerHTML = `<div class="dhead"><button class="back" id="back">← Laps</button><h2>${lv.title}</h2>
+      <div class="prog">${Array.from({ length: PER }, (_, k) => `<i class="${k < D.i ? (D.res[k] ? 'ok' : 'miss') : k === D.i ? 'now' : ''}"></i>`).join('')}</div></div>
+    <div class="mistake"><b>The mistake this lap is about</b>${MISTAKE[p.lvl] || MISTAKE[D.id]}</div>
+    <div class="card">
+      ${p.story ? `<div class="story">${p.story}</div>` : ''}
+      <div class="prompt">${p.prompt}</div>
+      ${p.eq ? `<div class="big">${p.eq}</div>` : ''}
+      <div class="choices">${p.opts.map((o, k) => `<button class="ch${o.word ? ' word' : ''}" data-k="${k}">${o.html}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div>
+      <div class="row"><button class="btn ghost" id="stepsBtn">Show me the steps</button><button class="btn go" id="next" style="display:none">Next →</button></div>
+      <div class="steps" id="steps"></div>
+    </div>`;
+  DEC = false;
+  document.getElementById('back').onclick = () => { home(); scrollTo(0, 0); };
+  el.querySelectorAll('.ch').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  document.getElementById('stepsBtn').onclick = () => revealSteps();
+  document.getElementById('next').onclick = () => { D.i++; show(); };
+}
+let stepAt = 0;
+function revealSteps() {
+  const box = document.getElementById('steps'), p = D.p;
+  if (!box.classList.contains('show')) { box.classList.add('show'); stepAt = 0; box.innerHTML = ''; }
+  if (stepAt < p.steps.length) {
+    const s = p.steps[stepAt++];
+    box.insertAdjacentHTML('beforeend', `<div class="st"><span class="m">${s.m}</span><span class="what">${s.w}</span></div>`);
+    document.getElementById('stepsBtn').textContent = stepAt < p.steps.length ? 'Next step' : 'That\'s every step';
+    if (stepAt >= p.steps.length) document.getElementById('stepsBtn').disabled = true;
+  }
+}
+function answer(k) {
+  if (D.answered) return;
+  const o = D.p.opts[k], fb = document.getElementById('fb'), btns = document.querySelectorAll('.ch');
+  btns[k].classList.add(o.ok ? 'right' : 'wrong');
+  if (o.ok) {
+    D.answered = true; D.res[D.i] = !D.firstMiss; btns.forEach(b => b.disabled = true);
+    fb.className = 'fb show good';
+    fb.innerHTML = `<b>${D.firstMiss ? 'Got there.' : pick(['Clean lap.', 'Locked in.', 'That\'s it.', 'Right.'])}</b>${D.p.check ? `<div class="check">${D.p.check}</div>` : ''}${D.p.after ? `<div class="check">${D.p.after}</div>` : ''}`;
+    document.getElementById('next').style.display = '';
+    document.getElementById('next').textContent = D.i + 1 >= PER ? 'Finish the lap →' : 'Next →';
+    D.firstMiss = false;
+  } else {
+    btns[k].disabled = true;
+    if (!D.firstMiss) D.miss++;
+    D.firstMiss = true;
+    fb.className = 'fb show bad';
+    fb.innerHTML = `<b>Not that one — here's the mistake.</b>${o.why}<div class="check" style="font-size:14px;color:var(--mu)">Try another, or tap <i>Show me the steps</i>.</div>`;
+  }
+}
+async function finish() {
+  const stars = D.miss === 0 ? 3 : D.miss <= 2 ? 2 : 1;
+  const prev = P[D.id]?.stars || 0;
+  P[D.id] = { stars: Math.max(prev, stars), last: new Date().toISOString(), runs: (P[D.id]?.runs || 0) + 1 };
+  saveP();
+  const i = LEVELS.findIndex(l => l.id === D.id), next = LEVELS[i + 1];
+  document.getElementById('drill').innerHTML = `<div class="card done">
+    <div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    <h3>${stars === 3 ? 'A perfect lap.' : stars === 2 ? 'Good lap.' : 'Lap done.'}</h3>
+    <p>${PER - D.miss} of ${PER} right on the first try.${stars < 3 ? ' Run it again — the problems are new every time.' : ''}</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost" id="again">Run it again</button>
+      ${next ? `<button class="btn go" id="nextLap">Next: ${next.title} →</button>` : ''}
+      <button class="btn ghost" id="laps">All laps</button></div></div>`;
+  document.getElementById('again').onclick = () => start(D.id);
+  document.getElementById('laps').onclick = () => { home(); scrollTo(0, 0); };
+  if (next) document.getElementById('nextLap').onclick = () => start(next.id);
+}
+
+loadP().then(home);
+</script>
+</body>
+</html>

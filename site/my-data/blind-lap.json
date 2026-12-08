@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "equity": 10000,
+ "refills": 0,
+ "setups": [],
+ "trades": [],
+ "laps": [
+  {
+   "n": 1,
+   "ticker": "XOM",
+   "from": "2014-07-21",
+   "to": "2014-09-15",
+   "hold": -5.6,
+   "pnl": 0,
+   "count": 0
+  },
+  {
+   "n": 2,
+   "ticker": "GOOGL",
+   "from": "2024-05-17",
+   "to": "2024-07-16",
+   "hold": 5.71,
+   "pnl": 0,
+   "count": 0
+  },
+  {
+   "n": 3,
+   "ticker": "HMC",
+   "from": "2018-10-22",
+   "to": "2018-12-18",
+   "hold": -1.07,
+   "pnl": 0,
+   "count": 0
+  },
+  {
+   "n": 4,
+   "ticker": "TM",
+   "from": "2019-12-06",
+   "to": "2020-02-04",
+   "hold": -1.31,
+   "pnl": 0,
+   "count": 0
+  }
+ ],
+ "cur": {
+  "chart": 22,
+  "d0": 2498,
+  "day": 40,
+  "scale": 1.454885965589601,
+  "lines": [],
+  "open": null,
+  "pending": null,
+  "closing": false,
+  "here": [],
+  "reveal": {
+   "ticker": "TM",
+   "name": "Toyota",
+   "from": "2019-12-06",
+   "to": "2020-02-04",
+   "hold": -1.3142636258214095,
+   "pnl": 0,
+   "count": 0,
+   "pctOf": 0
+  },
+  "n": 4
+ },
+ "seen": [
+  31,
+  10,
+  14,
+  22
+ ],
+ "at": 1796098204043,
+ "_saved_at": 1796098220882
+}

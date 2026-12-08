@@ -1,0 +1,47 @@
+{
+ "missions": {},
+ "tried": [],
+ "settings": {
+  "mode": "pf",
+  "tk": "SPY",
+  "rule": {
+   "kind": "dip",
+   "drop": 10,
+   "rise": 40
+  },
+  "mem": {
+   "ma": {
+    "n": 100
+   },
+   "cross": {
+    "fast": 50,
+    "slow": 100
+   },
+   "dip": {
+    "drop": 10,
+    "rise": 40
+   }
+  },
+  "fee": 1,
+  "from": 2020,
+  "to": 2026,
+  "pfFrom": 2015,
+  "pfTo": 2019,
+  "log": false,
+  "locked": {
+   "sig": "SPY|d10-40|1|2015|2019",
+   "rule": {
+    "kind": "dip",
+    "drop": 10,
+    "rise": 40
+   },
+   "pastRank": 1,
+   "futRank": 1
+  },
+  "tuned": null
+ },
+ "locks": {
+  "SPY2019": 2
+ },
+ "_saved_at": 1793683617296
+}

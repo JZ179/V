@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><script src="/assets/velocity-local.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>The Playbook · Velocity</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  :root{--bg:#0b1020;--panel:#141b30;--line:#26314f;--ink:#e8ecf3;--mist:#9aabd0;--faint:#6b7796;
+    --jax:#f2760c;--good:#3effa0;
+    --sans:"Inter",system-ui,sans-serif;--disp:"Syne",sans-serif;--mono:"DM Mono",monospace;--serif:"Fraunces",Georgia,serif;
+    --ease:cubic-bezier(.22,1,.36,1);}
+  *{box-sizing:border-box} html{scroll-behavior:smooth} html,body{margin:0;overflow-x:clip;max-width:100%}
+  body{background:radial-gradient(120% 80% at 50% -6%,rgba(242,118,12,.14),transparent 55%),var(--bg);
+    background-attachment:fixed;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden;
+    padding:max(18px,env(safe-area-inset-top)) 18px calc(60px + env(safe-area-inset-bottom))}
+  a{color:inherit;text-decoration:none}
+  .shell{max-width:1000px;margin:0 auto}
+  .crumb{display:flex;gap:10px;margin:2px 2px 0}
+  .crumb a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .crumb a:hover{color:var(--ink);border-color:var(--jax)}
+  header.hero{padding:8vh 2px 2vh}
+  .k{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--jax)}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,9vw,84px);line-height:.9;margin:10px 0 0}
+  .lede{font-family:var(--serif);font-style:italic;font-size:clamp(17px,2.3vw,22px);color:var(--mist);max-width:46ch;margin:18px 0 0}
+  section{margin-top:64px}
+  .sk{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--jax)}
+  h2{font-family:var(--disp);font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1;margin:8px 0 0}
+  .sub{color:var(--mist);font-size:15.5px;line-height:1.6;max-width:58ch;margin:14px 0 0}
+  /* time bars */
+  .bars{margin-top:30px;display:grid;gap:22px}
+  .bar{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .bar.in{opacity:1;transform:none}
+  .bhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .blab{font-family:var(--disp);font-weight:800;font-size:clamp(17px,2.4vw,21px)}
+  .bpct{font-family:var(--mono);font-size:14px;color:var(--jax)}
+  .btrack{height:12px;border-radius:8px;background:rgba(38,49,79,.5);margin-top:9px;overflow:hidden}
+  .bfill{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--jax),#ffb56b);
+    transition:width 1s var(--ease)}
+  .bar.in .bfill{width:var(--w)}
+  .bdesc{color:var(--mist);font-size:14px;line-height:1.6;margin:10px 0 0;max-width:66ch}
+  .avoid{margin-top:30px;border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:rgba(20,27,48,.4)}
+  .avoid h3{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+  .avoid ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .avoid li{position:relative;padding-left:26px;color:var(--mist);font-size:14.5px;line-height:1.5;
+    opacity:0;transform:translateX(-8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .avoid li.in{opacity:1;transform:none}
+  .avoid li::before{content:"\2715";position:absolute;left:2px;top:1px;color:#ff8a8a;font-size:13px}
+  /* lessons */
+  .lessons{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:30px}
+  .lesson{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(158deg,rgba(242,118,12,.05),rgba(20,27,48,.5));
+    opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .lesson.in{opacity:1;transform:none}
+  .lesson .ln{font-family:var(--mono);font-size:12px;color:var(--jax);letter-spacing:.1em}
+  .lesson h3{font-family:var(--disp);font-weight:800;font-size:20px;line-height:1.05;margin:8px 0 0}
+  .lesson .idea{color:var(--mist);font-size:14.5px;line-height:1.6;margin:12px 0 0}
+  .lesson .do{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--ink);border-top:1px solid var(--line);padding-top:12px}
+  .lesson .do span{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--good);margin-right:6px}
+  .lesson.done-on{border-color:color-mix(in srgb,var(--good) 42%,var(--line))}
+  .ans-row{display:flex;gap:10px;align-items:center;margin-top:14px}
+  .done{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--faint);background:none;cursor:pointer;
+    display:grid;place-items:center;transition:all .15s var(--ease)}
+  .done.on{background:var(--good);border-color:var(--good)}
+  .done.on::after{content:"\2713";color:#062015;font-weight:800;font-size:14px}
+  .ans{flex:1;min-width:0;background:rgba(13,19,34,.55);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    color:var(--ink);font:inherit;font-size:14px;outline:none}
+  .ans:focus{border-color:var(--jax)}
+  .savebar{position:fixed;right:16px;bottom:16px;z-index:40;font-family:var(--mono);font-size:11px;letter-spacing:.03em;
+    background:rgba(20,27,48,.92);border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--faint);
+    opacity:0;transition:opacity .3s;pointer-events:none}
+  .savebar:not(:empty){opacity:1}
+  .savebar.ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
+  .savebar.bad{color:#ff8a8a}
+  /* this week */
+  .week{margin-top:56px;border:1px solid rgba(242,118,12,.4);border-radius:22px;padding:30px 26px;
+    background:radial-gradient(120% 120% at 0% 0%,rgba(242,118,12,.14),transparent 60%),rgba(20,27,48,.5);text-align:center}
+  .week .sk{color:var(--good)}
+  .week h2{margin:8px 0 0}
+  .week p{color:var(--mist);font-size:16px;line-height:1.6;max-width:52ch;margin:14px auto 0}
+  .week a.cta{display:inline-flex;align-items:center;gap:9px;margin-top:22px;background:var(--jax);color:#160a22;
+    font-family:var(--disp);font-weight:800;font-size:15px;border-radius:12px;padding:13px 22px}
+</style></head>
+<body><div class="shell">
+  <div class="crumb"><a href="/">← Dashboard</a><a href="/line/">Ask Gideon</a></div>
+
+  <header class="hero">
+    <div class="k">Velocity · the playbook</div>
+    <h1>The Playbook</h1>
+    <p class="lede">The stuff that actually moves a car-media business — and where to spend your hours so the work adds up instead of just keeping you busy.</p>
+  </header>
+
+  <section>
+    <div class="sk">Where your time should go</div>
+    <h2>Spend it here</h2>
+    <p class="sub">Most people spend their time on the wrong 90%. For what you&#x27;re building, this is the split that actually grows it. Rough numbers — the point is the order.</p>
+    <div class="bars"><div class="bar" data-reveal>
+        <div class="bhead"><span class="blab">Make &amp; post content</span><span class="bpct">50%</span></div>
+        <div class="btrack"><span class="bfill" style="--w:50%"></span></div>
+        <p class="bdesc">The reps. Shooting and posting is the whole engine. Nothing else works if this doesn&#x27;t happen — so it gets the most time, always.</p>
+      </div><div class="bar" data-reveal>
+        <div class="bhead"><span class="blab">Get better at the craft</span><span class="bpct">20%</span></div>
+        <div class="btrack"><span class="bfill" style="--w:20%"></span></div>
+        <p class="bdesc">One new thing every shoot: an angle, a light, an edit. Skill compounds faster than anything money can buy right now.</p>
+      </div><div class="bar" data-reveal>
+        <div class="bhead"><span class="blab">Talk to your audience</span><span class="bpct">15%</span></div>
+        <div class="btrack"><span class="bfill" style="--w:15%"></span></div>
+        <p class="bdesc">Reply to comments, ask what they want, watch what they save. The people who follow you will tell you what to make next.</p>
+      </div><div class="bar" data-reveal>
+        <div class="bhead"><span class="blab">Plan &amp; study</span><span class="bpct">10%</span></div>
+        <div class="btrack"><span class="bfill" style="--w:10%"></span></div>
+        <p class="bdesc">Pick what to shoot, and study ONE creator you admire — not ten. Steal one idea, make it yours.</p>
+      </div><div class="bar" data-reveal>
+        <div class="bhead"><span class="blab">Business stuff</span><span class="bpct">5%</span></div>
+        <div class="btrack"><span class="bfill" style="--w:5%"></span></div>
+        <p class="bdesc">Brand, deals, money talk. It matters later. Right now it&#x27;s 5% — don&#x27;t let it eat the time that belongs to the reps.</p>
+      </div></div>
+    <div class="avoid">
+      <h3>Don't sink hours into</h3>
+      <ul><li data-reveal>Buying more gear before you&#x27;ve used what you have all the way up</li><li data-reveal>Redesigning the logo again instead of posting</li><li data-reveal>Waiting until it&#x27;s perfect — posted beats perfect, every time</li><li data-reveal>Chasing every trend instead of getting good at your thing</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sk">Teach me something useful</div>
+    <h2>The lessons</h2>
+    <p class="sub">Six things worth more than most of what you'll get told. Read one, do the one thing under it, come back for the next.</p>
+    <div class="lessons"><div class="lesson" data-reveal>
+        <div class="ln">01</div>
+        <h3>Start with one sentence</h3>
+        <p class="idea">If you can&#x27;t say what Velocity does in one sentence, nobody can repeat it — and if they can&#x27;t repeat it, they can&#x27;t tell a friend. Fill in the blanks: “Velocity helps [who] get [what they want] by [how you do it].”</p>
+        <p class="do"><span>Do this</span> Write your version. Rough is fine — most founders rewrite it a dozen times.</p>
+        <div class="ans-row">
+          <button class="done" data-n="01" aria-label="mark done"></button>
+          <input class="ans" data-n="01" maxlength="400" placeholder="Write yours here — saves to your account">
+        </div>
+      </div><div class="lesson" data-reveal>
+        <div class="ln">02</div>
+        <h3>Post more than feels comfortable</h3>
+        <p class="idea">Consistency beats quality when you&#x27;re starting. Every post makes you better AND teaches the algorithm who to show you to. Ten okay videos will teach you more than one perfect one you sat on for a month.</p>
+        <p class="do"><span>Do this</span> Pick a number you can actually hit every week — and hit it, even on the weeks you don&#x27;t feel like it.</p>
+        <div class="ans-row">
+          <button class="done" data-n="02" aria-label="mark done"></button>
+          <input class="ans" data-n="02" maxlength="400" placeholder="Write yours here — saves to your account">
+        </div>
+      </div><div class="lesson" data-reveal>
+        <div class="ln">03</div>
+        <h3>Pick your person</h3>
+        <p class="idea">You can&#x27;t make content for everyone. Picture ONE viewer — the exact person who&#x27;d love your stuff — and make it for them. Specific beats broad. “Car people” is a start; “kids near me building their first project car” is a channel.</p>
+        <p class="do"><span>Do this</span> Write down who your one person is. Let it decide what you film next.</p>
+        <div class="ans-row">
+          <button class="done" data-n="03" aria-label="mark done"></button>
+          <input class="ans" data-n="03" maxlength="400" placeholder="Write yours here — saves to your account">
+        </div>
+      </div><div class="lesson" data-reveal>
+        <div class="ln">04</div>
+        <h3>Win the first three seconds</h3>
+        <p class="idea">People decide to keep watching in the first three seconds. The best shot, the loudest rev, the most surprising thing — put it FIRST, not at the end. A great video with a boring open is a video nobody sees.</p>
+        <p class="do"><span>Do this</span> On your next edit, make the first three seconds the best three seconds.</p>
+        <div class="ans-row">
+          <button class="done" data-n="04" aria-label="mark done"></button>
+          <input class="ans" data-n="04" maxlength="400" placeholder="Write yours here — saves to your account">
+        </div>
+      </div><div class="lesson" data-reveal>
+        <div class="ln">05</div>
+        <h3>Get 1% better every shoot</h3>
+        <p class="idea">You don&#x27;t need to get great all at once. Learn one new thing each time you shoot — a rolling shot, a low angle, a color grade. Small gains stack up shockingly fast over a year.</p>
+        <p class="do"><span>Do this</span> Before your next shoot, pick the ONE new thing you&#x27;ll try.</p>
+        <div class="ans-row">
+          <button class="done" data-n="05" aria-label="mark done"></button>
+          <input class="ans" data-n="05" maxlength="400" placeholder="Write yours here — saves to your account">
+        </div>
+      </div><div class="lesson" data-reveal>
+        <div class="ln">06</div>
+        <h3>Attention is the real product</h3>
+        <p class="idea">You&#x27;re not building videos — you&#x27;re building attention, and attention pays five different ways: ads, sponsorships, affiliate links, your own products, and services. Build the audience first; the money has five doors to come through once you do.</p>
+        <p class="do"><span>Do this</span> Stop thinking “how do I make money” and start thinking “how do I earn attention I&#x27;m proud of.” The rest follows.</p>
+        <div class="ans-row">
+          <button class="done" data-n="06" aria-label="mark done"></button>
+          <input class="ans" data-n="06" maxlength="400" placeholder="Write yours here — saves to your account">
+        </div>
+      </div></div>
+  </section>
+
+  <div class="week">
+    <div class="sk">If you do one thing this week</div>
+    <h2>Start here</h2>
+    <p>Write your one sentence (Lesson 01), then post one thing — even a rough one. Bring the sentence to Gideon and we&#x27;ll sharpen it together.</p>
+    <a class="cta" href="/line/">Ask Gideon
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="savebar" id="save"></div>
+</div>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.2});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+
+  // ---- his work saves to his account on the NAS (same store as the tracker) ----
+  var doc={}, saveT=null, saveEl=document.getElementById('save');
+  function status(m,c){saveEl.textContent=m;saveEl.className='savebar'+(c?' '+c:'');}
+  function save(){clearTimeout(saveT);status('Saving…');saveT=setTimeout(function(){
+    fetch('/api/velocity/doc/playbook',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:doc})})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(){status('Saved to your account · on every device','ok');})
+    .catch(function(){status('Saved on this screen — will sync when you\'re back online','bad');});
+  },700);}
+  function slot(n){doc.answers=doc.answers||{};return (doc.answers[n]=doc.answers[n]||{});}
+  // load his saved work
+  fetch('/api/velocity/doc/playbook',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    doc=(j&&j.data)||{}; var a=doc.answers||{};
+    document.querySelectorAll('.lesson').forEach(function(les){
+      var inp=les.querySelector('.ans'), n=inp.getAttribute('data-n'), s=a[n]||{};
+      if(s.text)inp.value=s.text;
+      if(s.done){les.querySelector('.done').classList.add('on');les.classList.add('done-on');}
+    });
+  }).catch(function(){});
+  // wire inputs + done toggles
+  document.querySelectorAll('.ans').forEach(function(inp){inp.addEventListener('input',function(){
+    slot(inp.getAttribute('data-n')).text=inp.value;save();});});
+  document.querySelectorAll('.done').forEach(function(b){b.addEventListener('click',function(){
+    var s=slot(b.getAttribute('data-n'));s.done=!s.done;
+    b.classList.toggle('on',s.done);b.closest('.lesson').classList.toggle('done-on',s.done);save();});});
+})();
+</script>
+</body></html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Velocity Media Co. — Brand Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carbon:#0B080D; --titanium:#C9CCD1; --gunmetal:#3B3F45;
+    --ember:#FF6A00; --champagne:#D4AF37; --ivory:#F2F2ED;
+    --panel:#131118; --hair:#26282F; --muted:#7C8088;
+    --d:"Rajdhani",sans-serif; --b:"Space Grotesk",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#000;}
+  .board{
+    width:1920px;background:var(--carbon);color:var(--ivory);
+    font-family:var(--b);font-weight:300;display:grid;gap:14px;padding:26px;
+    grid-template-columns:repeat(12,1fr);
+    grid-template-rows:auto auto auto 46px;
+    align-content:start;
+  }
+  .p{background:var(--panel);border:1px solid var(--hair);padding:18px 20px;overflow:hidden;}
+  .lab{font-family:var(--d);font-weight:700;font-size:11px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--ember);margin-bottom:14px;}
+  .lab.g{color:var(--champagne);} .lab.t{color:var(--titanium);}
+
+  /* ── hero ── */
+  .hero{grid-column:span 5;grid-row:span 2;background:var(--panel);
+    border:1px solid var(--hair);padding:34px 32px;display:flex;flex-direction:column;}
+  .hero .mk{width:400px;margin:6px 0 0;}
+  .hero .claim{font-family:var(--d);font-weight:700;font-size:44px;line-height:1.06;
+    letter-spacing:.01em;text-transform:uppercase;margin-top:34px;}
+  .hero .claim .e{color:var(--ember);}
+  .hero .sub{color:var(--muted);font-size:14px;line-height:1.6;margin-top:16px;max-width:30em;}
+  .hero .rule{height:3px;background:var(--ember);width:120px;margin:22px 0 0;}
+  .hero .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:22px;}
+  .tag{font-family:var(--d);font-weight:600;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--titanium);border:1px solid var(--hair);padding:7px 12px;}
+
+  /* ── logo variations ── */
+  .vars{grid-column:span 4;}
+  .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .v{background:#0B080D;border:1px solid var(--hair);padding:14px 8px;text-align:center;}
+  .v.light{background:var(--ivory);}
+  .v svg{margin:0 auto;}
+  .v-n{font-family:var(--d);font-weight:600;font-size:9.5px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--muted);margin-top:10px;}
+  .v.light .v-n{color:#6b6b66;}
+
+  /* ── story ── */
+  .story{grid-column:span 3;}
+  .story p{font-size:13.5px;line-height:1.62;color:#D7D7D2;margin-bottom:10px;}
+  .story .kicker{font-family:var(--d);font-weight:700;font-size:15px;line-height:1.3;
+    letter-spacing:.02em;text-transform:uppercase;margin-bottom:12px;}
+  .story .pull{font-family:var(--d);font-weight:600;font-size:12px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--champagne);margin-top:14px;
+    border-top:1px solid var(--hair);padding-top:12px;}
+
+  /* ── system ── */
+  .sys{grid-column:span 4;}
+  .flow{display:flex;gap:8px;align-items:stretch;}
+  .st{flex:1;background:#0E0C13;border:1px solid var(--hair);padding:14px 6px;text-align:center;}
+  .st-n{font-family:var(--d);font-weight:700;font-size:10px;letter-spacing:.16em;
+    color:var(--ember);margin-bottom:8px;}
+  .st svg{margin:0 auto;}
+  .ic-n{font-family:var(--d);font-weight:700;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;margin-top:8px;}
+  .ic-d{font-size:10.5px;color:var(--muted);line-height:1.42;margin-top:3px;}
+
+  /* ── palette ── */
+  .pal{grid-column:span 3;}
+  .swg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .well{height:46px;}
+  .sw-n{font-family:var(--d);font-weight:700;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;margin-top:7px;}
+  .sw-h{font-family:var(--d);font-size:9.5px;color:var(--muted);letter-spacing:.05em;}
+  .rule-note{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:12px;
+    border-top:1px solid var(--hair);padding-top:10px;}
+  .rule-note b{color:var(--ember);font-weight:500;}
+  .rule-note i{color:var(--champagne);font-style:normal;font-weight:500;}
+
+  /* ── type ── */
+  .type{grid-column:span 3;}
+  .tspec{font-family:var(--d);font-weight:700;font-size:38px;line-height:1;
+    letter-spacing:.02em;}
+  .tsub{font-family:var(--d);font-weight:500;font-size:11px;letter-spacing:.14em;
+    color:var(--muted);margin-top:6px;}
+  .tbody{font-family:var(--b);font-size:19px;line-height:1.3;margin-top:18px;color:#D7D7D2;}
+  .tbody-n{font-family:var(--d);font-weight:500;font-size:11px;letter-spacing:.14em;
+    color:var(--muted);margin-top:6px;}
+
+  /* ── icon rows ── */
+  .rev{grid-column:span 4;} .tone{grid-column:span 4;}
+  .icg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .ic{text-align:center;} .ic svg{margin:0 auto;}
+
+  /* ── proof ── */
+  .proof{grid-column:span 2;}
+  .szrow{display:flex;gap:14px;align-items:flex-end;justify-content:center;}
+  .sz{text-align:center;}
+  .sz div:last-child{font-family:var(--d);font-size:9.5px;color:var(--muted);margin-top:6px;}
+  .proof .n{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:12px;
+    border-top:1px solid var(--hair);padding-top:10px;}
+
+  /* ── rules panel ── */
+  .rules{grid-column:span 2;}
+  .rules ul{list-style:none;}
+  .rules li{font-size:10.5px;line-height:1.45;color:#C9C9C4;margin-bottom:9px;padding-left:16px;position:relative;}
+  .rules li::before{content:"×";position:absolute;left:0;color:var(--ember);font-weight:700;font-size:12px;}
+  .rules li b{color:var(--ivory);font-weight:500;}
+
+  /* ── footer ── */
+  .foot{grid-column:span 12;background:var(--ember);color:#170A02;
+    display:flex;align-items:center;justify-content:space-between;padding:0 22px;}
+  .foot div{font-family:var(--d);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;}
+  .foot .mid{letter-spacing:.34em;}
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="hero">
+    <div class="mk"><svg viewBox="0 0 520 330" role="img" aria-label="Velocity Media Co.">
+  
+  
+  <svg x="128" y="12" width="200" height="200" viewBox="0 0 120 120" overflow="visible">
+  
+  <defs><mask id="vheromk">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M64.0,36.0 L86.0,60.0 L64.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0,36.0 L72.0,60.0 L50.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.0,46.0 L43.0,41.9 L43.0,50.1 Z" fill="#000"/>
+    <path d="M-5.0,60.0 L43.0,55.3 L43.0,64.7 Z" fill="#000"/>
+    <path d="M9.0,74.0 L43.0,69.9 L43.0,78.1 Z" fill="#000"/>
+  </mask></defs>
+  <g mask="url(#vheromk)">
+    <path d="M88.90,61.39 L85.10,67.93 L86.62,97.23 A38.00,38.00 0 0 0 110.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M84.09,68.61 L76.60,69.71 L54.65,89.17 A38.00,38.00 0 0 0 82.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M75.44,69.34 L69.92,64.18 L41.01,59.15 A38.00,38.00 0 0 0 51.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M69.47,63.04 L70.07,55.50 L55.98,29.77 A38.00,38.00 0 0 0 41.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M70.68,54.45 L76.95,50.21 L88.28,23.15 A38.00,38.00 0 0 0 59.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M78.15,50.04 L85.37,52.29 L113.60,44.28 A38.00,38.00 0 0 0 92.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M86.26,53.13 L89.00,60.17 L112.86,77.25 A38.00,38.00 0 0 0 115.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M70.0,42.0 L86.0,60.0 L70.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56.0,42.0 L72.0,60.0 L56.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.0,46.0 L41.0,43.9 L41.0,48.1 Z" fill="#FF6A00"/>
+    <path d="M-3.0,60.0 L41.0,57.3 L41.0,62.7 Z" fill="#FF6A00"/>
+    <path d="M11.0,74.0 L41.0,71.9 L41.0,76.1 Z" fill="#FF6A00"/>
+  </g>
+</svg>
+  <text x="260" y="252" font-family="Rajdhani" font-size="66" font-weight="700"
+        fill="#F2F2ED" text-anchor="middle" letter-spacing="9">VELOCITY</text>
+  <!-- Flanking rules sit OUTSIDE the wordmark, at its optical centre. Set at
+       the text baseline they strike straight through "MEDIA CO." — the text is
+       ~187 units wide at this size and tracking, so the rules must clear x166–353. -->
+  <rect x="72" y="271" width="80" height="3" fill="#FF6A00"/>
+  <rect x="368" y="271" width="80" height="3" fill="#FF6A00"/>
+  <text x="260" y="281" font-family="Rajdhani" font-size="25" font-weight="600"
+        fill="#FF6A00" text-anchor="middle" letter-spacing="7">MEDIA CO.</text>
+  <text x="260" y="318" font-family="Rajdhani" font-size="19" font-weight="500"
+        fill="#F2F2ED" text-anchor="middle" letter-spacing="5.5"
+        opacity=".72">CAPTURE. CREATE. COMPOUND.</text>
+</svg></div>
+    <div class="claim">Automotive content<br>built <span class="e">different.</span></div>
+    <div class="rule"></div>
+    <p class="sub">A founder-led automotive media brand built on discipline, consistency, and a content machine. We capture the machines, the moments, and the mindset — then turn them into content that educates, entertains, and inspires.</p>
+    <div class="tags"><span class="tag">Disciplined</span><span class="tag">Obsessed</span>
+      <span class="tag">Premium</span><span class="tag">Honest</span><span class="tag">Relentless</span></div>
+  </div>
+
+  <div class="p vars">
+    <div class="lab">Logo system</div>
+    <div class="vgrid">
+      <div class="v"><div style="width:74px;margin:0 auto"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk0">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M64.0,36.0 L86.0,60.0 L64.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0,36.0 L72.0,60.0 L50.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.0,46.0 L43.0,41.9 L43.0,50.1 Z" fill="#000"/>
+    <path d="M-5.0,60.0 L43.0,55.3 L43.0,64.7 Z" fill="#000"/>
+    <path d="M9.0,74.0 L43.0,69.9 L43.0,78.1 Z" fill="#000"/>
+  </mask></defs>
+  <g mask="url(#vmk0)">
+    <path d="M88.90,61.39 L85.10,67.93 L86.62,97.23 A38.00,38.00 0 0 0 110.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M84.09,68.61 L76.60,69.71 L54.65,89.17 A38.00,38.00 0 0 0 82.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M75.44,69.34 L69.92,64.18 L41.01,59.15 A38.00,38.00 0 0 0 51.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M69.47,63.04 L70.07,55.50 L55.98,29.77 A38.00,38.00 0 0 0 41.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M70.68,54.45 L76.95,50.21 L88.28,23.15 A38.00,38.00 0 0 0 59.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M78.15,50.04 L85.37,52.29 L113.60,44.28 A38.00,38.00 0 0 0 92.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M86.26,53.13 L89.00,60.17 L112.86,77.25 A38.00,38.00 0 0 0 115.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M70.0,42.0 L86.0,60.0 L70.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56.0,42.0 L72.0,60.0 L56.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.0,46.0 L41.0,43.9 L41.0,48.1 Z" fill="#FF6A00"/>
+    <path d="M-3.0,60.0 L41.0,57.3 L41.0,62.7 Z" fill="#FF6A00"/>
+    <path d="M11.0,74.0 L41.0,71.9 L41.0,76.1 Z" fill="#FF6A00"/>
+  </g>
+</svg></div><div class="v-n">Primary</div></div>
+      <div class="v light"><div style="width:74px;margin:0 auto"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk1">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M64.0,36.0 L86.0,60.0 L64.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0,36.0 L72.0,60.0 L50.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.0,46.0 L43.0,41.9 L43.0,50.1 Z" fill="#000"/>
+    <path d="M-5.0,60.0 L43.0,55.3 L43.0,64.7 Z" fill="#000"/>
+    <path d="M9.0,74.0 L43.0,69.9 L43.0,78.1 Z" fill="#000"/>
+  </mask></defs>
+  <g mask="url(#vmk1)">
+    <path d="M88.90,61.39 L85.10,67.93 L86.62,97.23 A38.00,38.00 0 0 0 110.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M84.09,68.61 L76.60,69.71 L54.65,89.17 A38.00,38.00 0 0 0 82.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M75.44,69.34 L69.92,64.18 L41.01,59.15 A38.00,38.00 0 0 0 51.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M69.47,63.04 L70.07,55.50 L55.98,29.77 A38.00,38.00 0 0 0 41.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M70.68,54.45 L76.95,50.21 L88.28,23.15 A38.00,38.00 0 0 0 59.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M78.15,50.04 L85.37,52.29 L113.60,44.28 A38.00,38.00 0 0 0 92.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M86.26,53.13 L89.00,60.17 L112.86,77.25 A38.00,38.00 0 0 0 115.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M70.0,42.0 L86.0,60.0 L70.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56.0,42.0 L72.0,60.0 L56.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.0,46.0 L41.0,43.9 L41.0,48.1 Z" fill="#FF6A00"/>
+    <path d="M-3.0,60.0 L41.0,57.3 L41.0,62.7 Z" fill="#FF6A00"/>
+    <path d="M11.0,74.0 L41.0,71.9 L41.0,76.1 Z" fill="#FF6A00"/>
+  </g>
+</svg></div><div class="v-n">On ivory</div></div>
+      <div class="v"><div style="width:74px;margin:0 auto"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk2">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M64.0,36.0 L86.0,60.0 L64.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0,36.0 L72.0,60.0 L50.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.0,46.0 L43.0,41.9 L43.0,50.1 Z" fill="#000"/>
+    <path d="M-5.0,60.0 L43.0,55.3 L43.0,64.7 Z" fill="#000"/>
+    <path d="M9.0,74.0 L43.0,69.9 L43.0,78.1 Z" fill="#000"/>
+  </mask></defs>
+  <g mask="url(#vmk2)">
+    <path d="M88.90,61.39 L85.10,67.93 L86.62,97.23 A38.00,38.00 0 0 0 110.50,81.25 Z" fill="#C9CCD1"/>
+    <path d="M84.09,68.61 L76.60,69.71 L54.65,89.17 A38.00,38.00 0 0 0 82.03,97.88 Z" fill="#C9CCD1"/>
+    <path d="M75.44,69.34 L69.92,64.18 L41.01,59.15 A38.00,38.00 0 0 0 51.27,85.99 Z" fill="#C9CCD1"/>
+    <path d="M69.47,63.04 L70.07,55.50 L55.98,29.77 A38.00,38.00 0 0 0 41.40,54.52 Z" fill="#C9CCD1"/>
+    <path d="M70.68,54.45 L76.95,50.21 L88.28,23.15 A38.00,38.00 0 0 0 59.84,27.19 Z" fill="#C9CCD1"/>
+    <path d="M78.15,50.04 L85.37,52.29 L113.60,44.28 A38.00,38.00 0 0 0 92.71,24.56 Z" fill="#C9CCD1"/>
+    <path d="M86.26,53.13 L89.00,60.17 L112.86,77.25 A38.00,38.00 0 0 0 115.26,48.62 Z" fill="#C9CCD1"/>
+  </g>
+  <g>
+    <path d="M70.0,42.0 L86.0,60.0 L70.0,78.0" fill="none" stroke="#C9CCD1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56.0,42.0 L72.0,60.0 L56.0,78.0" fill="none" stroke="#C9CCD1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.0,46.0 L41.0,43.9 L41.0,48.1 Z" fill="#C9CCD1"/>
+    <path d="M-3.0,60.0 L41.0,57.3 L41.0,62.7 Z" fill="#C9CCD1"/>
+    <path d="M11.0,74.0 L41.0,71.9 L41.0,76.1 Z" fill="#C9CCD1"/>
+  </g>
+</svg></div><div class="v-n">One colour</div></div>
+      <div class="v"><div style="width:74px;margin:0 auto"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk3">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M52.0,36.0 L74.0,60.0 L52.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.0,36.0 L60.0,60.0 L38.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <g mask="url(#vmk3)">
+    <path d="M76.90,61.39 L73.10,67.93 L74.62,97.23 A38.00,38.00 0 0 0 98.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M72.09,68.61 L64.60,69.71 L42.65,89.17 A38.00,38.00 0 0 0 70.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M63.44,69.34 L57.92,64.18 L29.01,59.15 A38.00,38.00 0 0 0 39.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M57.47,63.04 L58.07,55.50 L43.98,29.77 A38.00,38.00 0 0 0 29.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M58.68,54.45 L64.95,50.21 L76.28,23.15 A38.00,38.00 0 0 0 47.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M66.15,50.04 L73.37,52.29 L101.60,44.28 A38.00,38.00 0 0 0 80.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M74.26,53.13 L77.00,60.17 L100.86,77.25 A38.00,38.00 0 0 0 103.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M58.0,42.0 L74.0,60.0 L58.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0,42.0 L60.0,60.0 L44.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg></div><div class="v-n">Avatar</div></div>
+    </div>
+    <div style="margin-top:12px;background:#0B080D;border:1px solid var(--hair);padding:12px 14px">
+      <div style="width:330px;max-width:100%"><svg viewBox="0 0 620 200" role="img" aria-label="Velocity Media Co.">
+  
+  <svg x="0" y="15" width="180" height="180" viewBox="0 0 120 120" overflow="visible">
+  
+  <defs><mask id="vhzmk">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M64.0,36.0 L86.0,60.0 L64.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0,36.0 L72.0,60.0 L50.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.0,46.0 L43.0,41.9 L43.0,50.1 Z" fill="#000"/>
+    <path d="M-5.0,60.0 L43.0,55.3 L43.0,64.7 Z" fill="#000"/>
+    <path d="M9.0,74.0 L43.0,69.9 L43.0,78.1 Z" fill="#000"/>
+  </mask></defs>
+  <g mask="url(#vhzmk)">
+    <path d="M88.90,61.39 L85.10,67.93 L86.62,97.23 A38.00,38.00 0 0 0 110.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M84.09,68.61 L76.60,69.71 L54.65,89.17 A38.00,38.00 0 0 0 82.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M75.44,69.34 L69.92,64.18 L41.01,59.15 A38.00,38.00 0 0 0 51.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M69.47,63.04 L70.07,55.50 L55.98,29.77 A38.00,38.00 0 0 0 41.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M70.68,54.45 L76.95,50.21 L88.28,23.15 A38.00,38.00 0 0 0 59.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M78.15,50.04 L85.37,52.29 L113.60,44.28 A38.00,38.00 0 0 0 92.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M86.26,53.13 L89.00,60.17 L112.86,77.25 A38.00,38.00 0 0 0 115.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M70.0,42.0 L86.0,60.0 L70.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56.0,42.0 L72.0,60.0 L56.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.0,46.0 L41.0,43.9 L41.0,48.1 Z" fill="#FF6A00"/>
+    <path d="M-3.0,60.0 L41.0,57.3 L41.0,62.7 Z" fill="#FF6A00"/>
+    <path d="M11.0,74.0 L41.0,71.9 L41.0,76.1 Z" fill="#FF6A00"/>
+  </g>
+</svg>
+  <text x="228" y="106" font-family="Rajdhani" font-size="62" font-weight="700"
+        fill="#F2F2ED" letter-spacing="8">VELOCITY</text>
+  <rect x="230" y="122" width="330" height="3" fill="#FF6A00"/>
+  <text x="232" y="152" font-family="Rajdhani" font-size="24" font-weight="600"
+        fill="#FF6A00" letter-spacing="6.5">MEDIA CO.</text>
+</svg></div>
+      <div class="v-n" style="text-align:left">Horizontal — headers, banners, letterhead</div>
+    </div>
+  </div>
+
+  <div class="p story">
+    <div class="lab t">Brand story</div>
+    <div class="kicker">One audience,<br>built once,<br>sold five ways.</div>
+    <p>Every car brand, parts maker, detailer and tool company is desperate for the same thing: trusted attention from people who love cars. They pay well for it.</p>
+    <p>Building that attention costs almost nothing to start — a phone and someone willing to post for years. That gap is the whole opportunity.</p>
+    <div class="pull">Discipline on camera.<br>Compounding off camera.</div>
+  </div>
+
+  <div class="p sys">
+    <div class="lab">The content system — this is the product</div>
+    <div class="flow"><div class="st"><div class="st-n">01</div><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><path d="M3.2 8.4a2 2 0 0 1 2-2h2.2l1.3-2.2h6.6l1.3 2.2h2.2a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.4" r="3.7"/></svg><div class="ic-n">Capture</div></div><div class="st"><div class="st-n">02</div><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><circle cx="6.4" cy="17.6" r="2.6"/><circle cx="6.4" cy="6.4" r="2.6"/><path d="M8.6 8.4L20 18.4M8.6 15.6L20 5.6"/></svg><div class="ic-n">Cut</div></div><div class="st"><div class="st-n">03</div><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><path d="M12 16.4V3.6"/><path d="M7.6 8L12 3.6 16.4 8"/><path d="M4 15v3.6a1.8 1.8 0 0 0 1.8 1.8h12.4A1.8 1.8 0 0 0 20 18.6V15"/></svg><div class="ic-n">Post</div></div><div class="st"><div class="st-n">04</div><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FF6A00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><path d="M3.6 20.4h16.8"/><path d="M3.6 20.4V3.6"/><path d="M7.4 16.6l3.6-4.6 3.2 2.6 4.6-6.4"/></svg><div class="ic-n">Log</div></div></div>
+    <div class="rule-note" style="margin-top:14px">The loop is the asset. A viewer sees step three; an investor is buying steps one, two and four. <b>The proof metric is the streak — not a car, not a view count.</b></div>
+  </div>
+
+  <div class="p pal">
+    <div class="lab">Colour</div>
+    <div class="swg">
+      <div class="sw"><div class="well" style="background:#0B080D;border:1px solid #2A2D33"></div><div class="sw-n">Carbon</div><div class="sw-h">#0B080D</div></div>
+      <div class="sw"><div class="well" style="background:#C9CCD1"></div><div class="sw-n">Titanium</div><div class="sw-h">#C9CCD1</div></div>
+      <div class="sw"><div class="well" style="background:#3B3F45"></div><div class="sw-n">Gunmetal</div><div class="sw-h">#3B3F45</div></div>
+      <div class="sw"><div class="well" style="background:#FF6A00"></div><div class="sw-n">Ember</div><div class="sw-h">#FF6A00</div></div>
+      <div class="sw"><div class="well" style="background:#D4AF37"></div><div class="sw-n">Champagne</div><div class="sw-h">#D4AF37</div></div>
+      <div class="sw"><div class="well" style="background:#F2F2ED"></div><div class="sw-n">Ivory</div><div class="sw-h">#F2F2ED</div></div>
+    </div>
+    <div class="rule-note"><b>Ember is action</b> — the one thing that moves or asks to be clicked. <i>Champagne is worth</i> — premium moments only. Never swap them.</div>
+  </div>
+
+  <div class="p type">
+    <div class="lab">Typography</div>
+    <div class="tspec">BUILT DIFFERENT</div>
+    <div class="tsub">Rajdhani 700 · display · bold, strong, condensed</div>
+    <div class="tbody">Discipline on camera.<br>Compounding off camera.</div>
+    <div class="tbody-n">Space Grotesk 300/400 · body · never above 14pt</div>
+  </div>
+
+  <div class="p rev">
+    <div class="lab g">Revenue model — one audience, five streams</div>
+    <div class="icg"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><rect x="2.8" y="4.6" width="18.4" height="12.8" rx="1.8"/><path d="M10.2 8.6l4.6 2.4-4.6 2.4z"/><path d="M8.4 20.4h7.2"/></svg><div class="ic-n">Ads</div><div class="ic-d">Pre-roll, mid-roll, and display.</div></div><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><path d="M7.8 12.2l2.8 2.8 2-2 2.6 2.6"/><path d="M2.6 9.6l4.2-3.4h10.4l4.2 3.4"/><path d="M4.4 9.6v6.2a1.8 1.8 0 0 0 1.8 1.8h11.6a1.8 1.8 0 0 0 1.8-1.8V9.6"/></svg><div class="ic-n">Sponsorships</div><div class="ic-d">Brand partnerships and long-term deals.</div></div><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><path d="M3.2 5.4h2.4l2.2 9.8h9.6l2-6.6H6.4"/><circle cx="10" cy="19" r="1.5"/><circle cx="17.2" cy="19" r="1.5"/></svg><div class="ic-n">Affiliate</div><div class="ic-d">Performance-based recommendations.</div></div><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><path d="M8.6 4.2L4 6.6v3.6l2.4-.8v10.4h11.2V9.4l2.4.8V6.6l-4.6-2.4"/><path d="M8.6 4.2a3.4 3.4 0 0 0 6.8 0"/></svg><div class="ic-n">Products</div><div class="ic-d">Branded apparel, gear, and tools.</div></div><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img"><path d="M15.4 3.6a5 5 0 0 0-5.9 6.6L3.6 16v4.4H8l5.8-5.9a5 5 0 0 0 6.6-5.9l-3.1 3.1-2.9-.7-.7-2.9z"/></svg><div class="ic-n">Services</div><div class="ic-d">Content creation and consulting.</div></div></div>
+  </div>
+
+  <div class="p proof">
+    <div class="lab">Proof — the avatar at real sizes</div>
+    <div class="szrow"><div class="sz"><div style="width:72px"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk4">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M52.0,36.0 L74.0,60.0 L52.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.0,36.0 L60.0,60.0 L38.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <g mask="url(#vmk4)">
+    <path d="M76.90,61.39 L73.10,67.93 L74.62,97.23 A38.00,38.00 0 0 0 98.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M72.09,68.61 L64.60,69.71 L42.65,89.17 A38.00,38.00 0 0 0 70.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M63.44,69.34 L57.92,64.18 L29.01,59.15 A38.00,38.00 0 0 0 39.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M57.47,63.04 L58.07,55.50 L43.98,29.77 A38.00,38.00 0 0 0 29.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M58.68,54.45 L64.95,50.21 L76.28,23.15 A38.00,38.00 0 0 0 47.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M66.15,50.04 L73.37,52.29 L101.60,44.28 A38.00,38.00 0 0 0 80.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M74.26,53.13 L77.00,60.17 L100.86,77.25 A38.00,38.00 0 0 0 103.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M58.0,42.0 L74.0,60.0 L58.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0,42.0 L60.0,60.0 L44.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg></div><div>72</div></div><div class="sz"><div style="width:48px"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk5">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M52.0,36.0 L74.0,60.0 L52.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.0,36.0 L60.0,60.0 L38.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <g mask="url(#vmk5)">
+    <path d="M76.90,61.39 L73.10,67.93 L74.62,97.23 A38.00,38.00 0 0 0 98.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M72.09,68.61 L64.60,69.71 L42.65,89.17 A38.00,38.00 0 0 0 70.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M63.44,69.34 L57.92,64.18 L29.01,59.15 A38.00,38.00 0 0 0 39.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M57.47,63.04 L58.07,55.50 L43.98,29.77 A38.00,38.00 0 0 0 29.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M58.68,54.45 L64.95,50.21 L76.28,23.15 A38.00,38.00 0 0 0 47.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M66.15,50.04 L73.37,52.29 L101.60,44.28 A38.00,38.00 0 0 0 80.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M74.26,53.13 L77.00,60.17 L100.86,77.25 A38.00,38.00 0 0 0 103.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M58.0,42.0 L74.0,60.0 L58.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0,42.0 L60.0,60.0 L44.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg></div><div>48</div></div><div class="sz"><div style="width:32px"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk6">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M52.0,36.0 L74.0,60.0 L52.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.0,36.0 L60.0,60.0 L38.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask></defs>
+  <g mask="url(#vmk6)">
+    <path d="M76.90,61.39 L73.10,67.93 L74.62,97.23 A38.00,38.00 0 0 0 98.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M72.09,68.61 L64.60,69.71 L42.65,89.17 A38.00,38.00 0 0 0 70.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M63.44,69.34 L57.92,64.18 L29.01,59.15 A38.00,38.00 0 0 0 39.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M57.47,63.04 L58.07,55.50 L43.98,29.77 A38.00,38.00 0 0 0 29.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M58.68,54.45 L64.95,50.21 L76.28,23.15 A38.00,38.00 0 0 0 47.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M66.15,50.04 L73.37,52.29 L101.60,44.28 A38.00,38.00 0 0 0 80.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M74.26,53.13 L77.00,60.17 L100.86,77.25 A38.00,38.00 0 0 0 103.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M58.0,42.0 L74.0,60.0 L58.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44.0,42.0 L60.0,60.0 L44.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg></div><div>32</div></div><div class="sz"><div style="width:24px"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity">
+  
+  <defs><mask id="vmk7">
+    <rect width="120" height="120" fill="#fff"/>
+    <path d="M64.0,36.0 L86.0,60.0 L64.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0,36.0 L72.0,60.0 L50.0,84.0" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.0,46.0 L43.0,41.9 L43.0,50.1 Z" fill="#000"/>
+    <path d="M-5.0,60.0 L43.0,55.3 L43.0,64.7 Z" fill="#000"/>
+    <path d="M9.0,74.0 L43.0,69.9 L43.0,78.1 Z" fill="#000"/>
+  </mask></defs>
+  <g mask="url(#vmk7)">
+    <path d="M88.90,61.39 L85.10,67.93 L86.62,97.23 A38.00,38.00 0 0 0 110.50,81.25 Z" fill="#FF6A00"/>
+    <path d="M84.09,68.61 L76.60,69.71 L54.65,89.17 A38.00,38.00 0 0 0 82.03,97.88 Z" fill="#FF6A00"/>
+    <path d="M75.44,69.34 L69.92,64.18 L41.01,59.15 A38.00,38.00 0 0 0 51.27,85.99 Z" fill="#FF6A00"/>
+    <path d="M69.47,63.04 L70.07,55.50 L55.98,29.77 A38.00,38.00 0 0 0 41.40,54.52 Z" fill="#FF6A00"/>
+    <path d="M70.68,54.45 L76.95,50.21 L88.28,23.15 A38.00,38.00 0 0 0 59.84,27.19 Z" fill="#FF6A00"/>
+    <path d="M78.15,50.04 L85.37,52.29 L113.60,44.28 A38.00,38.00 0 0 0 92.71,24.56 Z" fill="#FF6A00"/>
+    <path d="M86.26,53.13 L89.00,60.17 L112.86,77.25 A38.00,38.00 0 0 0 115.26,48.62 Z" fill="#FF6A00"/>
+  </g>
+  <g>
+    <path d="M70.0,42.0 L86.0,60.0 L70.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56.0,42.0 L72.0,60.0 L56.0,78.0" fill="none" stroke="#FF6A00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.0,46.0 L41.0,43.9 L41.0,48.1 Z" fill="#FF6A00"/>
+    <path d="M-3.0,60.0 L41.0,57.3 L41.0,62.7 Z" fill="#FF6A00"/>
+    <path d="M11.0,74.0 L41.0,71.9 L41.0,76.1 Z" fill="#FF6A00"/>
+  </g>
+</svg></div><div>24</div></div></div>
+    <div class="n">An avatar is displayed at 48&nbsp;px in a comment feed. The mark is designed for that, not for a 2000&nbsp;px canvas.</div>
+  </div>
+
+  <div class="p rules">
+    <div class="lab">This brand may not</div>
+    <ul>
+      <li><b>Show a car as ours</b> unless we filmed it. Reference imagery is labeled, and never public.</li>
+      <li><b>Show a target as done.</b> The 13-week streak is the test, not a trophy — until it is.</li>
+      <li><b>Add chrome, bevels or shadows</b> to the master artwork. That is a treatment, not the mark.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <div>Velocity Media Co.</div>
+    <div class="mid">Capture. Create. Compound.</div>
+    <div>Brand Board v1.0 · 2026</div>
+  </div>
+
+</div>
+</body></html>

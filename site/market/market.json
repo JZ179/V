@@ -1,0 +1,754 @@
+{
+ "updated": "2026-10-18",
+ "hero": "hero.jpg",
+ "cars": [
+  {
+   "ticker": "SVJ",
+   "maker": "Lamborghini",
+   "model": "Aventador SVJ",
+   "msrp": {
+    "usd": 517770,
+    "date": "2018-08",
+    "source": "https://news.dupontregistry.com/blogs/lamborghini-news/lamborghini-aventador-svj-specs-price-photos-review",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2020-05-29",
+     "usd": 467500,
+     "venue": "RM Sotheby's",
+     "what": "2020 Aventador SVJ coupe, Blu Nereid over Nero Cosmus, 250 miles, chassis ZHWUM6ZD7LLA09029",
+     "source": "https://rmsothebys.com/auctions/0120/lots/r0020-2020-lamborghini-aventador-svj/",
+     "fee_included": true
+    },
+    {
+     "date": "2021-09",
+     "usd": 660000,
+     "venue": "Mecum Dallas",
+     "what": "2019 Aventador SVJ coupe, 3,150 miles. Top sale of the auction. Price comes from news reports of the result (ClassicCars.com Journal and duPont Registry), not Mecum's own page",
+     "source": "https://journal.classiccars.com/?p=247231",
+     "fee_included": true
+    },
+    {
+     "date": "2022-10-21",
+     "usd": 666666,
+     "venue": "Bring a Trailer",
+     "what": "2019 Aventador SVJ coupe, Blu Glauco over black, Canadian-market car (chassis ZHWCM6ZD0KLA08850), BaT Lot #88,175",
+     "source": "https://bringatrailer.com/listing/2019-lamborghini-aventador-svj/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-09-19",
+     "usd": 660000,
+     "venue": "Saratoga Motorcar Auction",
+     "what": "2020 Aventador SVJ coupe, Nero Aldebaran over Nero Cosmus, 14,542 miles, VIN ZHWUM6ZD9LLA09436. The page says 'TITLE IN TRANSIT', meaning the title paperwork was still in the mail; it does not say salvage",
+     "source": "https://www.saratogaautoauction.org/inventory-item/3684/2020-lamborghini-aventador-svj-coupe",
+     "fee_included": false
+    },
+    {
+     "date": "2026-04-24",
+     "usd": 659971,
+     "venue": "Bonhams",
+     "what": "2019 Aventador SVJ LP 770-4 coupe, Giallo Orion, one owner, about 7,824 km, chassis ZHWEM6ZD3KLA08477",
+     "source": "https://cars.bonhams.com/auction/31711/?category=results",
+     "fee_included": true
+    },
+    {
+     "date": "2026-05-28",
+     "usd": 1050000,
+     "venue": "Bring a Trailer",
+     "what": "2021 Aventador SVJ coupe, Bianco Isi with yellow accents, chassis ZHWUM6ZD1MLA10369, BaT Lot #244,402. Far above every other coupe sale here; treat as an outlier",
+     "source": "https://bringatrailer.com/listing/2021-lamborghini-svj/",
+     "fee_included": false
+    }
+   ],
+   "garage": "/garage/aventador/"
+  },
+  {
+   "ticker": "SF90",
+   "maker": "Ferrari",
+   "model": "SF90 Stradale",
+   "msrp": {
+    "usd": 507300,
+    "date": "2019-08",
+    "source": "https://autos.yahoo.com/wed-spec-2020-ferrari-sf90-191000440.html",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2022-04-03",
+     "usd": 772000,
+     "venue": "Bring a Trailer",
+     "what": "2021 SF90 Stradale, Rosso Corsa with Nero roof, 400 miles, chassis ZFF95NLA7M0263166, BaT Lot #69,596",
+     "source": "https://bringatrailer.com/listing/2021-ferrari-sf90-stradale/",
+     "fee_included": false
+    },
+    {
+     "date": "2022-10-29",
+     "usd": 700000,
+     "venue": "Bring a Trailer",
+     "what": "2021 SF90 Stradale, Grigio Scuro with Nero roof, 958 miles, chassis ZFF95NLA8M0266299, BaT Lot #88,727, no reserve",
+     "source": "https://bringatrailer.com/listing/2021-ferrari-sf90-stradale-11/",
+     "fee_included": false
+    },
+    {
+     "date": "2023-11-25",
+     "usd": 506000,
+     "venue": "Bonhams",
+     "what": "2021 SF90 Stradale coupe, under 100 km from new, chassis ZFF95NMB000272926",
+     "source": "https://cars.bonhams.com/auction/28793/lot/11/2021-ferrari-sf90-stradale-chassis-no-zff95nmb000272926/",
+     "fee_included": true
+    },
+    {
+     "date": "2023-12-27",
+     "usd": 670000,
+     "venue": "Bring a Trailer",
+     "what": "2022 SF90 Stradale with the Assetto Fiorano package (a factory option pack, still the coupe), Grigio Scuro, chassis ZFF95NLA2N0273492, BaT Lot #131,983",
+     "source": "https://bringatrailer.com/listing/2022-ferrari-sf90-stradale-13/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-06",
+     "usd": 472500,
+     "venue": "RM Sotheby's",
+     "what": "2021 SF90 Stradale coupe, Rosso Corsa over Nero, 1,371 km, Canadian-market car, chassis ZFF95NLA1M0264314",
+     "source": "https://rmsothebys.com/auctions/dd24/lots/r0046-2021-ferrari-sf90-stradale/",
+     "fee_included": true
+    },
+    {
+     "date": "2025-02",
+     "usd": 423000,
+     "venue": "RM Sotheby's",
+     "what": "2021 SF90 Stradale coupe, special-order Rosso Dino with black roof, 667 miles, chassis ZFF95NLA7M0267668",
+     "source": "https://rmsothebys.com/auctions/mi25/lots/r0079-2021-ferrari-sf90-stradale/",
+     "fee_included": true
+    },
+    {
+     "date": "2026-04-13",
+     "usd": 363000,
+     "venue": "Bring a Trailer",
+     "what": "2022 SF90 Stradale, Grigio Titanio with Nero roof, 19k miles (high for this car), chassis ZFF95NLA9N0271576, BaT Lot #237,620",
+     "source": "https://bringatrailer.com/listing/2022-ferrari-sf90-stradale-23/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-08-15",
+     "usd": 440000,
+     "venue": "Bring a Trailer",
+     "what": "2023 SF90 Stradale, triple black, 2,700 miles, chassis ZFF95NLA0P0291119, BaT Lot #258,008",
+     "source": "https://bringatrailer.com/listing/2023-ferrari-sf90-stradale-24/",
+     "fee_included": false
+    }
+   ],
+   "garage": null
+  },
+  {
+   "ticker": "STO",
+   "maker": "Lamborghini",
+   "model": "Huracán STO",
+   "msrp": {
+    "usd": 327838,
+    "date": "2020-11",
+    "source": "https://techcrunch.com/2021/09/23/lamborghini-huracan-sto-a-final-celebration-before-electrification/",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2022-07-18",
+     "usd": 442233,
+     "venue": "PCARMARKET",
+     "what": "2021 Huracán STO, Nero Noctis, 250 mi, VIN ZHWUA6ZX1MLA17714, clean title",
+     "source": "https://www.pcarmarket.com/auction/2021-lamborghini-huracan-sto",
+     "fee_included": false
+    },
+    {
+     "date": "2022-12-26",
+     "usd": 426000,
+     "venue": "Bring a Trailer",
+     "what": "2022 Huracán STO, matte Verde Gea, VIN ZHWUA6ZX3NLA19059",
+     "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-2/",
+     "fee_included": false
+    },
+    {
+     "date": "2023-08-06",
+     "usd": 381000,
+     "venue": "Bring a Trailer",
+     "what": "2022 Huracán STO, Matte Bianco Canopus with blue graphics, no reserve",
+     "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-6/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-02-07",
+     "usd": 364000,
+     "venue": "Cars & Bids",
+     "what": "2023 Huracán STO, Blu Fontus, ~2,600 mi, VIN ZHWUA6ZX5PLA21401, clean title (CA), only modification is paint-protection film",
+     "source": "https://carsandbids.com/auctions/350JyaWJ/2023-lamborghini-huracan-sto",
+     "fee_included": false
+    },
+    {
+     "date": "2024-08-19",
+     "usd": 397777,
+     "venue": "Bring a Trailer",
+     "what": "2024 Huracán STO, Nero Nesoi",
+     "source": "https://bringatrailer.com/listing/2024-lamborghini-huracan-sto-3/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-05-30",
+     "usd": 355000,
+     "venue": "Bring a Trailer",
+     "what": "2022 Huracán STO, Arancio Argos, 219 mi, no reserve",
+     "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-18/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-10-21",
+     "usd": 295000,
+     "venue": "Bring a Trailer",
+     "what": "2022 Huracán STO, white over black and red",
+     "source": "https://bringatrailer.com/listing/2022-lamborghini-huracan-sto-22/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-07-23",
+     "usd": 485000,
+     "venue": "Cars & Bids",
+     "what": "2022 Huracán STO, Verde Selvans Metallic, 954 mi, VIN ZHWUA6ZX0NLA20265, clean title (AL)",
+     "source": "https://carsandbids.com/auctions/9elZ5W56/2022-lamborghini-huracan-sto",
+     "fee_included": false
+    }
+   ],
+   "garage": "/garage/huracan/"
+  },
+  {
+   "ticker": "765LT",
+   "maker": "McLaren",
+   "model": "765LT",
+   "msrp": {
+    "usd": 358000,
+    "date": "2020-04",
+    "source": "https://www.carscoops.com/2020/04/limited-run-2021-mclaren-765lt-coming-to-america-priced-from-358000/",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2022-09-18",
+     "usd": 510000,
+     "venue": "Bring a Trailer",
+     "what": "2021 765LT coupe #117/765, Ludus Blue, bought new at McLaren Newport Beach",
+     "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-3/",
+     "fee_included": false
+    },
+    {
+     "date": "2022-10-03",
+     "usd": 525000,
+     "venue": "Bring a Trailer",
+     "what": "2021 765LT coupe #689/765, Fistral Blue, no reserve",
+     "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-2/",
+     "fee_included": false
+    },
+    {
+     "date": "2022-10-27",
+     "usd": 529000,
+     "venue": "Bring a Trailer",
+     "what": "2021 765LT coupe #509/765, MSO Ludus Blue",
+     "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-4/",
+     "fee_included": false
+    },
+    {
+     "date": "2023-02-07",
+     "usd": 479400,
+     "venue": "Bring a Trailer",
+     "what": "2021 765LT coupe #516/765, Nardo Orange",
+     "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-7/",
+     "fee_included": false
+    },
+    {
+     "date": "2023-03-19",
+     "usd": 451000,
+     "venue": "Bring a Trailer",
+     "what": "2021 765LT coupe #695/765, MSO Ceramic Grey",
+     "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-8/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-02-22",
+     "usd": 390500,
+     "venue": "PCARMARKET",
+     "what": "2021 765LT coupe, White, 2,250 mi, VIN SBM14RCA3MW765084, clean title, no reserve",
+     "source": "https://www.pcarmarket.com/auction/2021-mclaren-765lt-1",
+     "fee_included": false
+    },
+    {
+     "date": "2024-07-01",
+     "usd": 399000,
+     "venue": "Bring a Trailer",
+     "what": "2021 765LT #406/765, Elite Chicane Effect, delivered new to McLaren Tampa Bay, chassis SBM14RCAXMW765406",
+     "source": "https://bringatrailer.com/listing/2021-mclaren-765lt-17/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-07-08",
+     "usd": 547275,
+     "venue": "RM Sotheby's",
+     "what": "2021 765LT coupe #371/765, Supernova Silver, 663 mi, chassis SBM14RCC4MW765371, UK V5C. UK-market car, not a US car",
+     "source": "https://rmsothebys.com/auctions/wp26/lots/r0036-2021-mclaren-765lt-coupe/",
+     "fee_included": true
+    }
+   ],
+   "garage": null
+  },
+  {
+   "ticker": "GT3RS",
+   "maker": "Porsche",
+   "model": "911 GT3 RS",
+   "msrp": {
+    "usd": 223800,
+    "date": "2022-08",
+    "source": "https://newsroom.porsche.com/en_US/2022/products/porsche-911-gt3-rs-world-premiere-29439.html",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2023-10-04",
+     "usd": 472000,
+     "venue": "Bring a Trailer",
+     "what": "2024 911 GT3 RS, Weissach Package, Racing Yellow, 128 miles, chassis WP0AF2A98RS272017, Lot #122,707 (BaT's URL slug says 2023, but the listing says 2024)",
+     "source": "https://bringatrailer.com/listing/2023-porsche-911-gt3-rs-2/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-01-16",
+     "usd": 435000,
+     "venue": "Bring a Trailer",
+     "what": "2023 911 GT3 RS, Weissach & Chrono Packages, Ice Gray Metallic, 49 km (~30 miles), chassis WP0AF2A94PS278412, Lot #133,619",
+     "source": "https://bringatrailer.com/listing/2023-porsche-911-gt3-rs-8/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-08-15",
+     "usd": 349999,
+     "venue": "Bring a Trailer",
+     "what": "2023 911 GT3 RS, Ice Gray Metallic, 26 miles, chassis WP0AF2A96PS278086, Lot #158,688. No Weissach package in the title or equipment list.",
+     "source": "https://bringatrailer.com/listing/2023-porsche-911-gt3-rs-18/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-01-29",
+     "usd": 380000,
+     "venue": "Bring a Trailer",
+     "what": "2024 911 GT3 RS, Weissach Package, Shark Blue, 1,400 miles, chassis WP0AF2A96RS272131, Lot #178,707 (dealer; $225 doc fee extra)",
+     "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-25/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-08-06",
+     "usd": 345000,
+     "venue": "Bring a Trailer",
+     "what": "2024 911 GT3 RS, Arctic Gray, 2,300 miles, chassis WP0AF2A96RS273134, Lot #203,960. No Weissach package listed. Listing says it cost $278k new in 2024.",
+     "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-45/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-01-08",
+     "usd": 341888,
+     "venue": "Bring a Trailer",
+     "what": "2024 911 GT3 RS, Guards Red, 7k miles, chassis WP0AF2A98RS272342, Lot #225,972. No Weissach package listed.",
+     "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-59/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-05-23",
+     "usd": 524500,
+     "venue": "Bring a Trailer",
+     "what": "2025 911 GT3 RS, Weissach Package, Paint-to-Sample Ultraviolet, 1,300 miles, chassis WP0AF2A97SS279465, Lot #244,164, no reserve",
+     "source": "https://bringatrailer.com/listing/2025-porsche-911-gt3-rs-21/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-09-24",
+     "usd": 431000,
+     "venue": "Bring a Trailer",
+     "what": "2024 911 GT3 RS, Weissach Package, Shark Blue, 13k miles, chassis WP0AF2A93RS272832, Lot #264,768. Window sticker total was $312k in 2024.",
+     "source": "https://bringatrailer.com/listing/2024-porsche-911-gt3-rs-79/",
+     "fee_included": false
+    }
+   ],
+   "garage": null
+  },
+  {
+   "ticker": "RVLT",
+   "maker": "Lamborghini",
+   "model": "Revuelto",
+   "msrp": {
+    "usd": 608358,
+    "date": "2023-04",
+    "source": "https://www.motor1.com/reviews/690352/2024-lamborghini-revuelto-first-drive-review/",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2025-01-23",
+     "usd": 733000,
+     "venue": "Bring a Trailer",
+     "what": "2024 Revuelto, Nero Nemesis, 720 miles, chassis ZHWUC1ZM7RLA00300, Lot #177,773 (dealer, $0 extra charges)",
+     "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-05-15",
+     "usd": 655000,
+     "venue": "Bring a Trailer",
+     "what": "2024 Revuelto, Verde Turbine, 756 miles, chassis ZHWUC1ZM0RLA00302, Lot #191,751",
+     "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-4/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-09-19",
+     "usd": 636666,
+     "venue": "Bring a Trailer",
+     "what": "2024 Revuelto, Arancio Apodis, 1,200 miles, chassis ZHWUC1ZM6RLA00112, Lot #210,941. Listing says $691k MSRP in 2024.",
+     "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-6/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-02-27",
+     "usd": 643000,
+     "venue": "RM Sotheby's Miami",
+     "what": "2024 Revuelto, Nero Nemesis matte over Nero leather, single owner, 844 miles, $112,700 in options, chassis ZHWUC1ZM5RLA01168",
+     "source": "https://rmsothebys.com/auctions/mi26/lots/r0066-2024-lamborghini-revuelto",
+     "fee_included": true
+    },
+    {
+     "date": "2026-04-01",
+     "usd": 624000,
+     "venue": "Bring a Trailer",
+     "what": "2024 Revuelto, Nero Noctis with bronze accents, 1,500 miles, chassis ZHWUC1ZM2RLA01192, Lot #235,704",
+     "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-7/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-05-27",
+     "usd": 729000,
+     "venue": "Bring a Trailer",
+     "what": "2025 Revuelto, Verde Gea with satin PPF, 681 miles, chassis ZHWUC1ZM4SLA02933, Lot #244,403. Has a Capristo exhaust valve controller.",
+     "source": "https://bringatrailer.com/listing/2025-lamborghini-revuelto-4/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-06-17",
+     "usd": 678000,
+     "venue": "Bring a Trailer",
+     "what": "2025 Revuelto, Matte Blue Okeanos, 794 miles, chassis ZHWUC1ZMXSLA01897, Lot #247,486",
+     "source": "https://bringatrailer.com/listing/2025-lamborghini-revuelto-5/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-08-27",
+     "usd": 626000,
+     "venue": "Bring a Trailer",
+     "what": "2024 Revuelto, Verde Turbine, 3,400 miles, chassis ZHWUC1ZM8RLA00306, Lot #259,469. Has an aftermarket carbon-fiber front splitter.",
+     "source": "https://bringatrailer.com/listing/2024-lamborghini-revuelto-12/",
+     "fee_included": false
+    }
+   ],
+   "garage": null
+  },
+  {
+   "ticker": "918",
+   "maker": "Porsche",
+   "model": "918 Spyder",
+   "msrp": {
+    "usd": 845000,
+    "date": "2013-01",
+    "source": "https://gtspirit.com/2013/01/24/porsche-918-pricing-released-for-united-states/",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2017-08-19",
+     "usd": 1842500,
+     "venue": "RM Sotheby's Monterey",
+     "what": "2015 918 Spyder, serial #089 (chassis WP0CA2A15FS800089), Basalt Black Metallic over Onyx Black, about 1,188 miles, one owner. Weissach package not listed.",
+     "source": "https://rmsothebys.com/auctions/mo17/lots/r137-2015-porsche-918-spyder/",
+     "fee_included": true
+    },
+    {
+     "date": "2021-05-22",
+     "usd": 1182000,
+     "venue": "RM Sotheby's Amelia Island",
+     "what": "2015 918 Spyder, serial #337 (chassis WP0CA2A19FS800337), Meteor Grey Metallic over Garnet Red (the page also calls it Meteor Silver), about 2,620 miles. Weissach package not listed.",
+     "source": "https://rmsothebys.com/auctions/am21/lots/r0054-2015-porsche-918-spyder/",
+     "fee_included": true
+    },
+    {
+     "date": "2022-01-25",
+     "usd": 1551000,
+     "venue": "Bring a Trailer",
+     "what": "2015 918 Spyder, serial #89 (chassis WP0CA2A15FS800089), Basalt Black Metallic, 1,800 miles, clean California title. Weissach package not listed. This is the same car RM sold in 2017 for $1,842,500.",
+     "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-6/",
+     "fee_included": false
+    },
+    {
+     "date": "2022-10-12",
+     "usd": 1630000,
+     "venue": "Bring a Trailer",
+     "what": "2015 918 Spyder, serial #526 (chassis WP0CA2A11FS800526), GT Silver Metallic over Onyx Black, 180 miles, clean Connecticut title. Weissach package not listed.",
+     "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-10/",
+     "fee_included": false
+    },
+    {
+     "date": "2023-11-17",
+     "usd": 1600000,
+     "venue": "RM Sotheby's Las Vegas",
+     "what": "2015 918 Spyder with Weissach package, serial #438 (chassis WP0CA2A14FS800438), white over black leather, about 9,900 miles.",
+     "source": "https://rmsothebys.com/auctions/lv23/lots/r0031-2015-porsche-918-weissach-spyder/",
+     "fee_included": true
+    },
+    {
+     "date": "2023-12-02",
+     "usd": 3937500,
+     "venue": "RM Sotheby's",
+     "what": "2015 918 Spyder with Weissach package, serial #656 (chassis WP0CA2A13FS800656), paint-to-sample Grand Prix White over Yachting Blue, 12 miles, more than $96k of Porsche Exclusive options. A record and an outlier.",
+     "source": "https://rmsothebys.com/auctions/wc23/lots/r0062-2015-porsche-918-weissach-spyder/",
+     "fee_included": true
+    },
+    {
+     "date": "2025-04-24",
+     "usd": 2610000,
+     "venue": "Bring a Trailer",
+     "what": "2015 918 Spyder with Weissach package, serial #821 (chassis WP0CA2A13FS800821), black foil Salzburg livery, 1,600 miles, clean Illinois title.",
+     "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-18/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-01-19",
+     "usd": 3205000,
+     "venue": "Bring a Trailer",
+     "what": "2015 918 Spyder with Weissach package, serial #221 (chassis WP0CA2A11FS800221), Guards Red (said to be one of four Guards Red Weissach cars for North America), about 2,000 miles.",
+     "source": "https://bringatrailer.com/listing/2015-porsche-918-spyder-25/",
+     "fee_included": false
+    }
+   ],
+   "garage": "/garage/918-spyder/"
+  },
+  {
+   "ticker": "SENNA",
+   "maker": "McLaren",
+   "model": "Senna",
+   "msrp": {
+    "usd": 958966,
+    "date": "2018-07",
+    "source": "https://www.boston.com/cars/car-news/2019/01/18/most-expensive-new-england-auto-show/",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2019-01-19",
+     "usd": 1457500,
+     "venue": "Barrett-Jackson Scottsdale",
+     "what": "2019 Senna, serial #005 (VIN SBM15ACAXKW800005), Black Amethyst, 281 miles.",
+     "source": "https://www.barrett-jackson.com/scottsdale-2019/docket/vehicle/2019-mclaren-senna-229099",
+     "fee_included": true
+    },
+    {
+     "date": "2021-01-22",
+     "usd": 1044000,
+     "venue": "RM Sotheby's Arizona",
+     "what": "2019 Senna, serial #095 (chassis SBM15ACA4KW800095), Visual Carbon Fibre body with Burton Blue accents, more than $360k of options.",
+     "source": "https://rmsothebys.com/auctions/az21/lots/r0069-2019-mclaren-senna/",
+     "fee_included": true
+    },
+    {
+     "date": "2022-04-01",
+     "usd": 1411000,
+     "venue": "Bring a Trailer",
+     "what": "2019 Senna, serial #422 (chassis SBM15ACA4KW800422), full gloss Visual Carbon body with McLaren Orange accents, 75 miles, one owner.",
+     "source": "https://bringatrailer.com/listing/2019-mclaren-senna-6/",
+     "fee_included": false
+    },
+    {
+     "date": "2023-01-30",
+     "usd": 977000,
+     "venue": "Bring a Trailer",
+     "what": "2019 Senna, serial #410 (chassis SBM15ACA8KW800410), Volcano Orange, 2,400 miles. The lowest Senna price found.",
+     "source": "https://bringatrailer.com/listing/2019-mclaren-senna-13/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-07-31",
+     "usd": 1175000,
+     "venue": "Bring a Trailer",
+     "what": "2019 Senna, serial #133 (chassis SBM15ACA8KW800133), Chicane Grey, 503 miles.",
+     "source": "https://bringatrailer.com/listing/2019-mclaren-senna-25/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-01-24",
+     "usd": 1077500,
+     "venue": "RM Sotheby's Arizona",
+     "what": "2019 Senna, serial #064 (ID SBM15ACA4KW800064), Mira Orange with Burton Blue accents, under 600 miles.",
+     "source": "https://rmsothebys.com/auctions/az25/lots/r0094-2019-mclaren-senna/",
+     "fee_included": true
+    },
+    {
+     "date": "2025-08-15",
+     "usd": 1470000,
+     "venue": "Bring a Trailer",
+     "what": "2019 Senna, serial #88 (chassis SBM15ACA7KW800088), Racing Green, 2,600 miles.",
+     "source": "https://bringatrailer.com/listing/2019-mclaren-senna-31/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-05-04",
+     "usd": 1506500,
+     "venue": "Bring a Trailer",
+     "what": "2019 Senna, serial #357 (chassis SBM15ACA8KW800357), Stealth Cosmos Black with orange accents, about 8,000 miles.",
+     "source": "https://bringatrailer.com/listing/2019-mclaren-senna-34/",
+     "fee_included": false
+    }
+   ],
+   "garage": null
+  },
+  {
+   "ticker": "CHRN",
+   "maker": "Bugatti",
+   "model": "Chiron Pur Sport",
+   "msrp": {
+    "usd": 3335100,
+    "date": "2020-03",
+    "source": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-pur-sport-a-pure-driving-machine",
+    "converted": true
+   },
+   "sales": [
+    {
+     "date": "2022-11-18",
+     "usd": 3800000,
+     "venue": "Bring a Trailer",
+     "what": "2021 Chiron Pur Sport, Agile Blue over Beluga Black, chassis VF9SC3V35MM795013, 517 miles, BaT Lot #90497",
+     "source": "https://bringatrailer.com/listing/2021-bugatti-chiron/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-03-01",
+     "usd": 4047500,
+     "venue": "Broad Arrow Auctions",
+     "what": "2022 Chiron Pur Sport, Lot 145, Racer X Collection, 393 miles at cataloguing",
+     "source": "https://www.broadarrowauctions.com/vehicles/am24_r146/2022-bugatti-chiron-pur-sport",
+     "fee_included": true
+    },
+    {
+     "date": "2024-05-10",
+     "usd": 4100000,
+     "venue": "Bring a Trailer",
+     "what": "2022 Chiron Pur Sport, 'Pur Sport Split' white with exposed grey carbon over Tangerine leather, chassis VF9SC3V36NM795040, 5,400 miles, BaT Lot #145648",
+     "source": "https://bringatrailer.com/listing/2022-bugatti-chiron-2/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-08-15",
+     "usd": 3965000,
+     "venue": "Bonhams|Cars",
+     "what": "2021 Chiron Pur Sport, white with carbon accents over red leather/Alcantara, VIN VF9SC3V31MM795008, Lot 195, sold without reserve, under 1,900 miles",
+     "source": "https://cars.bonhams.com/auction/30559/lot/195/2021-bugatti-chiron-pur-sport-vin-vf9sc3v31mm795008/",
+     "fee_included": true
+    },
+    {
+     "date": "2026-01-16",
+     "usd": 4012050,
+     "venue": "duPont REGISTRY Live",
+     "what": "2023 Chiron Pur Sport, Jaune Molsheim spec (Nocturne with Giallo Midas over Beluga Black), VIN VF9SC3V33PM795063, 6,848 miles; high bid $3,821,000, $4,012,050 with buyer's premium",
+     "source": "https://live.dupontregistry.com/auction/2023-bugatti-chironpursport1of60jaunemolsheimspec-477",
+     "fee_included": true
+    },
+    {
+     "date": "2026-01-17",
+     "usd": 3850000,
+     "venue": "Mecum Kissimmee",
+     "what": "2022 Chiron Pur Sport, full exposed carbon fibre over black, VIN VF9SC3V32NM795035, Lot S228.1, 9,480 miles",
+     "source": "https://www.mecum.com/lots/1165640",
+     "fee_included": false
+    }
+   ],
+   "garage": null
+  },
+  {
+   "ticker": "812",
+   "maker": "Ferrari",
+   "model": "812 Superfast",
+   "msrp": {
+    "usd": 339025,
+    "date": "2018-01",
+    "source": "https://www.kbb.com/ferrari/812-superfast/2018/",
+    "converted": false
+   },
+   "sales": [
+    {
+     "date": "2020-12-09",
+     "usd": 320000,
+     "venue": "Bring a Trailer",
+     "what": "2019 812 Superfast, Rosso Corsa over Nero, chassis ZFF83CLA6K0248127, 1,600 miles, BaT Lot #40200",
+     "source": "https://bringatrailer.com/listing/2019-ferrari-812-superfast/",
+     "fee_included": false
+    },
+    {
+     "date": "2021-12-06",
+     "usd": 380000,
+     "venue": "Bring a Trailer",
+     "what": "2019 812 Superfast, Grigio Silverstone over black, chassis ZFF83CLA2K0248139, ~2k miles, BaT Lot #60911",
+     "source": "https://bringatrailer.com/listing/2019-ferrari-812-superfast-2/",
+     "fee_included": false
+    },
+    {
+     "date": "2023-03-05",
+     "usd": 395000,
+     "venue": "Bring a Trailer",
+     "what": "2018 812 Superfast, Grigio Ferro Metallic over Nero, chassis ZFF83CLA7J0235210, 1,900 miles, BaT Lot #100084",
+     "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-3/",
+     "fee_included": false
+    },
+    {
+     "date": "2024-03-11",
+     "usd": 330000,
+     "venue": "Bring a Trailer",
+     "what": "2018 812 Superfast, Argento Nurburgring over Bordeaux, chassis ZFF83CLAXJ0237131, 3,700 miles, BaT Lot #139299",
+     "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-13/",
+     "fee_included": false
+    },
+    {
+     "date": "2025-01-17",
+     "usd": 299999,
+     "venue": "Bring a Trailer",
+     "what": "2018 812 Superfast, Canadian-market car, Rosso Corsa over Nero, chassis ZFF83CLA8J0236866, ~6k miles, BaT Lot #177452",
+     "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-20/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-08-13",
+     "usd": 747500,
+     "venue": "Broad Arrow Auctions",
+     "what": "2019 812 Superfast, Lot 119, single owner, 1,816 miles, Bianco Avus over Rosso; estimate $350k–$400k, a world-record price for the model",
+     "source": "https://www.broadarrowauctions.com/vehicles/ql26_r0029/2019-ferrari-812-superfast",
+     "fee_included": true
+    },
+    {
+     "date": "2026-09-09",
+     "usd": 463000,
+     "venue": "Bring a Trailer",
+     "what": "2018 812 Superfast, Grigio Silverstone over Cuoio, chassis ZFF83CLA7J0237040, ~18k miles, BaT Lot #262413",
+     "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-25/",
+     "fee_included": false
+    },
+    {
+     "date": "2026-10-15",
+     "usd": 478000,
+     "venue": "Bring a Trailer",
+     "what": "2018 812 Superfast, Nero Daytona over Cuoio, $93k+ options, chassis ZFF83CLA8J0229979, ~14k miles, BaT Lot #268749",
+     "source": "https://bringatrailer.com/listing/2018-ferrari-812-superfast-27/",
+     "fee_included": false
+    }
+   ],
+   "garage": null
+  }
+ ]
+}

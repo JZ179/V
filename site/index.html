@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity</title>
+<link rel="icon" href="/investor-pack/brand/velocity-mark-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script src="/assets/velocity-local.js"></script>
+<style>
+:root{--void:#0d1322;--ink:#161d31;--bone:#e8ecf3;--mist:#9aabd0;--border:#2a3142;--orange:#FF6A00;--green:#3effa0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--bone);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:0 auto;padding:40px 16px 64px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:44px;height:44px}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Syne,Inter,sans-serif;margin:0;letter-spacing:-.01em}
+h1 b{color:var(--orange)}
+.lede{color:var(--mist);max-width:62ch;margin:14px 0 30px}
+.k{font:500 11px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);margin:34px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+a.card{display:block;padding:18px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.02));color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--orange);transform:translateY(-2px);outline:none}
+.card strong{display:block;font:700 18px/1.2 Syne,Inter,sans-serif;margin-bottom:6px}
+.card span{color:var(--mist);font-size:14px}
+.save{margin-top:36px;padding:20px;border:1px solid var(--border);border-radius:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.save p{margin:0;flex:1 1 280px;color:var(--mist);font-size:14px}
+.save p strong{color:var(--bone)}
+button{font:600 15px Inter,sans-serif;padding:12px 20px;border-radius:12px;border:0;background:var(--orange);color:#120800;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+#saved{font-size:14px;color:var(--green)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="/investor-pack/brand/velocity-mark-icon.svg" alt=""><h1>Velocity <b>Media Co.</b></h1></div>
+  <p class="lede">Your pages, running on your own machine. Everything you saved on the old site is already loaded. Change anything: it's your repo now.</p>
+
+  <div class="k">Build</div>
+  <div class="grid">
+    <a class="card" href="/market/"><strong>The Market</strong><span>Your ten on top, all 1,244 cars below, real sales with sources.</span></a>
+    <a class="card" href="/velocity-x/"><strong>Velocity.X</strong><span>The app, with your notes on each car.</span></a>
+    <a class="card" href="/app/"><strong>Velocity.X mockup</strong><span>All 15 screens, tiers and paywall drawn.</span></a>
+    <a class="card" href="/garage/"><strong>Garage</strong><span>Car pages with the studio renders.</span></a>
+    <a class="card" href="/finder/"><strong>Find Your Lane</strong><span>The 18-question finder. Shelved for v2.</span></a>
+  </div>
+
+  <div class="k">Practice</div>
+  <div class="grid">
+    <a class="card" href="/blind-lap/"><strong>Blind Lap</strong><span>Hidden charts, pretend money, a stop and a target.</span></a>
+    <a class="card" href="/trading/"><strong>The Rulebook</strong><span>Test a trading rule on real prices. Paper only.</span></a>
+    <a class="card" href="/math/"><strong>Pit Lane</strong><span>Linear equations as laps.</span></a>
+    <a class="card" href="/studio/"><strong>Studio</strong><span>Blocks next to real Python.</span></a>
+  </div>
+
+  <div class="k">Founder</div>
+  <div class="grid">
+    <a class="card" href="/playbook/"><strong>Playbook</strong><span>Founder lessons, with your answers.</span></a>
+    <a class="card" href="/notes/"><strong>Notes</strong><span>What you know about each car.</span></a>
+  </div>
+
+  <div class="save">
+    <p><strong>Save my data.</strong> Pages save into this browser as you use them. Press this, then put the file it downloads into <code>site/my-data/</code> and commit, so your work lives in the repo too.</p>
+    <button type="button" id="save">Save my data</button>
+    <span id="saved" role="status"></span>
+  </div>
+</main>
+<script>
+document.getElementById('save').onclick = () => {
+  const blob = new Blob([JSON.stringify(window.velocityExport(), null, 2)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'saved.json' });
+  document.body.append(a); a.click(); a.remove();
+  document.getElementById('saved').textContent = 'Downloaded saved.json';
+};
+</script>
+</body>
+</html>

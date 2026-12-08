@@ -1,0 +1,88 @@
+{
+ "hero": {
+  "kicker": "Velocity · the playbook",
+  "title": "The Playbook",
+  "lede": "The stuff that actually moves a car-media business — and where to spend your hours so the work adds up instead of just keeping you busy."
+ },
+ "time": {
+  "kicker": "Where your time should go",
+  "title": "Spend it here",
+  "intro": "Most people spend their time on the wrong 90%. For what you're building, this is the split that actually grows it. Rough numbers — the point is the order.",
+  "bars": [
+   [
+    "Make & post content",
+    50,
+    "The reps. Shooting and posting is the whole engine. Nothing else works if this doesn't happen — so it gets the most time, always."
+   ],
+   [
+    "Get better at the craft",
+    20,
+    "One new thing every shoot: an angle, a light, an edit. Skill compounds faster than anything money can buy right now."
+   ],
+   [
+    "Talk to your audience",
+    15,
+    "Reply to comments, ask what they want, watch what they save. The people who follow you will tell you what to make next."
+   ],
+   [
+    "Plan & study",
+    10,
+    "Pick what to shoot, and study ONE creator you admire — not ten. Steal one idea, make it yours."
+   ],
+   [
+    "Business stuff",
+    5,
+    "Brand, deals, money talk. It matters later. Right now it's 5% — don't let it eat the time that belongs to the reps."
+   ]
+  ],
+  "avoid": [
+   "Buying more gear before you've used what you have all the way up",
+   "Redesigning the logo again instead of posting",
+   "Waiting until it's perfect — posted beats perfect, every time",
+   "Chasing every trend instead of getting good at your thing"
+  ]
+ },
+ "lessons": [
+  {
+   "n": "01",
+   "title": "Start with one sentence",
+   "idea": "If you can't say what Velocity does in one sentence, nobody can repeat it — and if they can't repeat it, they can't tell a friend. Fill in the blanks: “Velocity helps [who] get [what they want] by [how you do it].”",
+   "do": "Write your version. Rough is fine — most founders rewrite it a dozen times."
+  },
+  {
+   "n": "02",
+   "title": "Post more than feels comfortable",
+   "idea": "Consistency beats quality when you're starting. Every post makes you better AND teaches the algorithm who to show you to. Ten okay videos will teach you more than one perfect one you sat on for a month.",
+   "do": "Pick a number you can actually hit every week — and hit it, even on the weeks you don't feel like it."
+  },
+  {
+   "n": "03",
+   "title": "Pick your person",
+   "idea": "You can't make content for everyone. Picture ONE viewer — the exact person who'd love your stuff — and make it for them. Specific beats broad. “Car people” is a start; “kids near me building their first project car” is a channel.",
+   "do": "Write down who your one person is. Let it decide what you film next."
+  },
+  {
+   "n": "04",
+   "title": "Win the first three seconds",
+   "idea": "People decide to keep watching in the first three seconds. The best shot, the loudest rev, the most surprising thing — put it FIRST, not at the end. A great video with a boring open is a video nobody sees.",
+   "do": "On your next edit, make the first three seconds the best three seconds."
+  },
+  {
+   "n": "05",
+   "title": "Get 1% better every shoot",
+   "idea": "You don't need to get great all at once. Learn one new thing each time you shoot — a rolling shot, a low angle, a color grade. Small gains stack up shockingly fast over a year.",
+   "do": "Before your next shoot, pick the ONE new thing you'll try."
+  },
+  {
+   "n": "06",
+   "title": "Attention is the real product",
+   "idea": "You're not building videos — you're building attention, and attention pays five different ways: ads, sponsorships, affiliate links, your own products, and services. Build the audience first; the money has five doors to come through once you do.",
+   "do": "Stop thinking “how do I make money” and start thinking “how do I earn attention I'm proud of.” The rest follows."
+  }
+ ],
+ "thisweek": {
+  "title": "If you do one thing this week",
+  "body": "Write your one sentence (Lesson 01), then post one thing — even a rough one. Bring the sentence to Gideon and we'll sharpen it together.",
+  "cta": "Ask Gideon"
+ }
+}
